@@ -1,0 +1,14 @@
+Rasovate Motion Studio
+Copyright (c) 2026 Rasovate
+
+This product uses third-party software. Full list, versions and licences: LICENSES.md.
+
+Credits for permissive-licence projects used as references or skills (MIT):
+- motion-prompt, Copyright (c) 2026 Shohei Ohtaki (motion vocabulary)
+- instagram-agent-skill, Copyright (c) 2026 Jake Schincariol (hook patterns)
+- sprite-stacking, Copyright (c) 2026 Daniel White (pseudo-3D sprites)
+
+Icons: Lucide (ISC), Tabler Icons (MIT). 3D: three.js, React Three Fiber, drei (MIT).
+Fonts: SIL Open Font License 1.1 (fonts/licences/).
+
+Remotion is not bundled: it is installed on each client's server under the client's own Remotion licence.

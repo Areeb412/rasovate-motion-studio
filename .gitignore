@@ -1,0 +1,11 @@
+node_modules/
+.toolchain/
+.venv-cutout/
+models/rembg/**/*.onnx
+vendor/
+state/
+out/
+jobs/
+cache/
+*.log
+.remotion/

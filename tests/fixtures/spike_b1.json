@@ -1,0 +1,167 @@
+{
+ "job_id": "spike_b1",
+ "client_id": "fixture",
+ "canvas": {
+  "w": 1080,
+  "h": 1920,
+  "fps": 30
+ },
+ "duration_s": 15.0,
+ "script": "Most creators post every day and still feel stuck. Here is how the system works: research, script, edit. Six agents do the work while you sleep.",
+ "word_times": [
+  {
+   "w": "Most",
+   "s": 0.3,
+   "e": 0.66
+  },
+  {
+   "w": "creators",
+   "s": 0.72,
+   "e": 1.26
+  },
+  {
+   "w": "post",
+   "s": 1.32,
+   "e": 1.68
+  },
+  {
+   "w": "every",
+   "s": 1.74,
+   "e": 2.15
+  },
+  {
+   "w": "day",
+   "s": 2.21,
+   "e": 2.52
+  },
+  {
+   "w": "and",
+   "s": 2.58,
+   "e": 2.9
+  },
+  {
+   "w": "still",
+   "s": 2.96,
+   "e": 3.36
+  },
+  {
+   "w": "feel",
+   "s": 3.42,
+   "e": 3.78
+  },
+  {
+   "w": "stuck.",
+   "s": 3.84,
+   "e": 4.25
+  },
+  {
+   "w": "Here",
+   "s": 5.3,
+   "e": 5.66
+  },
+  {
+   "w": "is",
+   "s": 5.72,
+   "e": 5.99
+  },
+  {
+   "w": "how",
+   "s": 6.05,
+   "e": 6.37
+  },
+  {
+   "w": "the",
+   "s": 6.42,
+   "e": 6.74
+  },
+  {
+   "w": "system",
+   "s": 6.8,
+   "e": 7.25
+  },
+  {
+   "w": "works:",
+   "s": 7.31,
+   "e": 7.71
+  },
+  {
+   "w": "research,",
+   "s": 7.89,
+   "e": 8.43
+  },
+  {
+   "w": "script,",
+   "s": 8.61,
+   "e": 9.06
+  },
+  {
+   "w": "edit.",
+   "s": 9.24,
+   "e": 9.6
+  },
+  {
+   "w": "Six",
+   "s": 10.3,
+   "e": 10.62
+  },
+  {
+   "w": "agents",
+   "s": 10.68,
+   "e": 11.12
+  },
+  {
+   "w": "do",
+   "s": 11.19,
+   "e": 11.46
+  },
+  {
+   "w": "the",
+   "s": 11.52,
+   "e": 11.83
+  },
+  {
+   "w": "work",
+   "s": 11.89,
+   "e": 12.25
+  },
+  {
+   "w": "while",
+   "s": 12.31,
+   "e": 12.71
+  },
+  {
+   "w": "you",
+   "s": 12.78,
+   "e": 13.09
+  },
+  {
+   "w": "sleep.",
+   "s": 13.15,
+   "e": 13.55
+  }
+ ],
+ "beats": [
+  {
+   "id": 1,
+   "from": 0.0,
+   "to": 5.0,
+   "style": "flat-illustrated",
+   "emphasis": "stuck"
+  },
+  {
+   "id": 2,
+   "from": 5.0,
+   "to": 10.0,
+   "style": "blueprint",
+   "emphasis": "works:"
+  },
+  {
+   "id": 3,
+   "from": 10.0,
+   "to": 15.0,
+   "style": "glossy-3d",
+   "emphasis": "sleep."
+  }
+ ],
+ "note": "Synthetic word times for the B1 spike only; real jobs take word times from the engine."
+}
