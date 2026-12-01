@@ -1,4 +1,5 @@
 // B1 spike beat 1: flat illustrated (ReelFactory-promo class). Reuse: lucide-react icons, @remotion/shapes, remotion spring/interpolate.
+// Cost notes: moving parts are compositor layers (will-change: transform) and move by transform, not layout; shadow blurs kept small.
 import React from "react";
 import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig, Easing } from "remotion";
 import { Circle } from "@remotion/shapes";
@@ -22,7 +23,7 @@ const Card: React.FC<{ start: number; y: number; color: string; soft: string; ch
     <div
       style={{
         position: "absolute", left: 520, top: y, width: 380, height: 150, borderRadius: 32, background: C.white,
-        boxShadow: "0 18px 40px rgba(28,33,64,0.10)", display: "flex", alignItems: "center", gap: 26, padding: "0 30px",
+        boxShadow: "0 10px 22px rgba(28,33,64,0.10)", willChange: "transform", display: "flex", alignItems: "center", gap: 26, padding: "0 30px",
         transform: `translateX(${(1 - p) * -160}px) scale(${0.7 + 0.3 * p})`, opacity: frame < start ? 0 : Math.min(1, p * 1.5),
       }}
     >
@@ -60,17 +61,17 @@ export const FlatBeat: React.FC<{ words: WordTime[]; emphasis: string }> = ({ wo
         />
       </div>
       {/* illustration layer only gets the slow push-in; text is never scaled */}
-      <AbsoluteFill style={{ transform: `scale(${push})`, transformOrigin: "50% 60%" }}>
-        <div style={{ position: "absolute", left: 60 + blobDrift, top: 640 }}>
+      <AbsoluteFill style={{ transform: `scale(${push})`, transformOrigin: "50% 60%", willChange: "transform" }}>
+        <div style={{ position: "absolute", left: 60, top: 640, transform: `translateX(${blobDrift}px)`, willChange: "transform" }}>
           <Circle radius={230} fill={C.blueSoft} />
         </div>
-        <div style={{ position: "absolute", left: 640 - blobDrift, top: 1080 }}>
+        <div style={{ position: "absolute", left: 640, top: 1080, transform: `translateX(${-blobDrift}px)`, willChange: "transform" }}>
           <Circle radius={120} fill={C.coralSoft} />
         </div>
         <div
           style={{
             position: "absolute", left: 120, top: 640, width: 340, height: 660, borderRadius: 56, background: C.ink, padding: 14,
-            transform: `translateY(${(1 - phoneIn) * 500}px) rotate(${(1 - phoneIn) * -8}deg)`, boxShadow: "0 30px 60px rgba(28,33,64,0.25)",
+            transform: `translateY(${(1 - phoneIn) * 500}px) rotate(${(1 - phoneIn) * -8}deg)`, boxShadow: "0 18px 34px rgba(28,33,64,0.22)", willChange: "transform",
           }}
         >
           <div style={{ width: "100%", height: "100%", borderRadius: 44, background: `linear-gradient(160deg, ${C.blue}, #6C8CFF)`, position: "relative", overflow: "hidden" }}>
@@ -92,7 +93,7 @@ export const FlatBeat: React.FC<{ words: WordTime[]; emphasis: string }> = ({ wo
         <div
           style={{
             position: "absolute", left: 790, top: 600, width: 120, height: 120, borderRadius: 60, background: C.coral, color: C.white,
-            display: "grid", placeItems: "center", boxShadow: "0 14px 30px rgba(255,106,85,0.35)",
+            display: "grid", placeItems: "center", boxShadow: "0 8px 18px rgba(255,106,85,0.35)", willChange: "transform",
             transform: `scale(${frame < fStuck ? 0 : alert}) rotate(${(1 - alert) * 25}deg)`,
           }}
         >

@@ -4,7 +4,13 @@ export type VideoRequest = {
   compositionId: string;
   inputProps?: Record<string, unknown>;
   outFile: string;
-  /** 1 = final (1080x1920), 0.5 = draft half-scale */
+  /**
+   * "final": 30 fps, full size, CRF 18 (engine contract).
+   * "draft": chat preview at 15 fps (half the frames, same timing), half size, CRF 23.
+   * Measured in B1: render cost is per frame, not per pixel, so drafts drop frames rather than only resolution.
+   */
+  profile?: "final" | "draft";
+  /** overrides the profile's scale */
   scale?: number;
   crf?: number;
   concurrency?: number;

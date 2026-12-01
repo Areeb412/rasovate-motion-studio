@@ -17,6 +17,7 @@ const stills = (arg("stills", "") as string).split(",").filter(Boolean).map(Numb
 const gl = (arg("gl", "swangle") as "swangle" | "angle" | "egl" | "swiftshader");
 const logLevel = (arg("log", "error") as "error" | "info" | "verbose");
 const videoOff = arg("no-video", "0") === "1";
+const profile = arg("profile", "final") as "final" | "draft";
 
 async function main() {
   fs.mkdirSync(out, { recursive: true });
@@ -26,9 +27,9 @@ async function main() {
   const prepMs = Math.round(performance.now() - t0);
   const results: Record<string, unknown>[] = [];
   for (const id of comps) {
-    const row: Record<string, unknown> = { comp: id, concurrency, scale, gl };
+    const row: Record<string, unknown> = { comp: id, concurrency, scale: profile === "draft" ? 0.5 : scale, gl, profile };
     if (!videoOff) {
-      const v = await r.renderVideo({ compositionId: id, outFile: path.join(out, `${id}_c${concurrency}_s${scale}.mp4`), concurrency, scale });
+      const v = await r.renderVideo({ compositionId: id, outFile: path.join(out, `${id}_c${concurrency}_${profile}.mp4`), concurrency, profile, scale: profile === "draft" ? undefined : scale });
       row.frames = v.frames;
       row.render_ms = v.ms;
       row.ms_per_frame = +(v.ms / v.frames).toFixed(1);
@@ -43,6 +44,7 @@ async function main() {
   }
   await r.close();
   console.log(JSON.stringify({ prepare_ms: prepMs, results }, null, 1));
+  process.exit(0);
 }
 
 main().catch((e) => {

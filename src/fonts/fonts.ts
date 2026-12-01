@@ -23,18 +23,21 @@ export function ensureFonts(): void {
   if (started || typeof document === "undefined") return;
   started = true;
   const handle = delayRender("load-local-fonts");
-  Promise.all(
-    FONT_FILES.map((f) =>
-      new FontFace(f.family, `url(${staticFile(`fonts/${f.file}`)})`, {
+  // Retry: a local-network blip (seen in B1 as ERR_NETWORK_CHANGED under WSL) must not fail a render.
+  const loadOne = async (f: FontSpec, attempt = 1): Promise<void> => {
+    try {
+      const face = await new FontFace(f.family, `url(${staticFile(`fonts/${f.file}`)})`, {
         weight: f.weight ?? "400",
         style: f.style ?? "normal",
-      })
-        .load()
-        .then((face) => {
-          document.fonts.add(face);
-        }),
-    ),
-  )
+      }).load();
+      document.fonts.add(face);
+    } catch (err) {
+      if (attempt >= 4) throw err;
+      await new Promise((r) => setTimeout(r, 250 * attempt));
+      return loadOne(f, attempt + 1);
+    }
+  };
+  Promise.all(FONT_FILES.map((f) => loadOne(f)))
     .then(() => continueRender(handle))
     .catch((err) => cancelRender(err));
 }

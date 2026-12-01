@@ -34,7 +34,7 @@ const Agents: React.FC<{ start: number }> = ({ start }) => {
         const a = (i / PALETTE.length) * Math.PI * 2 + frame * 0.004;
         const s = Math.max(0.0001, p);
         return (
-          <RoundedBox key={i} args={[1.1, 1.1, 1.1]} radius={0.28} smoothness={5} position={[Math.cos(a) * 3, 0.55 + Math.sin(frame / 18 + i) * 0.12, Math.sin(a) * 3]} rotation={[0.3, a + frame * 0.01, 0.1]} scale={s}>
+          <RoundedBox key={i} args={[1.1, 1.1, 1.1]} radius={0.28} smoothness={4} position={[Math.cos(a) * 3, 0.55 + Math.sin(frame / 18 + i) * 0.12, Math.sin(a) * 3]} rotation={[0.3, a + frame * 0.01, 0.1]} scale={s}>
             <meshPhysicalMaterial color={col} roughness={0.18} metalness={0.05} clearcoat={1} clearcoatRoughness={0.08} />
           </RoundedBox>
         );
@@ -47,8 +47,14 @@ const Agents: React.FC<{ start: number }> = ({ start }) => {
   );
 };
 
-export const GlossyBeat3D: React.FC<{ words: WordTime[]; emphasis: string; shadows?: boolean }> = ({ words, emphasis, shadows = true }) => {
+/**
+ * plateScale: resolution of the 3D layer relative to the frame (1 = native). The 3D plate is drawn at a lower
+ * pixel ratio and upscaled by the compositor; text and UI stay live HTML at native resolution.
+ * SwiftShader (CPU WebGL) cost scales with pixels, so 0.6 = ~2.8x fewer pixels.
+ */
+export const GlossyBeat3D: React.FC<{ words: WordTime[]; emphasis: string; shadows?: boolean; plateScale?: number; env?: boolean }> = ({ words, emphasis, shadows = true, plateScale = 0.6, env = true }) => {
   const { width, fps } = useVideoConfig();
+  const dpr = (typeof window !== "undefined" ? window.devicePixelRatio : 1) * plateScale;
   // 3D draws only inside the content area (never under the caption band); fewer pixels also means faster CPU WebGL.
   const top = 560;
   const height = Z.content.y1 - top;
@@ -56,18 +62,20 @@ export const GlossyBeat3D: React.FC<{ words: WordTime[]; emphasis: string; shado
   const start = six ? wordFrame(six.s, fps) : 6;
   return (
     <AbsoluteFill style={{ background: "linear-gradient(180deg, #EEF0FF 0%, #F8F4FF 55%, #FFFFFF 100%)" }}>
-      <ThreeCanvas width={width} height={height} style={{ position: "absolute", left: 0, top }} gl={{ antialias: true, preserveDrawingBuffer: true }}>
+      <ThreeCanvas width={width} height={height} style={{ position: "absolute", left: 0, top }} dpr={dpr} gl={{ antialias: true, preserveDrawingBuffer: true }}>
         <Camera />
         <ambientLight intensity={0.35} />
         <directionalLight position={[4, 8, 5]} intensity={1.6} />
+        {env ? (
         <Environment resolution={128} frames={1}>
           <Lightformer intensity={2.2} position={[0, 5, -6]} scale={[10, 4, 1]} />
           <Lightformer intensity={1.2} position={[-6, 2, 2]} rotation-y={Math.PI / 2} scale={[6, 3, 1]} />
           <Lightformer intensity={1.0} color="#C9D4FF" position={[6, 1, 0]} rotation-y={-Math.PI / 2} scale={[6, 3, 1]} />
         </Environment>
+        ) : null}
         <group position={[0, -0.6, 0]}>
           <Agents start={start} />
-          {shadows ? <ContactShadows position={[0, -0.01, 0]} opacity={0.35} scale={14} blur={2.4} far={4} resolution={512} frames={1e9} /> : null}
+          {shadows ? <ContactShadows position={[0, -0.01, 0]} opacity={0.35} scale={14} blur={2.4} far={4} resolution={256} frames={1e9} /> : null}
         </group>
       </ThreeCanvas>
       <div style={{ position: "absolute", left: Z.content.x0, top: 280, width: Z.content.x1 - Z.content.x0 }}>

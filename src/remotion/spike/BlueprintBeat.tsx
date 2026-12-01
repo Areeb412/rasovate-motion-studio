@@ -1,4 +1,6 @@
 // B1 spike beat 2: blueprint (technical drawing). Reuse: @remotion/paths evolvePath (stroke draw-on), @remotion/shapes makeRect, remotion interpolate.
+// Cost notes: the grid is one static layer rasterised once and moved by a compositor transform (no per-frame repaint);
+// labels are SVG <text> (no foreignObject).
 import React from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig, Easing } from "remotion";
 import { evolvePath } from "@remotion/paths";
@@ -12,39 +14,48 @@ const C = { bg: "#0D3B82", line: "#D8E8FF", faint: "rgba(216,232,255,0.10)", maj
 const draw = (frame: number, start: number, len: number) =>
   interpolate(frame, [start, start + len], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.inOut(Easing.cubic) });
 
+const Stroke: React.FC<{ d: string; p: number; width?: number; opacity?: number }> = ({ d, p, width = 4, opacity = 1 }) => {
+  if (p <= 0) return null;
+  const ev = evolvePath(p, d);
+  return <path d={d} fill="none" stroke={C.line} strokeOpacity={opacity} strokeWidth={width} strokeLinecap="round" strokeDasharray={ev.strokeDasharray} strokeDashoffset={ev.strokeDashoffset} />;
+};
+
 const Box: React.FC<{ x: number; y: number; w: number; h: number; start: number; label: string }> = ({ x, y, w, h, start, label }) => {
   const frame = useCurrentFrame();
   const { path } = makeRect({ width: w, height: h, cornerRadius: 6 });
-  const p = draw(frame, start, 16);
-  const ev = evolvePath(p, path);
+  const hatch = `M 16 ${h - 16} L ${w - 16} ${h - 16}`;
   const labelOn = interpolate(frame, [start + 8, start + 16], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
     <g transform={`translate(${x} ${y})`}>
-      <path d={path} fill="none" stroke={C.line} strokeWidth={4} strokeDasharray={ev.strokeDasharray} strokeDashoffset={ev.strokeDashoffset} />
-      {/* inner hatch line */}
-      <path d={`M 16 ${h - 16} L ${w - 16} ${h - 16}`} stroke={C.line} strokeOpacity={0.35} strokeWidth={2} strokeDasharray={evolvePath(draw(frame, start + 10, 12), `M 16 ${h - 16} L ${w - 16} ${h - 16}`).strokeDasharray} strokeDashoffset={evolvePath(draw(frame, start + 10, 12), `M 16 ${h - 16} L ${w - 16} ${h - 16}`).strokeDashoffset} />
-      <foreignObject x={0} y={0} width={w} height={h}>
-        <div data-text-slot="label" style={{ width: w, height: h, display: "grid", placeItems: "center", fontFamily: "JetBrains Mono", fontWeight: 600, fontSize: 44, letterSpacing: 4, color: C.line, textTransform: "uppercase", opacity: labelOn }}>
-          {label}
-        </div>
-      </foreignObject>
+      <Stroke d={path} p={draw(frame, start, 16)} />
+      <Stroke d={hatch} p={draw(frame, start + 10, 12)} width={2} opacity={0.35} />
+      <text
+        data-text-slot="label"
+        x={w / 2}
+        y={h / 2}
+        textAnchor="middle"
+        dominantBaseline="central"
+        fill={C.line}
+        opacity={labelOn}
+        style={{ fontFamily: "JetBrains Mono", fontWeight: 600, fontSize: 44, letterSpacing: 4, textTransform: "uppercase" }}
+      >
+        {label}
+      </text>
     </g>
   );
 };
 
 const Arrow: React.FC<{ x: number; y0: number; y1: number; start: number }> = ({ x, y0, y1, start }) => {
   const frame = useCurrentFrame();
-  const d = `M ${x} ${y0} L ${x} ${y1}`;
-  const head = `M ${x - 14} ${y1 - 18} L ${x} ${y1} L ${x + 14} ${y1 - 18}`;
-  const a = evolvePath(draw(frame, start, 10), d);
-  const b = evolvePath(draw(frame, start + 8, 6), head);
   return (
-    <g stroke={C.line} strokeWidth={4} fill="none" strokeLinecap="round">
-      <path d={d} strokeDasharray={a.strokeDasharray} strokeDashoffset={a.strokeDashoffset} />
-      <path d={head} strokeDasharray={b.strokeDasharray} strokeDashoffset={b.strokeDashoffset} />
+    <g>
+      <Stroke d={`M ${x} ${y0} L ${x} ${y1}`} p={draw(frame, start, 10)} />
+      <Stroke d={`M ${x - 14} ${y1 - 18} L ${x} ${y1} L ${x + 14} ${y1 - 18}`} p={draw(frame, start + 8, 6)} />
     </g>
   );
 };
+
+const GRID_BG = `linear-gradient(${C.major} 2px, transparent 2px), linear-gradient(90deg, ${C.major} 2px, transparent 2px), linear-gradient(${C.faint} 1px, transparent 1px), linear-gradient(90deg, ${C.faint} 1px, transparent 1px)`;
 
 export const BlueprintBeat: React.FC<{ words: WordTime[]; emphasis: string }> = ({ words, emphasis }) => {
   const frame = useCurrentFrame();
@@ -61,16 +72,10 @@ export const BlueprintBeat: React.FC<{ words: WordTime[]; emphasis: string }> = 
   const ys = [700, 920, 1140];
   const refD = `M ${Z.content.x0} 650 L ${Z.content.x1} 650`;
   const dimD = `M 860 ${ys[0]} L 860 ${ys[2] + boxH}`;
-  const dimEv = evolvePath(dim, dimD);
   return (
-    <AbsoluteFill style={{ background: C.bg }}>
-      <AbsoluteFill
-        style={{
-          backgroundImage: `linear-gradient(${C.major} 2px, transparent 2px), linear-gradient(90deg, ${C.major} 2px, transparent 2px), linear-gradient(${C.faint} 1px, transparent 1px), linear-gradient(90deg, ${C.faint} 1px, transparent 1px)`,
-          backgroundSize: "180px 180px, 180px 180px, 36px 36px, 36px 36px",
-          backgroundPosition: `0 ${pan}px, 0 ${pan}px, 0 ${pan}px, 0 ${pan}px`,
-        }}
-      />
+    <AbsoluteFill style={{ background: C.bg, overflow: "hidden" }}>
+      {/* static grid, rasterised once; only its transform changes */}
+      <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920 + 180, backgroundImage: GRID_BG, backgroundSize: "180px 180px, 180px 180px, 36px 36px, 36px 36px", transform: `translate3d(0, ${pan}px, 0)`, willChange: "transform" }} />
       <div style={{ position: "absolute", left: Z.content.x0, top: 280, width: Z.content.x1 - Z.content.x0 }}>
         <KineticHeadline
           words={words}
@@ -91,12 +96,10 @@ export const BlueprintBeat: React.FC<{ words: WordTime[]; emphasis: string }> = 
         <Box x={bx} y={ys[1]} w={boxW} h={boxH} start={fS} label="script" />
         <Arrow x={bx + boxW / 2} y0={ys[1] + boxH + 12} y1={ys[2] - 12} start={fE - 6} />
         <Box x={bx} y={ys[2]} w={boxW} h={boxH} start={fE} label="edit" />
-        {/* dimension line with ticks */}
-        <g stroke={C.line} strokeWidth={3} fill="none" opacity={0.8}>
-          <path d={dimD} strokeDasharray={dimEv.strokeDasharray} strokeDashoffset={dimEv.strokeDashoffset} />
-          <path d={`M 836 ${ys[0]} L 884 ${ys[0]}`} opacity={dim > 0 ? 1 : 0} />
-          <path d={`M 836 ${ys[2] + boxH} L 884 ${ys[2] + boxH}`} opacity={dim > 0.98 ? 1 : 0} />
-          <path d={`M 848 ${ys[0] + 18} L 860 ${ys[0]} L 872 ${ys[0] + 18}`} opacity={dim > 0 ? 1 : 0} />
+        <g opacity={0.8}>
+          <Stroke d={dimD} p={dim} width={3} />
+          {dim > 0 ? <path d={`M 836 ${ys[0]} L 884 ${ys[0]} M 848 ${ys[0] + 18} L 860 ${ys[0]} L 872 ${ys[0] + 18}`} stroke={C.line} strokeWidth={3} fill="none" /> : null}
+          {dim > 0.98 ? <path d={`M 836 ${ys[2] + boxH} L 884 ${ys[2] + boxH}`} stroke={C.line} strokeWidth={3} fill="none" /> : null}
         </g>
       </svg>
     </AbsoluteFill>

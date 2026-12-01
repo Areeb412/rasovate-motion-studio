@@ -1,5 +1,6 @@
 // Remotion implementation of the render layer (CLIENT-INSTALLED tool, used as a package; never copied).
 // Local only: @remotion/renderer on the VPS, pinned Chrome Headless Shell, no Lambda/cloud.
+import os from "node:os";
 import path from "node:path";
 import { bundle } from "@remotion/bundler";
 import { openBrowser, renderMedia, renderStill, selectComposition, type ChromiumOptions } from "@remotion/renderer";
@@ -65,7 +66,8 @@ export class RemotionRenderer implements Renderer {
   }
 
   async renderVideo(req: VideoRequest): Promise<VideoResult> {
-    const inputProps = req.inputProps ?? {};
+    const draft = req.profile === "draft";
+    const inputProps = { ...(req.inputProps ?? {}), ...(draft ? { fps: 15 } : {}) };
     const composition = await this.comp(req.compositionId, inputProps);
     const t0 = performance.now();
     await renderMedia({
@@ -73,11 +75,14 @@ export class RemotionRenderer implements Renderer {
       composition,
       inputProps,
       codec: "h264",
-      crf: req.crf ?? 18,
+      // Intermediate for the engine (which does the single final encode): fast preset, high quality.
+      crf: req.crf ?? (draft ? 23 : 16),
+      x264Preset: draft ? "ultrafast" : "veryfast",
       pixelFormat: "yuv420p",
       muted: true, // Motion Studio output is always silent; the engine owns the mix
-      scale: req.scale ?? 1,
-      concurrency: req.concurrency ?? 2,
+      scale: req.scale ?? (draft ? 0.5 : 1),
+      // B1: on 2 vCPU, concurrency 1 beat 2 (Chrome + ffmpeg already use both cores). Default: cores - 1, at least 1.
+      concurrency: req.concurrency ?? Math.max(1, (os.availableParallelism?.() ?? os.cpus().length) - 1),
       frameRange: req.frameRange ?? null,
       outputLocation: req.outFile,
       puppeteerInstance: this.browser!,
@@ -113,7 +118,10 @@ export class RemotionRenderer implements Renderer {
   }
 
   async close(): Promise<void> {
-    await this.browser?.close({ silent: true });
+    const b = this.browser;
     this.browser = null;
+    if (!b) return;
+    // Seen in B1: browser.close() can hang after renders finish; never let a job hang on teardown.
+    await Promise.race([b.close({ silent: true }).catch(() => undefined), new Promise((res) => setTimeout(res, 10_000))]);
   }
 }
