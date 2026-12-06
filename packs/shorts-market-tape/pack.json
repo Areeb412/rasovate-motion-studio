@@ -1,0 +1,89 @@
+{
+  "id": "shorts-market-tape",
+  "version": "1.0.0",
+  "name": "Shorts: Market Tape",
+  "family": "format",
+  "suits": "Finance, pricing, and market-move Shorts (#37 Market Tape) driven by real OHLC series and computed delta percentages.",
+  "tokens": {
+    "colors": {
+      "bg": "#090C10",
+      "bg2": "#0D1117",
+      "ink": "#F8FAFC",
+      "muted": "#94A3B8",
+      "accent": "#EF4444",
+      "accent2": "#22C55E",
+      "surface": "#11161F",
+      "soft": "#2A1215",
+      "soft2": "#0E291A",
+      "accentText": "#FCA5A5"
+    },
+    "fonts": {
+      "display": "Space Grotesk",
+      "body": "Inter",
+      "emphasis": "JetBrains Mono",
+      "mono": "JetBrains Mono"
+    },
+    "type": {
+      "headline": 66,
+      "headlineHook": 82,
+      "label": 36,
+      "minText": 32,
+      "weight": 800,
+      "letterSpacing": -1,
+      "uppercase": true
+    },
+    "radius": 18,
+    "shadow": "0 14px 32px rgba(0,0,0,0.48)",
+    "stroke": 1,
+    "emphasis": {
+      "italic": false,
+      "useEmphasisFont": false,
+      "underline": false
+    },
+    "texture": "grid",
+    "decor": false
+  },
+  "motion": {
+    "entry": "type",
+    "spring": {
+      "damping": 18,
+      "stiffness": 210,
+      "mass": 0.7
+    },
+    "transitions": [
+      "cut",
+      "wipe-up"
+    ],
+    "transitionFrames": 6,
+    "cameraPush": 0,
+    "stagger": 2,
+    "bounceMoments": 1
+  },
+  "never": {
+    "crossfade": true,
+    "particles": true,
+    "cameraShake": true,
+    "lensFlare": true,
+    "glowGridFloor": true,
+    "textInCorners": true,
+    "neon": true,
+    "extra": [
+      "Never invent stock prices, candles, or percentage changes; compute changePct strictly from supplied OHLC candles."
+    ]
+  },
+  "layouts": [
+    "shorts-top",
+    "hook-center",
+    "hero-top"
+  ],
+  "parts": [
+    "market-tape",
+    "bar-chart",
+    "stat",
+    "terminal",
+    "icon-cards",
+    "hero-image",
+    "media"
+  ],
+  "imageStyle": "dark financial trading terminal aesthetic with emerald and crimson candlestick geometry, minimal grid, no text"
+}

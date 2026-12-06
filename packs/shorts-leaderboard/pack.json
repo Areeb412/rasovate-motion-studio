@@ -1,0 +1,89 @@
+{
+  "id": "shorts-leaderboard",
+  "version": "1.0.0",
+  "name": "Shorts: Live Leaderboard",
+  "family": "format",
+  "suits": "Animated benchmark rankings, live standings, and race-bar Shorts (Notion Part 7 Live Leaderboard).",
+  "tokens": {
+    "colors": {
+      "bg": "#0B1020",
+      "bg2": "#111936",
+      "ink": "#F8FAFC",
+      "muted": "#94A3B8",
+      "accent": "#38BDF8",
+      "accent2": "#FBBF24",
+      "surface": "#131C33",
+      "soft": "#172A4E",
+      "soft2": "#2B2412",
+      "accentText": "#7DD3FC"
+    },
+    "fonts": {
+      "display": "Space Grotesk",
+      "body": "Inter",
+      "emphasis": "Space Grotesk",
+      "mono": "JetBrains Mono"
+    },
+    "type": {
+      "headline": 64,
+      "headlineHook": 80,
+      "label": 36,
+      "minText": 32,
+      "weight": 800,
+      "letterSpacing": -1,
+      "uppercase": true
+    },
+    "radius": 22,
+    "shadow": "0 16px 36px rgba(0,0,0,0.45)",
+    "stroke": 1,
+    "emphasis": {
+      "italic": false,
+      "useEmphasisFont": false,
+      "underline": false
+    },
+    "texture": "dots",
+    "decor": true
+  },
+  "motion": {
+    "entry": "pop",
+    "spring": {
+      "damping": 16,
+      "stiffness": 210,
+      "mass": 0.75
+    },
+    "transitions": [
+      "cut",
+      "slide-up"
+    ],
+    "transitionFrames": 6,
+    "cameraPush": 0,
+    "stagger": 3,
+    "bounceMoments": 1
+  },
+  "never": {
+    "crossfade": true,
+    "particles": true,
+    "cameraShake": true,
+    "lensFlare": true,
+    "glowGridFloor": true,
+    "textInCorners": true,
+    "neon": true,
+    "extra": [
+      "Never invent leaderboard scores or rankings; every entry value and unit must be supplied in structured data."
+    ]
+  },
+  "layouts": [
+    "shorts-top",
+    "hook-center",
+    "hero-top"
+  ],
+  "parts": [
+    "live-leaderboard",
+    "bar-chart",
+    "stat",
+    "top5-countdown",
+    "icon-cards",
+    "hero-image",
+    "media"
+  ],
+  "imageStyle": "sleek dark sports and data broadcast leaderboard screen with glowing cyan and gold bars, crisp grid lines, no text"
+}

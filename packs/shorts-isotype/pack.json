@@ -1,0 +1,89 @@
+{
+  "id": "shorts-isotype",
+  "version": "1.0.0",
+  "name": "Shorts: Isotype",
+  "family": "format",
+  "suits": "Demographic ratios, survey findings, and pictogram statistic Shorts (#29 Isotype).",
+  "tokens": {
+    "colors": {
+      "bg": "#F3F4F6",
+      "bg2": "#E5E7EB",
+      "ink": "#0F172A",
+      "muted": "#475569",
+      "accent": "#DC2626",
+      "accent2": "#64748B",
+      "surface": "#FFFFFF",
+      "soft": "#FEE2E2",
+      "soft2": "#F1F5F9",
+      "accentText": "#B91C1C"
+    },
+    "fonts": {
+      "display": "Space Grotesk",
+      "body": "Inter",
+      "emphasis": "Space Grotesk",
+      "mono": "JetBrains Mono"
+    },
+    "type": {
+      "headline": 64,
+      "headlineHook": 80,
+      "label": 36,
+      "minText": 32,
+      "weight": 800,
+      "letterSpacing": -1,
+      "uppercase": true
+    },
+    "radius": 24,
+    "shadow": "0 14px 32px rgba(15,23,42,0.08)",
+    "stroke": 0,
+    "emphasis": {
+      "italic": false,
+      "useEmphasisFont": false,
+      "underline": false
+    },
+    "texture": "none",
+    "decor": false
+  },
+  "motion": {
+    "entry": "rise",
+    "spring": {
+      "damping": 18,
+      "stiffness": 200,
+      "mass": 0.75
+    },
+    "transitions": [
+      "cut",
+      "wipe-up"
+    ],
+    "transitionFrames": 6,
+    "cameraPush": 0,
+    "stagger": 2,
+    "bounceMoments": 1
+  },
+  "never": {
+    "crossfade": true,
+    "particles": true,
+    "cameraShake": true,
+    "lensFlare": true,
+    "glowGridFloor": true,
+    "textInCorners": true,
+    "neon": true,
+    "extra": [
+      "Never invent survey ratios or highlight counts; highlightCount and total must come directly from structured data."
+    ]
+  },
+  "layouts": [
+    "shorts-top",
+    "hook-center",
+    "hero-top"
+  ],
+  "parts": [
+    "isotype-stat",
+    "isotype-grid",
+    "bar-chart",
+    "stat",
+    "icon-cards",
+    "hero-image",
+    "media"
+  ],
+  "imageStyle": "clean Swiss Isotype infographic on pale neutral paper with vermilion red highlighted pictograms and cool grey base icons, no text"
+}

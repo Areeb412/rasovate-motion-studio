@@ -1,0 +1,12 @@
+{
+  "crossfade": true,
+  "particles": true,
+  "cameraShake": true,
+  "lensFlare": true,
+  "glowGridFloor": true,
+  "textInCorners": true,
+  "neon": true,
+  "extra": [
+    "Never fabricate comparison stats or final scores; compute the tally strictly from supplied row winners."
+  ]
+}

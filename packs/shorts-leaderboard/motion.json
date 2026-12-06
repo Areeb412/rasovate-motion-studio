@@ -1,0 +1,16 @@
+{
+  "entry": "pop",
+  "spring": {
+    "damping": 16,
+    "stiffness": 210,
+    "mass": 0.75
+  },
+  "transitions": [
+    "cut",
+    "slide-up"
+  ],
+  "transitionFrames": 6,
+  "cameraPush": 0,
+  "stagger": 3,
+  "bounceMoments": 1
+}

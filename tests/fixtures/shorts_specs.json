@@ -1,0 +1,128 @@
+{
+  "quiz-countdown": {
+    "format": "quiz-countdown",
+    "title": "SPACE TRIVIA",
+    "questionNumber": 4,
+    "totalQuestions": 10,
+    "question": "Which planet has the most confirmed moons?",
+    "options": ["Jupiter", "Saturn", "Uranus", "Neptune"],
+    "correctIndex": 1,
+    "countdownSec": 5,
+    "fact": "Saturn has 274 confirmed moons (IAU)."
+  },
+  "top5-countdown": {
+    "format": "top5-countdown",
+    "title": "HIGHEST PEAKS ON EARTH",
+    "items": [
+      { "rank": 5, "title": "Makalu", "metric": "8,485 m", "subtitle": "Nepal / China", "icon": "Mountain" },
+      { "rank": 4, "title": "Lhotse", "metric": "8,516 m", "subtitle": "Nepal / China", "icon": "Mountain" },
+      { "rank": 3, "title": "Kangchenjunga", "metric": "8,586 m", "subtitle": "Nepal / India", "icon": "Mountain" },
+      { "rank": 2, "title": "K2", "metric": "8,611 m", "subtitle": "Pakistan / China", "icon": "Mountain" },
+      { "rank": 1, "title": "Everest", "metric": "8,848 m", "subtitle": "Nepal / China", "icon": "Mountain" }
+    ]
+  },
+  "tier-list": {
+    "format": "tier-list",
+    "title": "VIDEO FORMAT TIER LIST",
+    "items": [
+      { "label": "Reels", "tier": "S", "icon": "Film" },
+      { "label": "Carousels", "tier": "S", "icon": "GalleryHorizontal" },
+      { "label": "Shorts", "tier": "A", "icon": "Clapperboard" },
+      { "label": "Case Study", "tier": "A", "icon": "Briefcase" },
+      { "label": "Quote Card", "tier": "B", "icon": "Sparkles" },
+      { "label": "Polls", "tier": "C", "icon": "MessageCircle" },
+      { "label": "Link Post", "tier": "D", "icon": "Send" }
+    ]
+  },
+  "chat-story": {
+    "format": "chat-story",
+    "title": "CLIENT APPROVAL IN 30 SECONDS",
+    "contact": "Marcus",
+    "status": "Online",
+    "messages": [
+      { "from": "me", "text": "Sent the 30s Blueprint reel draft." },
+      { "from": "them", "text": "Beat 2 looks super crisp!" },
+      { "from": "them", "text": "Can we make the stat card bigger?" },
+      { "from": "me", "text": "Updated beat 2 in 18 seconds." },
+      { "from": "them", "text": "Approved. Schedule it for 9 AM." }
+    ]
+  },
+  "versus-split": {
+    "format": "versus-split",
+    "title": "CAT VS DOG BY THE NUMBERS",
+    "left": { "name": "Cat", "icon": "Cat" },
+    "right": { "name": "Dog", "icon": "Dog" },
+    "stats": [
+      { "label": "SLEEP PER DAY", "leftValue": "12-16 h", "rightValue": "10-14 h", "winner": "left" },
+      { "label": "TOP SPEED", "leftValue": "48 km/h", "rightValue": "70 km/h", "winner": "right" },
+      { "label": "AVG LIFESPAN", "leftValue": "15 yr", "rightValue": "12 yr", "winner": "left" }
+    ]
+  },
+  "myth-or-fact": {
+    "format": "myth-or-fact",
+    "title": "MYTH OR FACT?",
+    "statement": "Humans only use 10% of their brain.",
+    "verdict": "MYTH",
+    "explanation": "Brain scans show almost every region stays active across a normal day."
+  },
+  "recipe-steps": {
+    "format": "recipe-steps",
+    "title": "3-MINUTE OMELETTE",
+    "ingredients": ["Eggs", "Butter", "Salt", "Pepper"],
+    "cookware": "pan",
+    "steps": [
+      { "step": 1, "text": "Whisk eggs with salt", "durationSec": 20 },
+      { "step": 2, "text": "Pour into hot butter", "durationSec": 45 },
+      { "step": 3, "text": "Fold and serve warm", "durationSec": 15 }
+    ]
+  },
+  "market-tape": {
+    "format": "market-tape",
+    "title": "WHY PRICES CRASH",
+    "ticker": [
+      { "symbol": "IDX", "change": "-28%" },
+      { "symbol": "VOL", "change": "+14%" }
+    ],
+    "unit": "$",
+    "candles": [
+      { "o": 100, "h": 105, "l": 98, "c": 104 },
+      { "o": 104, "h": 108, "l": 102, "c": 107 },
+      { "o": 107, "h": 112, "l": 105, "c": 111 },
+      { "o": 111, "h": 114, "l": 106, "c": 108 },
+      { "o": 108, "h": 109, "l": 97, "c": 99 },
+      { "o": 99, "h": 100, "l": 88, "c": 90 },
+      { "o": 90, "h": 92, "l": 78, "c": 80 },
+      { "o": 80, "h": 82, "l": 70, "c": 72 }
+    ]
+  },
+  "timeline-rail": {
+    "format": "timeline-rail",
+    "title": "TECH MILESTONES THAT CHANGED WORK",
+    "events": [
+      { "year": "1973", "text": "First handheld mobile phone call placed.", "icon": "Phone" },
+      { "year": "1992", "text": "First SMS text message sent across a network.", "icon": "MessageCircle" },
+      { "year": "2007", "text": "Touchscreen smartphone reaches mass market.", "icon": "Sparkles" }
+    ]
+  },
+  "isotype": {
+    "format": "isotype",
+    "title": "SLEEP DEFICIT BY THE NUMBERS",
+    "ratioLabel": "1 IN 3",
+    "subtitle": "Adults sleep under 7 hours a night",
+    "highlightCount": 5,
+    "total": 15,
+    "icon": "User"
+  },
+  "live-leaderboard": {
+    "format": "live-leaderboard",
+    "title": "RENDER SPEED BENCHMARK",
+    "unit": "FRAMES / MIN",
+    "liveLabel": "LIVE",
+    "entries": [
+      { "label": "Core Flat", "value": 290, "display": "290" },
+      { "label": "Bold Kinetic", "value": 225, "display": "225" },
+      { "label": "Bouncy Marker", "value": 168, "display": "168" },
+      { "label": "Editorial Swiss", "value": 115, "display": "115" }
+    ]
+  }
+}

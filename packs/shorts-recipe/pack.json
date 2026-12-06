@@ -1,0 +1,89 @@
+{
+  "id": "shorts-recipe",
+  "version": "1.0.0",
+  "name": "Shorts: Recipe Steps",
+  "family": "format",
+  "suits": "Step-by-step cooking and process Shorts (#44 Recipe Steps) with real ingredients and exact countdown timers.",
+  "tokens": {
+    "colors": {
+      "bg": "#6B3F19",
+      "bg2": "#543012",
+      "ink": "#FFFBEB",
+      "muted": "#FDE68A",
+      "accent": "#FBBF24",
+      "accent2": "#22C55E",
+      "surface": "#1C1917",
+      "soft": "#78350F",
+      "soft2": "#451A03",
+      "accentText": "#FEF08A"
+    },
+    "fonts": {
+      "display": "Space Grotesk",
+      "body": "Inter",
+      "emphasis": "Space Grotesk",
+      "mono": "JetBrains Mono"
+    },
+    "type": {
+      "headline": 66,
+      "headlineHook": 80,
+      "label": 36,
+      "minText": 32,
+      "weight": 800,
+      "letterSpacing": 0,
+      "uppercase": true
+    },
+    "radius": 24,
+    "shadow": "0 16px 34px rgba(0,0,0,0.36)",
+    "stroke": 0,
+    "emphasis": {
+      "italic": false,
+      "useEmphasisFont": false,
+      "underline": false
+    },
+    "texture": "none",
+    "decor": true
+  },
+  "motion": {
+    "entry": "rise",
+    "spring": {
+      "damping": 16,
+      "stiffness": 190,
+      "mass": 0.8
+    },
+    "transitions": [
+      "cut",
+      "slide-up"
+    ],
+    "transitionFrames": 6,
+    "cameraPush": 0,
+    "stagger": 3,
+    "bounceMoments": 1
+  },
+  "never": {
+    "crossfade": true,
+    "particles": true,
+    "cameraShake": true,
+    "lensFlare": true,
+    "glowGridFloor": true,
+    "textInCorners": true,
+    "neon": true,
+    "extra": [
+      "Never invent cooking times or ingredients; every duration and step must come from structured input."
+    ]
+  },
+  "layouts": [
+    "shorts-top",
+    "hook-center",
+    "hero-top"
+  ],
+  "parts": [
+    "recipe-steps",
+    "steps",
+    "checklist",
+    "timeline",
+    "icon-cards",
+    "hero-image",
+    "media"
+  ],
+  "imageStyle": "top-down warm walnut wooden kitchen table flat-lay illustration with cast iron skillet and clean utensils, no text"
+}

@@ -58,6 +58,15 @@ export function regions(layout: string, area: Box, text: string, t: Tokens): Reg
       align: "left",
     };
   }
+  if (layout === "shorts-top") {
+    const maxLines = 2;
+    const start = Math.min(t.type.headlineHook, 78);
+    const size = fitSize(text, area.w, start, min, maxLines, perEm);
+    const hh = Math.ceil(size * 1.15 * maxLines);
+    const top = area.y + 8;
+    const vy = top + hh + 24;
+    return { headline: { x: area.x, y: top, w: area.w, h: hh }, visual: { x: area.x, y: vy, w: area.w, h: Math.max(0, area.y + area.h - vy) }, headlineSize: size, align: "center" };
+  }
   if (layout === "hook-center") {
     const size = fitSize(text, area.w, t.type.headlineHook, min, 4, perEm);
     const hh = Math.ceil(size * 1.15 * 4);

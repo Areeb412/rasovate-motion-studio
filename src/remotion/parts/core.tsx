@@ -10,6 +10,7 @@ import type { Tokens, Motion } from "../../packs/types";
 import type { Box } from "../../plan/zones";
 import { MediaPart } from "./media";
 import { EXTRA_PARTS } from "./extra";
+import { SHORTS_PARTS } from "./shorts";
 
 export type PartProps<P = Record<string, unknown>> = { props: P; tokens: Tokens; motion: Motion; box: Box };
 
@@ -243,4 +244,5 @@ export const CORE_PARTS: Record<string, React.FC<PartProps<never>>> = {
   "hero-image": HeroImage as React.FC<PartProps<never>>,
   media: MediaPart as React.FC<PartProps<never>>,
   ...EXTRA_PARTS,
+  ...SHORTS_PARTS,
 };

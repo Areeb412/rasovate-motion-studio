@@ -1,0 +1,89 @@
+{
+  "id": "shorts-tier-list",
+  "version": "1.0.0",
+  "name": "Shorts: Tier List",
+  "family": "format",
+  "suits": "Opinion and benchmark S-to-D ranking Shorts (#40 Tier List) with explicitly assigned tiers.",
+  "tokens": {
+    "colors": {
+      "bg": "#121318",
+      "bg2": "#181A22",
+      "ink": "#F8FAFC",
+      "muted": "#94A3B8",
+      "accent": "#FF6B6B",
+      "accent2": "#FFB347",
+      "surface": "#1D202A",
+      "soft": "#2A2429",
+      "soft2": "#242A36",
+      "accentText": "#FCA5A5"
+    },
+    "fonts": {
+      "display": "Space Grotesk",
+      "body": "Inter",
+      "emphasis": "Space Grotesk",
+      "mono": "JetBrains Mono"
+    },
+    "type": {
+      "headline": 66,
+      "headlineHook": 82,
+      "label": 36,
+      "minText": 32,
+      "weight": 800,
+      "letterSpacing": 0,
+      "uppercase": true
+    },
+    "radius": 18,
+    "shadow": "0 12px 28px rgba(0,0,0,0.4)",
+    "stroke": 2,
+    "emphasis": {
+      "italic": false,
+      "useEmphasisFont": false,
+      "underline": false
+    },
+    "texture": "none",
+    "decor": false
+  },
+  "motion": {
+    "entry": "pop",
+    "spring": {
+      "damping": 16,
+      "stiffness": 220,
+      "mass": 0.7
+    },
+    "transitions": [
+      "cut",
+      "slide-up"
+    ],
+    "transitionFrames": 6,
+    "cameraPush": 0,
+    "stagger": 3,
+    "bounceMoments": 1
+  },
+  "never": {
+    "crossfade": true,
+    "particles": true,
+    "cameraShake": true,
+    "lensFlare": true,
+    "glowGridFloor": true,
+    "textInCorners": true,
+    "neon": true,
+    "extra": [
+      "Never auto-assign or randomize tiers; every item's S/A/B/C/D tier must be explicitly provided."
+    ]
+  },
+  "layouts": [
+    "shorts-top",
+    "hook-center",
+    "hero-top"
+  ],
+  "parts": [
+    "tier-list",
+    "checklist",
+    "compare-split",
+    "stat",
+    "icon-cards",
+    "hero-image",
+    "media"
+  ],
+  "imageStyle": "dark charcoal tier-list board graphic with crisp colorful badge tabs, flat vector icons, no text"
+}

@@ -10,6 +10,8 @@ import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js"
 import { Job } from "../contracts/engine_v1/schema";
 import { runJob } from "../src/jobs/runner";
 import { writeJson } from "../src/jobs/util";
+import { compileShortsJob, type ShortsFormat } from "../src/formats/shorts";
+import shortsFixtures from "../tests/fixtures/shorts_specs.json";
 
 const arg = (k: string, d: string) => {
   const i = process.argv.indexOf(`--${k}`);
@@ -17,7 +19,10 @@ const arg = (k: string, d: string) => {
 };
 const ENGINE = process.env.MS_ENGINE_DIR ?? path.join(os.homedir(), "projects/rasovate-video-engine");
 const voiceId = arg("voice", "rasovate_host_v1");
-const base = Job.parse(JSON.parse(fs.readFileSync(arg("job", "contracts/engine_v1/fixtures/job_30s.json"), "utf8")));
+const shortsFmt = arg("shorts", "") as ShortsFormat | "";
+const base = shortsFmt
+  ? compileShortsJob((shortsFixtures as Record<string, unknown>)[shortsFmt]).job
+  : Job.parse(JSON.parse(fs.readFileSync(arg("job", "contracts/engine_v1/fixtures/job_30s.json"), "utf8")));
 const out = path.resolve("out/e2e");
 fs.mkdirSync(out, { recursive: true });
 const steps: { step: string; ok: boolean; detail?: unknown }[] = [];
@@ -69,12 +74,17 @@ async function main() {
   const words = (tr?.words ?? []).map((w) => ({ w: w.word, s: +(w.start ?? w.source_start ?? 0).toFixed(3), e: +(w.end ?? w.source_end ?? 0).toFixed(3) })).filter((w) => w.w && w.e >= w.s);
   if (!words.length) throw new Error("engine returned no word times");
   const duration = +(words[words.length - 1].e + 0.5).toFixed(2);
-  const job = { ...base, job_id: tag, word_times: words, script: words.map((w) => w.w).join(" "), duration_s: duration, script_approved: true };
+  const compiledShorts = shortsFmt
+    ? compileShortsJob((shortsFixtures as Record<string, unknown>)[shortsFmt], { jobId: tag, clientId: base.client_id, durationSec: duration })
+    : null;
+  const job = compiledShorts
+    ? compiledShorts.job
+    : { ...base, job_id: tag, word_times: words, script: words.map((w) => w.w).join(" "), duration_s: duration, script_approved: true };
   writeJson(path.join(out, "job.json"), job);
 
   // 3. Motion Studio
   const t0 = Date.now();
-  const res = await runJob(job, { onProgress: (m) => console.error(m) });
+  const res = await runJob(job, { plan: compiledShorts?.plan, onProgress: (m) => console.error(m) });
   steps.push({ step: "motion_studio.runJob", ok: res.status === "done", detail: { status: res.status, frames: res.frames, wall_s: (Date.now() - t0) / 1000 } });
   const msDir = path.resolve("jobs", job.client_id, job.job_id);
 

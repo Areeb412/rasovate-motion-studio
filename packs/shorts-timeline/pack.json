@@ -1,0 +1,89 @@
+{
+  "id": "shorts-timeline",
+  "version": "1.0.0",
+  "name": "Shorts: Timeline Rail",
+  "family": "format",
+  "suits": "Historical milestones, company timelines, and chronological explainer Shorts (#28 Timeline Rail).",
+  "tokens": {
+    "colors": {
+      "bg": "#0E3026",
+      "bg2": "#0A241C",
+      "ink": "#F5EFE2",
+      "muted": "#B7C9C1",
+      "accent": "#E2A43B",
+      "accent2": "#F5EFE2",
+      "surface": "#164034",
+      "soft": "#1E4D3E",
+      "soft2": "#2E3A24",
+      "accentText": "#FCD34D"
+    },
+    "fonts": {
+      "display": "Space Grotesk",
+      "body": "Inter",
+      "emphasis": "Instrument Serif",
+      "mono": "JetBrains Mono"
+    },
+    "type": {
+      "headline": 64,
+      "headlineHook": 80,
+      "label": 36,
+      "minText": 32,
+      "weight": 800,
+      "letterSpacing": -1,
+      "uppercase": false
+    },
+    "radius": 22,
+    "shadow": "0 14px 30px rgba(0,0,0,0.32)",
+    "stroke": 0,
+    "emphasis": {
+      "italic": true,
+      "useEmphasisFont": true,
+      "underline": false
+    },
+    "texture": "paper",
+    "decor": false
+  },
+  "motion": {
+    "entry": "rise",
+    "spring": {
+      "damping": 18,
+      "stiffness": 180,
+      "mass": 0.8
+    },
+    "transitions": [
+      "cut",
+      "slide-up"
+    ],
+    "transitionFrames": 7,
+    "cameraPush": 0,
+    "stagger": 4,
+    "bounceMoments": 1
+  },
+  "never": {
+    "crossfade": true,
+    "particles": true,
+    "cameraShake": true,
+    "lensFlare": true,
+    "glowGridFloor": true,
+    "textInCorners": true,
+    "neon": true,
+    "extra": [
+      "Never invent historical years or dates; every milestone must come from structured input."
+    ]
+  },
+  "layouts": [
+    "shorts-top",
+    "hook-center",
+    "hero-top"
+  ],
+  "parts": [
+    "timeline-rail",
+    "timeline",
+    "steps",
+    "stat",
+    "icon-cards",
+    "hero-image",
+    "media"
+  ],
+  "imageStyle": "deep forest green editorial history backdrop with warm cream cards and burnished gold accents, no text"
+}

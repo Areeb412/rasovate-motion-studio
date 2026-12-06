@@ -140,6 +140,50 @@ const FamilyBackdrop: React.FC<{ pack: Pack; area: Box; visualBox: Box; headline
       </div>
     ) : null;
   }
+  if (pack.family === "format") {
+    if (pack.id === "shorts-quiz") {
+      return (
+        <AbsoluteFill
+          style={{
+            pointerEvents: "none",
+            background: "repeating-linear-gradient(135deg, rgba(255,255,255,0.08) 0 28px, transparent 28px 56px), radial-gradient(circle at 50% 20%, rgba(255,237,213,0.18), transparent 60%)",
+          }}
+        />
+      );
+    }
+    if (pack.id === "shorts-recipe") {
+      return (
+        <AbsoluteFill
+          style={{
+            pointerEvents: "none",
+            background:
+              "radial-gradient(ellipse 80% 55% at 50% 48%, rgba(255,215,140,0.16) 0%, transparent 65%), repeating-linear-gradient(90deg, rgba(45,20,4,0.14) 0 3px, rgba(160,104,48,0.06) 3px 90px, rgba(255,220,165,0.04) 90px 180px)",
+          }}
+        />
+      );
+    }
+    if (pack.id === "shorts-market-tape") {
+      return (
+        <AbsoluteFill
+          style={{
+            pointerEvents: "none",
+            background: "radial-gradient(circle at 18% 58%, rgba(34,197,94,0.12) 0%, transparent 46%), radial-gradient(circle at 82% 62%, rgba(239,68,68,0.16) 0%, transparent 50%)",
+          }}
+        />
+      );
+    }
+    if (pack.id === "shorts-top5" || pack.id === "shorts-leaderboard") {
+      return (
+        <AbsoluteFill
+          style={{
+            pointerEvents: "none",
+            background: `radial-gradient(circle at 50% 28%, ${t.colors.soft} 0%, transparent 62%)`,
+          }}
+        />
+      );
+    }
+    return null;
+  }
   if (pack.family === "tech") {
     return (
       <div style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>

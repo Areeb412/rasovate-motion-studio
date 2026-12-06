@@ -23,7 +23,7 @@ import { frameChecks, freezeCheck, sharpnessCheck } from "../qa/media";
 import { beatFrames } from "../remotion/reel/frames";
 import { Checkpoints } from "./state";
 import { UsageLedger } from "./ledger";
-import { readJson, sha, writeJson } from "./util";
+import { codeHash, readJson, sha, writeJson } from "./util";
 import { partNamesNode } from "../build/registry_node";
 
 export type Planner = (job: Job, pack: Pack, ctx: RunContext, critiqueErrors?: string[]) => Promise<BeatPlan>;
@@ -143,7 +143,7 @@ export async function runJob(input: JobInput, o: RunOptions = {}): Promise<JobRe
   // 5. render beats (cached per beat)
   const renderer = o.renderer ?? new RemotionRenderer({ entryPoint: path.join(root, "src/remotion/index.ts"), publicDir: path.join(root, "public") });
   let chunks: ChunkResult[] = [];
-  const renderHash = sha({ finalPlan, zones, platforms: activePlatforms, profile: effectiveJob.profile, pack });
+  const renderHash = sha({ code: codeHash(root), finalPlan, zones, platforms: activePlatforms, profile: effectiveJob.profile, pack });
   await cp.run(
     "render",
     renderHash,

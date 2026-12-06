@@ -23,6 +23,17 @@ export const CORE_PART_NAMES = [
   "flat-scene",
   "isotype-grid",
   "compare-split",
+  "quiz-countdown",
+  "top5-countdown",
+  "tier-list",
+  "chat-story",
+  "versus-split",
+  "myth-or-fact",
+  "recipe-steps",
+  "market-tape",
+  "timeline-rail",
+  "isotype-stat",
+  "live-leaderboard",
 ] as const;
 
 export type LibraryEntry = { name: string; client_id: string; file: string; approved: string; source: "builder-pool"; prompt_hash: string; props_schema?: Record<string, unknown>; tags?: string[] };

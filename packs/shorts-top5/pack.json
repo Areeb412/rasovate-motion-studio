@@ -1,0 +1,90 @@
+{
+  "id": "shorts-top5",
+  "version": "1.0.0",
+  "name": "Shorts: Top 5 Countdown",
+  "family": "format",
+  "suits": "Ranked countdown Shorts (#39 Top 5 Countdown) with grounded rankings, metrics, and locations.",
+  "tokens": {
+    "colors": {
+      "bg": "#0C1324",
+      "bg2": "#111B33",
+      "ink": "#F8FAFC",
+      "muted": "#94A3B8",
+      "accent": "#FBBF24",
+      "accent2": "#38BDF8",
+      "surface": "#162038",
+      "soft": "#1E2D4D",
+      "soft2": "#172554",
+      "accentText": "#FDE047"
+    },
+    "fonts": {
+      "display": "Anton",
+      "body": "Inter",
+      "emphasis": "Space Grotesk",
+      "mono": "JetBrains Mono"
+    },
+    "type": {
+      "headline": 68,
+      "headlineHook": 86,
+      "label": 36,
+      "minText": 32,
+      "weight": 800,
+      "letterSpacing": 1,
+      "uppercase": true
+    },
+    "radius": 24,
+    "shadow": "0 18px 36px rgba(0,0,0,0.45)",
+    "stroke": 0,
+    "emphasis": {
+      "italic": false,
+      "useEmphasisFont": false,
+      "underline": false
+    },
+    "texture": "none",
+    "decor": true
+  },
+  "motion": {
+    "entry": "pop",
+    "spring": {
+      "damping": 14,
+      "stiffness": 210,
+      "mass": 0.75
+    },
+    "transitions": [
+      "cut",
+      "slide-up"
+    ],
+    "transitionFrames": 6,
+    "cameraPush": 0,
+    "stagger": 3,
+    "bounceMoments": 1
+  },
+  "never": {
+    "crossfade": true,
+    "particles": true,
+    "cameraShake": true,
+    "lensFlare": true,
+    "glowGridFloor": true,
+    "textInCorners": true,
+    "neon": true,
+    "extra": [
+      "Never invent rankings, heights, or metrics; every rank and metric must come from structured input."
+    ]
+  },
+  "layouts": [
+    "shorts-top",
+    "hook-center",
+    "hero-top"
+  ],
+  "parts": [
+    "top5-countdown",
+    "stat",
+    "bar-chart",
+    "checklist",
+    "badge-stamp",
+    "icon-cards",
+    "hero-image",
+    "media"
+  ],
+  "imageStyle": "midnight navy editorial ranking card illustration with gold highlights, clean geometric silhouettes, no text"
+}
