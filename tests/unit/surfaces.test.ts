@@ -70,11 +70,74 @@ describe("MCP server", () => {
 describe("surface parity (one domain layer)", () => {
   it("every service operation is reachable from REST and MCP", () => {
     const rest = new Set(ROUTES.map((r) => r[2]));
-    const mcpOps: Record<string, string> = { motion_create: "create", motion_status: "status", motion_get_plan: "plan", motion_stills: "stills", motion_cancel: "cancel", motion_list_packs: "packs", motion_list_parts: "parts", motion_health: "health", motion_render_cutaway: "cutaway", motion_render_stills: "renderStills" };
+    const mcpOps: Record<string, string> = {
+      motion_create: "create",
+      motion_status: "status",
+      motion_get_plan: "plan",
+      motion_stills: "stills",
+      motion_cancel: "cancel",
+      motion_list_packs: "packs",
+      motion_list_parts: "parts",
+      motion_health: "health",
+      motion_render_cutaway: "cutaway",
+      motion_render_stills: "renderStills",
+      motion_revise_beat: "revise",
+      motion_undo: "undo",
+      motion_history: "history",
+      motion_style_preview: "stylePreview",
+      motion_clone_style: "cloneStyle",
+      motion_build_covers: "covers",
+      motion_repurpose: "repurpose",
+      motion_save_rule: "saveRule",
+      motion_list_rules: "rules",
+    };
     const mcp = new Set(MCP_TOOLS.map((t) => mcpOps[t]));
     for (const op of OPERATIONS) {
       expect(rest.has(op), `REST missing ${op}`).toBe(true);
       expect(mcp.has(op), `MCP missing ${op}`).toBe(true);
     }
+  });
+
+  it("wires B2b revise/undo/history, rules, style preview/clone, covers and repurpose through REST", async () => {
+    const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), "ms-b2b-svc-"));
+    fs.mkdirSync(path.join(tmpRoot, "packs/core-flat"), { recursive: true });
+    fs.copyFileSync(path.resolve("packs/core-flat/pack.json"), path.join(tmpRoot, "packs/core-flat/pack.json"));
+    const jobsDir = path.join(tmpRoot, "jobs");
+    const queue = new MemoryQueue();
+    const svc = new MotionService({ root: tmpRoot, jobsDir, queue });
+    const app = buildApi(svc, undefined);
+    await app.inject({ method: "POST", url: "/jobs", payload: job });
+    const dir = path.join(jobsDir, job.client_id, job.job_id);
+    const { planScenes } = await import("../../src/plan/scene");
+    const { loadPack } = await import("../../src/packs/load");
+    const plan = planScenes(await import("../../contracts/engine_v1/schema").then((m) => m.Job.parse(job)), loadPack("core-flat", tmpRoot));
+    fs.writeFileSync(path.join(dir, "plan.json"), JSON.stringify(plan, null, 2));
+
+    const rev = await app.inject({ method: "POST", url: `/jobs/${job.job_id}/beats/2/notes`, payload: { note: "make it bigger" } });
+    expect(rev.statusCode).toBe(202);
+    expect(rev.json().version).toBe(1);
+    const hist = await app.inject({ method: "GET", url: `/jobs/${job.job_id}/history` });
+    expect(hist.json().history).toHaveLength(2);
+    const undone = await app.inject({ method: "POST", url: `/jobs/${job.job_id}/undo` });
+    expect(undone.statusCode).toBe(202);
+    expect(undone.json().restored).toBe(0);
+
+    const prev = await app.inject({ method: "POST", url: "/styles/preview", payload: { pack: "core-flat", sliders: { texture: "grid", corners: 0.2 } } });
+    expect(prev.statusCode).toBe(202);
+    expect(prev.json().variant_id).toMatch(/^core-flat-v/);
+
+    const cloned = await app.inject({ method: "POST", url: "/styles/clone", payload: { dna: { palette: ["#111111", "#FFFFFF", "#FF3366"], type_class: "mono" } } });
+    expect(cloned.statusCode).toBe(202);
+    expect(cloned.json().pack.tokens.fonts.display).toBe("JetBrains Mono");
+
+    const rep = await app.inject({ method: "POST", url: `/jobs/${job.job_id}/repurpose` });
+    expect(rep.statusCode).toBe(202);
+    expect(rep.json().slide_count).toBe(plan.beats.length);
+    expect(rep.json().draft.origin.job_id).toBe(job.job_id);
+
+    const ruleRes = await app.inject({ method: "POST", url: `/clients/${job.client_id}/rules`, payload: { rule: { kind: "pace", value: "fast" } } });
+    expect(ruleRes.statusCode).toBe(200);
+    const rulesList = await app.inject({ method: "GET", url: `/clients/${job.client_id}/rules` });
+    expect(rulesList.json().rules).toHaveLength(1);
   });
 });

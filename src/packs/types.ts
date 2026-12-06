@@ -19,6 +19,8 @@ export const Tokens = z.object({
   shadow: z.string(),
   stroke: z.number().min(0).max(12).default(0),
   emphasis: z.object({ italic: z.boolean().default(false), useEmphasisFont: z.boolean().default(false), underline: z.boolean().default(false) }),
+  texture: z.enum(["none", "paper", "grain", "grid", "dots"]).default("none"),
+  decor: z.boolean().default(true),
 });
 export type Tokens = z.infer<typeof Tokens>;
 
@@ -58,5 +60,7 @@ export const Pack = z.object({
   parts: z.array(z.string()).min(1),
   /** image prompt style for Codex $imagegen (no text in images) */
   imageStyle: z.string().optional(),
+  variantOf: z.string().optional(),
+  sliders: z.record(z.string(), z.unknown()).optional(),
 });
 export type Pack = z.infer<typeof Pack>;

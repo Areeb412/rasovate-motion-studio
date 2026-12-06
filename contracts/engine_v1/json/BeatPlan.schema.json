@@ -195,6 +195,21 @@
             "items": {
               "type": "string"
             }
+          },
+          "style": {
+            "type": "object",
+            "properties": {
+              "headlineScale": {
+                "type": "number",
+                "minimum": 0.7,
+                "maximum": 1.4
+              },
+              "offsetY": {
+                "type": "number",
+                "minimum": -240,
+                "maximum": 240
+              }
+            }
           }
         },
         "required": [

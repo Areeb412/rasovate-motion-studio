@@ -2,12 +2,17 @@
 import fs from "node:fs";
 import path from "node:path";
 import { Job, BeatPlan, type JobInput } from "../contracts/engine_v1/schema";
-import { listPacks, loadPack } from "./packs/load";
+import previewFixture from "../contracts/engine_v1/fixtures/job_30s.json";
+import { listPacks, loadPack, saveVariant } from "./packs/load";
+import { compileVariant, type Sliders, type StyleDnaLite } from "./packs/builder";
 import { readLibrary, CORE_PART_NAMES } from "./build/registry_node";
 import { jobDir, runJob, type RunOptions } from "./jobs/runner";
+import { reviseBeat, undo as undoBeat, readHistory } from "./jobs/revise";
+import { buildCovers } from "./jobs/covers";
+import { readRules, saveRule as saveBrainRule, type StyleRule } from "./plan/brain";
 import { Checkpoints } from "./jobs/state";
 import type { JobQueue, QueueItem } from "./jobs/queue";
-import { readJson, writeJson } from "./jobs/util";
+import { readJson, sha, writeJson } from "./jobs/util";
 
 export type ServiceConfig = { root: string; jobsDir: string; queue: JobQueue; runOptions?: Partial<RunOptions> };
 
@@ -43,6 +48,7 @@ export class MotionService {
     const job = Job.parse(readJson(path.join(dir, "job.request.json")));
     if (item.kind === "cutaway" || job.mode === "cutaways") return this.runCutaways(job);
     if (item.kind === "stills") return this.runStills(job, (item.payload as { frames?: number[] } | null)?.frames);
+    if (item.kind === "covers") return buildCovers(this.cfg.root, dir);
     const given = fs.existsSync(path.join(dir, "plan.override.json")) ? BeatPlan.parse(readJson(path.join(dir, "plan.override.json"))) : undefined;
     return runJob(job, { root: this.cfg.root, jobsDir: this.cfg.jobsDir, ...this.cfg.runOptions, plan: given ?? this.cfg.runOptions?.plan });
   }
@@ -146,10 +152,102 @@ export class MotionService {
     return { core, library: lib.map((e) => ({ name: e.name, client_id: e.client_id, tags: e.tags ?? [], approved: e.approved })) };
   }
 
+  /** motion_revise_beat / POST /jobs/:id/beats/:beat/notes */
+  async revise(jobId: string, beat: number, note: string) {
+    const dir = this.dirFor(jobId);
+    const out = reviseBeat(this.cfg.root, dir, beat, note);
+    if (out.critic.ok) {
+      const clientId = path.basename(path.dirname(dir));
+      await this.cfg.queue.add({ kind: "revise", job_id: jobId, client_id: clientId, payload: { beat, note, version: out.version } });
+    }
+    return { job_id: jobId, ...out, status: out.critic.ok ? "queued" : "rejected" };
+  }
+
+  /** motion_undo / POST /jobs/:id/undo */
+  async undo(jobId: string) {
+    const dir = this.dirFor(jobId);
+    const out = undoBeat(dir);
+    const clientId = path.basename(path.dirname(dir));
+    await this.cfg.queue.add({ kind: "revise", job_id: jobId, client_id: clientId, payload: { undo: true, version: out.version } });
+    return { job_id: jobId, ...out, status: "queued" };
+  }
+
+  /** motion_history / GET /jobs/:id/history */
+  history(jobId: string) {
+    return { job_id: jobId, history: readHistory(this.dirFor(jobId)) };
+  }
+
+  /** motion_style_preview / POST /styles/preview: compile bounded sliders into a pack variant and queue a 5 s preview render */
+  async stylePreview(packId: string, sliders: Partial<Sliders> = {}, dna?: StyleDnaLite) {
+    const base = loadPack(packId, this.cfg.root);
+    const variant = compileVariant(base, sliders, dna);
+    saveVariant(variant, this.cfg.root);
+    const baseJob = Job.parse(previewFixture);
+    const words = baseJob.word_times.filter((w) => w.e <= 5.0);
+    const previewJobId = `prev_${variant.id.replace(/[^a-z0-9_-]/gi, "_")}`.slice(0, 64);
+    await this.create({
+      ...baseJob,
+      job_id: previewJobId,
+      client_id: "preview",
+      style_pack: variant.id,
+      duration_s: 5,
+      word_times: words,
+      script: words.map((w) => w.w).join(" "),
+      profile: "final",
+      script_approved: true,
+      image_gen: false,
+    });
+    return { variant_id: variant.id, job_id: previewJobId, status: "queued", pack: variant };
+  }
+
+  /** motion_clone_style / POST /styles/clone (doc 29 s6): compile a Reference Lab Style DNA into a pack variant (closeness 0.8) + 5 s preview */
+  async cloneStyle(dna: StyleDnaLite, basePack = "core-flat", sliders: Partial<Sliders> = {}) {
+    return this.stylePreview(basePack, { ...sliders, closeness: sliders.closeness ?? 0.8 }, dna);
+  }
+
+  /** motion_build_covers / POST /jobs/:id/covers: render hero beat covers at all platform sizes */
+  async covers(jobId: string) {
+    const dir = this.dirFor(jobId);
+    const clientId = path.basename(path.dirname(dir));
+    await this.cfg.queue.add({ kind: "covers", job_id: jobId, client_id: clientId, payload: null });
+    return { job_id: jobId, status: "queued" };
+  }
+
+  /** motion_repurpose / POST /jobs/:id/repurpose (RP-P25): reel -> editable carousel draft (with origin link, ready for B6) + covers */
+  async repurpose(jobId: string) {
+    const dir = this.dirFor(jobId);
+    const planFile = path.join(dir, fs.existsSync(path.join(dir, "plan.override.json")) ? "plan.override.json" : "plan.json");
+    if (!fs.existsSync(planFile)) throw new Error("plan not ready");
+    const plan = BeatPlan.parse(readJson(planFile));
+    const hookWords = (plan.beats[0]?.headline?.text ?? plan.beats[0]?.words ?? "").split(/\s+/).slice(0, 8).join(" ");
+    const draft = {
+      origin: { job_id: jobId, style_pack: plan.style_pack, plan_hash: sha(plan) },
+      status: "draft_for_review",
+      slides: [
+        { index: 1, role: "hook", headline: hookWords, beat_id: plan.beats[0]?.id ?? 1 },
+        ...plan.beats.slice(1).map((b, i) => ({ index: i + 2, role: i === plan.beats.length - 2 ? "cta" : "value", headline: b.headline?.text ?? b.words, beat_id: b.id, parts: b.parts })),
+      ],
+    };
+    const outFile = path.join(dir, "repurpose", "carousel_draft.json");
+    writeJson(outFile, draft);
+    await this.covers(jobId);
+    return { job_id: jobId, carousel_draft: path.relative(dir, outFile), slide_count: draft.slides.length, covers_status: "queued", draft };
+  }
+
+  /** motion_save_rule / POST /clients/:client/rules */
+  saveRule(clientId: string, rule: StyleRule, source = "chat") {
+    return saveBrainRule(this.cfg.root, clientId, rule, source);
+  }
+
+  /** motion_list_rules / GET /clients/:client/rules */
+  rules(clientId: string) {
+    return { client_id: clientId, rules: readRules(this.cfg.root, clientId) };
+  }
+
   health() {
     return { ok: true, service: "motion-studio", contract: "engine_v1", renderer: "remotion", packs: this.packs().length, licence: fs.existsSync(path.join(this.cfg.root, "state/licence_status.json")) ? readJson(path.join(this.cfg.root, "state/licence_status.json")) : null };
   }
 }
 
 /** The operations every front end must expose (checked by tests/unit/surfaces.test.ts). */
-export const OPERATIONS = ["create", "status", "plan", "stills", "cancel", "packs", "parts", "health", "cutaway", "renderStills"] as const;
+export const OPERATIONS = ["create", "status", "plan", "stills", "cancel", "packs", "parts", "health", "cutaway", "renderStills", "revise", "undo", "history", "stylePreview", "cloneStyle", "covers", "repurpose", "saveRule", "rules"] as const;

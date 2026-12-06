@@ -93,6 +93,11 @@ export type PartRef = z.infer<typeof PartRef>;
 
 export const Sfx = z.object({ cue: z.string().min(1), at: sec, gain_db: z.number().min(-40).max(0).default(-18) });
 
+export const BeatStyle = z.object({
+  headlineScale: z.number().min(0.7).max(1.4).optional(),
+  offsetY: z.number().min(-240).max(240).optional(),
+});
+
 export const Beat = z.object({
   id: z.number().int().min(1),
   from: sec,
@@ -106,6 +111,7 @@ export const Beat = z.object({
   sfx: z.array(Sfx).default([]),
   images: z.array(z.string()).default([]),
   notes: z.array(z.string()).default([]),
+  style: BeatStyle.optional(),
 });
 export type Beat = z.infer<typeof Beat>;
 

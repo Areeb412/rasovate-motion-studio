@@ -18,6 +18,15 @@ export const ROUTES = [
   ["GET", "/health", "health"],
   ["POST", "/cutaways", "cutaway"],
   ["POST", "/jobs/:id/stills", "renderStills"],
+  ["POST", "/jobs/:id/beats/:beat/notes", "revise"],
+  ["POST", "/jobs/:id/undo", "undo"],
+  ["GET", "/jobs/:id/history", "history"],
+  ["POST", "/styles/preview", "stylePreview"],
+  ["POST", "/styles/clone", "cloneStyle"],
+  ["POST", "/jobs/:id/covers", "covers"],
+  ["POST", "/jobs/:id/repurpose", "repurpose"],
+  ["POST", "/clients/:client/rules", "saveRule"],
+  ["GET", "/clients/:client/rules", "rules"],
 ] as const;
 
 export function buildApi(svc: MotionService, token = process.env.MS_API_TOKEN): FastifyInstance {
@@ -29,10 +38,10 @@ export function buildApi(svc: MotionService, token = process.env.MS_API_TOKEN): 
   app.setErrorHandler((err, _req, reply) => {
     if (err instanceof ZodError) return reply.code(400).send({ error: "invalid input", issues: err.issues.map((i) => `${i.path.join(".")}: ${i.message}`) });
     const msg = String((err as Error)?.message ?? err);
-    const code = /unknown job|not ready|unknown style pack/.test(msg) ? 404 : /refused|required/.test(msg) ? 422 : 500;
+    const code = /unknown job|not ready|unknown style pack|no beat/.test(msg) ? 404 : /refused|required|nothing to undo/.test(msg) ? 422 : 500;
     return reply.code(code).send({ error: msg });
   });
-  type P = { id: string; file?: string };
+  type P = { id: string; file?: string; beat?: string; client?: string };
   app.post("/jobs", async (req, reply) => reply.code(202).send(await svc.create(req.body as never)));
   app.get("/jobs/:id", async (req) => svc.status((req.params as P).id));
   app.get("/jobs/:id/plan", async (req) => svc.plan((req.params as P).id));
@@ -52,5 +61,28 @@ export function buildApi(svc: MotionService, token = process.env.MS_API_TOKEN): 
   app.get("/health", async () => svc.health());
   app.post("/cutaways", async (req, reply) => reply.code(202).send(await svc.cutaway(req.body as never)));
   app.post("/jobs/:id/stills", async (req, reply) => reply.code(202).send(await svc.renderStills((req.params as P).id, (req.body as { frames?: number[] } | undefined)?.frames)));
+  app.post("/jobs/:id/beats/:beat/notes", async (req, reply) => {
+    const p = req.params as P;
+    const body = (req.body ?? {}) as { note?: string };
+    if (!body.note) return reply.code(400).send({ error: "note required" });
+    return reply.code(202).send(await svc.revise(p.id, Number(p.beat), body.note));
+  });
+  app.post("/jobs/:id/undo", async (req, reply) => reply.code(202).send(await svc.undo((req.params as P).id)));
+  app.get("/jobs/:id/history", async (req) => svc.history((req.params as P).id));
+  app.post("/styles/preview", async (req, reply) => {
+    const b = (req.body ?? {}) as { pack: string; sliders?: Record<string, unknown>; dna?: Record<string, unknown> };
+    return reply.code(202).send(await svc.stylePreview(b.pack, b.sliders as never, b.dna as never));
+  });
+  app.post("/styles/clone", async (req, reply) => {
+    const b = (req.body ?? {}) as { pack?: string; dna: Record<string, unknown>; sliders?: Record<string, unknown> };
+    return reply.code(202).send(await svc.cloneStyle(b.dna as never, b.pack, b.sliders as never));
+  });
+  app.post("/jobs/:id/covers", async (req, reply) => reply.code(202).send(await svc.covers((req.params as P).id)));
+  app.post("/jobs/:id/repurpose", async (req, reply) => reply.code(202).send(await svc.repurpose((req.params as P).id)));
+  app.post("/clients/:client/rules", async (req) => {
+    const b = (req.body ?? {}) as { rule: unknown; source?: string };
+    return svc.saveRule((req.params as P).client!, b.rule as never, b.source);
+  });
+  app.get("/clients/:client/rules", async (req) => svc.rules((req.params as P).client!));
   return app;
 }

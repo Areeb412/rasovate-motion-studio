@@ -8,6 +8,7 @@ import { evolvePath } from "@remotion/paths";
 import { makeRect } from "@remotion/shapes";
 import type { Tokens, Motion } from "../../packs/types";
 import type { Box } from "../../plan/zones";
+import { MediaPart } from "./media";
 
 export type PartProps<P = Record<string, unknown>> = { props: P; tokens: Tokens; motion: Motion; box: Box };
 
@@ -206,4 +207,5 @@ export const CORE_PARTS: Record<string, React.FC<PartProps<never>>> = {
   phone: Phone as React.FC<PartProps<never>>,
   flow: Flow as React.FC<PartProps<never>>,
   "hero-image": HeroImage as React.FC<PartProps<never>>,
+  media: MediaPart as React.FC<PartProps<never>>,
 };

@@ -52,10 +52,22 @@ async function main() {
       return print(local().packs());
     case "parts":
       return print(local().parts(args[0]));
+    case "revise":
+      return print(await local().revise(args[0], Number(args[1]), args.slice(2).join(" ")));
+    case "undo":
+      return print(await local().undo(args[0]));
+    case "history":
+      return print(local().history(args[0]));
+    case "covers":
+      return print(await local().covers(args[0]));
+    case "repurpose":
+      return print(await local().repurpose(args[0]));
+    case "rules":
+      return print(local().rules(args[0]));
     case "health":
       return print(local().health());
     default:
-      console.error("usage: cli.ts serve|mcp|run <job.json>|status <id>|plan <id>|stills <id>|packs|parts [pack]|health");
+      console.error("usage: cli.ts serve|mcp|run <job.json>|status <id>|plan <id>|stills <id>|revise <id> <beat> <note>|undo <id>|history <id>|covers <id>|repurpose <id>|rules <client>|packs|parts [pack]|health");
       process.exit(2);
   }
 }

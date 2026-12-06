@@ -2,7 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
-export const CORE_PART_NAMES = ["icon-cards", "stat", "steps", "checklist", "phone", "flow", "hero-image"] as const;
+export const CORE_PART_NAMES = ["icon-cards", "stat", "steps", "checklist", "phone", "flow", "hero-image", "media"] as const;
 
 export type LibraryEntry = { name: string; client_id: string; file: string; approved: string; source: "builder-pool"; prompt_hash: string; props_schema?: Record<string, unknown>; tags?: string[] };
 
