@@ -29,6 +29,9 @@ export const QaProbe: React.FC<{ beat: number; enabled: boolean }> = ({ beat, en
   useLayoutEffect(() => {
     if (!enabled || !ref.current) return;
     const root = ref.current.closest("[data-beat-root]") ?? document.body;
+    const rootRect = root.getBoundingClientRect();
+    const ox = rootRect.x;
+    const oy = rootRect.y;
     const texts: ProbeText[] = [];
     root.querySelectorAll("[data-word],[data-text-slot]").forEach((el) => {
       if (el.hasAttribute("data-text-slot") && el.querySelector("[data-word]")) return; // container of words: words are logged one by one
@@ -37,7 +40,7 @@ export const QaProbe: React.FC<{ beat: number; enabled: boolean }> = ({ beat, en
       texts.push({
         slot: el.getAttribute("data-text-slot") ?? "headline-word",
         text: (el.textContent ?? "").trim(),
-        x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height),
+        x: Math.round(r.x - ox), y: Math.round(r.y - oy), w: Math.round(r.width), h: Math.round(r.height),
         fontPx: parseFloat(cs.fontSize),
         color: el instanceof SVGElement ? cs.fill : cs.color,
         bg: backgroundBehind(el),

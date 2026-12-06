@@ -10,6 +10,8 @@ import { GlossyBeat3D } from "./spike/GlossyBeat3D";
 import fixture from "../../tests/fixtures/spike_b1.json";
 import { MotionReel, type MotionReelProps } from "./reel/MotionReel";
 import { PartPreview, type PartPreviewProps } from "./reel/PartPreview";
+import { StillSlide, type StillSlideProps } from "./stills/StillSlide";
+import { AnimatedOffer, type AnimatedOfferProps } from "./stills/AnimatedOffer";
 import jobFixture from "../../contracts/engine_v1/fixtures/job_30s.json";
 import packFixture from "../../packs/core-flat/pack.json";
 import { Job, SafeZones } from "../../contracts/engine_v1/schema";
@@ -68,9 +70,70 @@ const reelDefaults: MotionReelProps = {
 };
 
 const previewDefaults: PartPreviewProps = { part: "stat", props: { value: "five", label: "posts", at: 0.2 }, pack: fxPack, box: { x: 64, y: 500, w: 856, h: 700 }, seconds: 3 };
+const stillDefaults: StillSlideProps & { width?: number; height?: number; seconds?: number } = {
+  kind: "carousel",
+  pack: fxPack,
+  slide: { role: "hook", headline: "One script becomes five posts", body: "Built in your brand pack." },
+  slideIndex: 0,
+  slideTotal: 1,
+  grammar: "how-to",
+  width: 1080,
+  height: 1350,
+  seconds: 3,
+};
+const offerDefaults: AnimatedOfferProps & { width?: number; height?: number } = {
+  spec: {
+    id: "offer_default",
+    client_id: "default",
+    style_pack: "core-flat",
+    type: "countdown",
+    aspect: "4:5",
+    duration_s: 5,
+    brand_name: "RASOVATE",
+    headline: "BLACK FRIDAY STUDIO PASS",
+    offerBadge: "40% OFF",
+    promoCode: "STUDIO40",
+    ctaLabel: "CLAIM NOW",
+    batteryStartPct: 18,
+    winIndex: 0,
+  },
+  pack: fxPack,
+  width: 1080,
+  height: 1350,
+};
 
 export const Root: React.FC = () => (
   <>
+    <Composition
+      id="StillSlide"
+      component={StillSlide}
+      durationInFrames={90}
+      fps={FINAL_FPS}
+      width={1080}
+      height={1350}
+      defaultProps={stillDefaults}
+      calculateMetadata={({ props }) => ({
+        width: (props as { width?: number }).width ?? 1080,
+        height: (props as { height?: number }).height ?? 1350,
+        fps: FINAL_FPS,
+        durationInFrames: Math.max(1, Math.round(((props as { seconds?: number }).seconds ?? 3) * FINAL_FPS)),
+      })}
+    />
+    <Composition
+      id="AnimatedOffer"
+      component={AnimatedOffer}
+      durationInFrames={150}
+      fps={FINAL_FPS}
+      width={1080}
+      height={1350}
+      defaultProps={offerDefaults}
+      calculateMetadata={({ props }) => ({
+        width: (props as { width?: number }).width ?? 1080,
+        height: (props as { height?: number }).height ?? 1350,
+        fps: FINAL_FPS,
+        durationInFrames: Math.max(30, Math.round((props.spec?.duration_s ?? 5) * FINAL_FPS)),
+      })}
+    />
     <Composition
       id="PartPreview"
       component={PartPreview}

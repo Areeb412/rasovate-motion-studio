@@ -64,6 +64,12 @@ async function main() {
       return print(await local().repurpose(args[0]));
     case "rules":
       return print(local().rules(args[0]));
+    case "carousel":
+      return print(await local().renderCarousel(JSON.parse(fs.readFileSync(args[0], "utf8"))));
+    case "post":
+      return print(await local().renderPost(JSON.parse(fs.readFileSync(args[0], "utf8"))));
+    case "offer":
+      return print(await local().renderOffer(JSON.parse(fs.readFileSync(args[0], "utf8"))));
     case "health":
       return print(local().health());
     default:

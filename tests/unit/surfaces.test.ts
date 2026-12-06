@@ -90,6 +90,9 @@ describe("surface parity (one domain layer)", () => {
       motion_repurpose: "repurpose",
       motion_save_rule: "saveRule",
       motion_list_rules: "rules",
+      motion_render_carousel: "renderCarousel",
+      motion_render_post: "renderPost",
+      motion_render_offer: "renderOffer",
     };
     const mcp = new Set(MCP_TOOLS.map((t) => mcpOps[t]));
     for (const op of OPERATIONS) {

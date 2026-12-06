@@ -13,6 +13,8 @@ import { readRules, saveRule as saveBrainRule, type StyleRule } from "./plan/bra
 import { Checkpoints } from "./jobs/state";
 import type { JobQueue, QueueItem } from "./jobs/queue";
 import { readJson, sha, writeJson } from "./jobs/util";
+import { AnimatedOfferSpec, CarouselSpec, SinglePostSpec, type AnimatedOfferSpecInput, type CarouselSpecInput, type SinglePostSpecInput } from "./stills/schema";
+import { renderAnimatedOffer, renderCarousel as runCarouselRender, renderSinglePost as runPostRender } from "./stills/render";
 
 export type ServiceConfig = { root: string; jobsDir: string; queue: JobQueue; runOptions?: Partial<RunOptions> };
 
@@ -44,6 +46,9 @@ export class MotionService {
 
   /** queue worker */
   async handle(item: QueueItem): Promise<unknown> {
+    if (item.kind === "carousel") return runCarouselRender(item.payload as CarouselSpecInput, { root: this.cfg.root, outRoot: path.join(this.cfg.jobsDir, "_stills") });
+    if (item.kind === "post") return runPostRender(item.payload as SinglePostSpecInput, { root: this.cfg.root, outRoot: path.join(this.cfg.jobsDir, "_stills") });
+    if (item.kind === "offer") return renderAnimatedOffer(item.payload as AnimatedOfferSpecInput, { root: this.cfg.root, outRoot: path.join(this.cfg.jobsDir, "_stills") });
     const dir = this.dirFor(item.job_id);
     const job = Job.parse(readJson(path.join(dir, "job.request.json")));
     if (item.kind === "cutaway" || job.mode === "cutaways") return this.runCutaways(job);
@@ -244,10 +249,34 @@ export class MotionService {
     return { client_id: clientId, rules: readRules(this.cfg.root, clientId) };
   }
 
+  /** motion_render_carousel / POST /stills/carousel (B6): render multi-slide carousel (PNG + LinkedIn PDF + contact sheet + optional MP4) */
+  async renderCarousel(specIn: CarouselSpecInput) {
+    const spec = CarouselSpec.parse(specIn);
+    loadPack(spec.style_pack, this.cfg.root);
+    await this.cfg.queue.add({ kind: "carousel", job_id: spec.id, client_id: spec.client_id, payload: spec });
+    return { id: spec.id, grammar: spec.grammar, aspect: spec.aspect, slide_count: spec.slides.length, status: "queued" };
+  }
+
+  /** motion_render_post / POST /stills/post (B6): render static single post (8 types) */
+  async renderPost(specIn: SinglePostSpecInput) {
+    const spec = SinglePostSpec.parse(specIn);
+    loadPack(spec.style_pack, this.cfg.root);
+    await this.cfg.queue.add({ kind: "post", job_id: spec.id, client_id: spec.client_id, payload: spec });
+    return { id: spec.id, type: spec.type, aspect: spec.aspect, status: "queued" };
+  }
+
+  /** motion_render_offer / POST /stills/offer (B6): render animated offer / Black Friday post (7 types) */
+  async renderOffer(specIn: AnimatedOfferSpecInput) {
+    const spec = AnimatedOfferSpec.parse(specIn);
+    loadPack(spec.style_pack, this.cfg.root);
+    await this.cfg.queue.add({ kind: "offer", job_id: spec.id, client_id: spec.client_id, payload: spec });
+    return { id: spec.id, type: spec.type, aspect: spec.aspect, status: "queued" };
+  }
+
   health() {
     return { ok: true, service: "motion-studio", contract: "engine_v1", renderer: "remotion", packs: this.packs().length, licence: fs.existsSync(path.join(this.cfg.root, "state/licence_status.json")) ? readJson(path.join(this.cfg.root, "state/licence_status.json")) : null };
   }
 }
 
 /** The operations every front end must expose (checked by tests/unit/surfaces.test.ts). */
-export const OPERATIONS = ["create", "status", "plan", "stills", "cancel", "packs", "parts", "health", "cutaway", "renderStills", "revise", "undo", "history", "stylePreview", "cloneStyle", "covers", "repurpose", "saveRule", "rules"] as const;
+export const OPERATIONS = ["create", "status", "plan", "stills", "cancel", "packs", "parts", "health", "cutaway", "renderStills", "revise", "undo", "history", "stylePreview", "cloneStyle", "covers", "repurpose", "saveRule", "rules", "renderCarousel", "renderPost", "renderOffer"] as const;

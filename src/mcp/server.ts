@@ -5,6 +5,7 @@ import { z } from "zod";
 import { Job } from "../../contracts/engine_v1/schema";
 import { Sliders, StyleDnaLite } from "../packs/builder";
 import { StyleRule } from "../plan/brain";
+import { AnimatedOfferSpec, CarouselSpec, SinglePostSpec } from "../stills/schema";
 import type { MotionService } from "../service";
 
 type Extra = Record<string, (args: Record<string, unknown>) => Promise<unknown> | unknown>;
@@ -40,6 +41,9 @@ export const MCP_TOOLS = [
   "motion_repurpose",
   "motion_save_rule",
   "motion_list_rules",
+  "motion_render_carousel",
+  "motion_render_post",
+  "motion_render_offer",
 ] as const;
 
 export function buildMcp(svc: MotionService, extra: Extra = {}): McpServer {
@@ -64,6 +68,9 @@ export function buildMcp(svc: MotionService, extra: Extra = {}): McpServer {
   s.registerTool("motion_repurpose", { description: "Repurpose a planned reel into an editable carousel draft (with origin link) plus platform covers.", inputSchema: id }, async ({ job_id }) => wrap(() => svc.repurpose(job_id))());
   s.registerTool("motion_save_rule", { description: "Save a liked style choice to the client brain (style_rules.json + style_rules.md).", inputSchema: { client_id: z.string(), rule: StyleRule, source: z.string().optional() } }, async ({ client_id, rule, source }) => wrap(() => svc.saveRule(client_id, rule, source))());
   s.registerTool("motion_list_rules", { description: "List saved client brain style rules.", inputSchema: { client_id: z.string() } }, async ({ client_id }) => wrap(() => svc.rules(client_id))());
+  s.registerTool("motion_render_carousel", { description: "Render a multi-slide carousel (9 format grammars) as PNGs + LinkedIn PDF + contact sheet + optional MP4.", inputSchema: { spec: CarouselSpec } }, async ({ spec }) => wrap(() => svc.renderCarousel(spec))());
+  s.registerTool("motion_render_post", { description: "Render a static single post (8 types: quote, stat, tip, announcement, testimonial, before-after, event, offer).", inputSchema: { spec: SinglePostSpec } }, async ({ spec }) => wrap(() => svc.renderPost(spec))());
+  s.registerTool("motion_render_offer", { description: "Render an animated offer / Black Friday post (7 types: countdown, low-battery, spin-to-win, billboard, branded-bag, photo-pile, basket-fill).", inputSchema: { spec: AnimatedOfferSpec } }, async ({ spec }) => wrap(() => svc.renderOffer(spec))());
   for (const [name, fn] of Object.entries(extra)) {
     s.registerTool(name, { description: `${name} (see docs/MCP.md)`, inputSchema: { args: z.record(z.string(), z.unknown()) } }, async ({ args }) => wrap(() => fn(args))());
   }

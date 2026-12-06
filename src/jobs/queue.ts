@@ -2,7 +2,7 @@
 import { Queue, Worker, type Job as BullJob } from "bullmq";
 import IORedis from "ioredis";
 
-export type QueueItem = { kind: "render" | "stills" | "cutaway" | "revise" | "covers"; job_id: string; client_id: string; payload: unknown };
+export type QueueItem = { kind: "render" | "stills" | "cutaway" | "revise" | "covers" | "carousel" | "post" | "offer"; job_id: string; client_id: string; payload: unknown };
 export type Handler = (item: QueueItem) => Promise<unknown>;
 
 export interface JobQueue {

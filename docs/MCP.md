@@ -20,11 +20,12 @@ One domain layer (`src/service.ts`) behind three surfaces; `tests/unit/surfaces.
 | stylePreview | `motion_style_preview {pack, sliders?, dna?}` | `POST /styles/preview` | compile bounded sliders into a pack variant and queue a 5 s preview |
 | cloneStyle | `motion_clone_style {dna, pack?, sliders?}` | `POST /styles/clone` | compile a Reference Lab Style DNA into a pack variant (closeness 0.8) + 5 s preview |
 | covers | `motion_build_covers {job_id}` | `POST /jobs/:id/covers` | render native hero-beat covers at 9:16, 4:5, 1:1 and 16:9 |
-| repurpose | `motion_repurpose {job_id}` | `POST /jobs/:id/repurpose` | reel -> editable carousel draft (with origin link, ready for B6) + covers |
+| repurpose | `motion_repurpose {job_id}` | `POST /jobs/:id/repurpose` | reel -> editable carousel draft (with origin link, ready for still-mode render) + covers |
 | saveRule | `motion_save_rule {client_id, rule, source?}` | `POST /clients/:client/rules` | save a liked choice to the client brain (`style_rules.json` + `style_rules.md`) |
 | rules | `motion_list_rules {client_id}` | `GET /clients/:client/rules` | list saved client brain style rules |
-
-B6 adds still-mode PNG/PDF carousel rendering tools.
+| renderCarousel | `motion_render_carousel {spec}` | `POST /stills/carousel` | render a multi-slide carousel (9 format grammars) as PNGs (`4:5`/`1:1`/`9:16`), LinkedIn PDF, contact sheet, optional per-slide MP4, and per-slide DOM QA |
+| renderPost | `motion_render_post {spec}` | `POST /stills/post` | render a static single post (8 types: `quote`, `stat`, `tip`, `announcement`, `testimonial`, `before-after`, `event`, `offer`) with DOM QA |
+| renderOffer | `motion_render_offer {spec}` | `POST /stills/offer` | render an animated offer / Black Friday post (7 types: `countdown`, `low-battery`, `spin-to-win`, `billboard`, `branded-bag`, `photo-pile`, `basket-fill`) as stills + MP4 + DOM QA |
 
 ## Run
 

@@ -27,6 +27,9 @@ export const ROUTES = [
   ["POST", "/jobs/:id/repurpose", "repurpose"],
   ["POST", "/clients/:client/rules", "saveRule"],
   ["GET", "/clients/:client/rules", "rules"],
+  ["POST", "/stills/carousel", "renderCarousel"],
+  ["POST", "/stills/post", "renderPost"],
+  ["POST", "/stills/offer", "renderOffer"],
 ] as const;
 
 export function buildApi(svc: MotionService, token = process.env.MS_API_TOKEN): FastifyInstance {
@@ -84,5 +87,8 @@ export function buildApi(svc: MotionService, token = process.env.MS_API_TOKEN): 
     return svc.saveRule((req.params as P).client!, b.rule as never, b.source);
   });
   app.get("/clients/:client/rules", async (req) => svc.rules((req.params as P).client!));
+  app.post("/stills/carousel", async (req, reply) => reply.code(202).send(await svc.renderCarousel(req.body as never)));
+  app.post("/stills/post", async (req, reply) => reply.code(202).send(await svc.renderPost(req.body as never)));
+  app.post("/stills/offer", async (req, reply) => reply.code(202).send(await svc.renderOffer(req.body as never)));
   return app;
 }
