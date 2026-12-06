@@ -9,3 +9,4 @@ jobs/
 cache/
 *.log
 .remotion/
+public/gen/

@@ -1,6 +1,6 @@
 {
   "name": "rasovate-motion-studio",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Motion Studio: timed script -> coded motion video and stills (Remotion renderer), paired with the Rasovate video engine.",
   "type": "module",
@@ -9,8 +9,13 @@
   },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "vitest run",
-    "test:golden": "vitest run tests/golden",
+    "test": "vitest run --project unit",
+    "test:render": "vitest run --project render",
+    "quick": "taskset -c 0,1 tsx scripts/quick_render.ts",
+    "e2e": "tsx scripts/e2e_engine.ts",
+    "schemas": "tsx scripts/export_schemas.ts",
+    "serve": "tsx src/cli.ts serve",
+    "mcp": "tsx src/cli.ts mcp",
     "spike": "tsx scripts/spike.ts",
     "ci": "bash scripts/ci.sh"
   },

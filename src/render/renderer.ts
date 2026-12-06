@@ -16,6 +16,10 @@ export type VideoRequest = {
   concurrency?: number;
   frameRange?: [number, number];
   onProgress?: (p: number) => void;
+  /** browser console lines (used by the QA probe) */
+  onLog?: (text: string) => void;
+  /** force keyframes at these seconds (relative to the first rendered frame) so the file can be split losslessly */
+  keyframesAt?: number[];
 };
 
 export type StillRequest = {
@@ -24,6 +28,7 @@ export type StillRequest = {
   frame: number;
   outFile: string;
   scale?: number;
+  onLog?: (text: string) => void;
 };
 
 export type VideoResult = { outFile: string; frames: number; ms: number };

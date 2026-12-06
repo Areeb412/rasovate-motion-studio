@@ -26,7 +26,7 @@ if systemd-run --user --scope -q -p MemoryMax=1G true 2>/dev/null; then
   done
   peak=0; cpu_us=0
   while kill -0 "$pid" 2>/dev/null; do
-    if [[ -n "$cg" && -r "/sys/fs/cgroup$cg/memory.peak" ]]; then peak=$(cat "/sys/fs/cgroup$cg/memory.peak"); cpu_us=$(awk '/^usage_usec/ {print $2}' "/sys/fs/cgroup$cg/cpu.stat"); fi
+    if [[ -n "$cg" && -r "/sys/fs/cgroup$cg/memory.peak" ]]; then peak=$(cat "/sys/fs/cgroup$cg/memory.peak" 2>/dev/null || echo "$peak"); c=$(awk '/^usage_usec/ {print $2}' "/sys/fs/cgroup$cg/cpu.stat" 2>/dev/null); [[ -n "$c" ]] && cpu_us=$c; fi
     sleep 0.2
   done
   wait "$pid"; rc=$?

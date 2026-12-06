@@ -6,5 +6,5 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.."
 source .toolchain/env.sh
 bash scripts/fetch_fonts.sh >/dev/null
 npx tsc -p tsconfig.json --noEmit
-npx vitest run
+npx vitest run --project unit
 echo "ci ok"

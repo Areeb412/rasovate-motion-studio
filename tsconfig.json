@@ -10,8 +10,24 @@
     "resolveJsonModule": true,
     "isolatedModules": true,
     "noEmit": true,
-    "lib": ["ES2022", "DOM", "DOM.Iterable"],
-    "types": ["node"]
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "types": [
+      "node"
+    ]
   },
-  "include": ["src", "scripts", "tests", "contracts", "packs"]
+  "include": [
+    "src",
+    "scripts",
+    "tests",
+    "contracts",
+    "packs"
+  ],
+  "exclude": [
+    "tests/fixtures/fake_codex",
+    "src/remotion/parts/library/**/*.rejected"
+  ]
 }

@@ -1,0 +1,113 @@
+{
+  "$id": "rasovate.motion.engine_v1.JobResult",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "contract": {
+      "default": "engine_v1",
+      "type": "string",
+      "const": "engine_v1"
+    },
+    "job_id": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "done",
+        "failed",
+        "needs_review"
+      ]
+    },
+    "motion_mp4": {
+      "type": "string"
+    },
+    "beats_json": {
+      "type": "string"
+    },
+    "sfx_cues_json": {
+      "type": "string"
+    },
+    "qa_json": {
+      "type": "string"
+    },
+    "stills": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "duration_s": {
+      "type": "number"
+    },
+    "frames": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "cutaways": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 600
+          },
+          "to": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 600
+          },
+          "mp4": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "from",
+          "to",
+          "mp4"
+        ]
+      }
+    },
+    "usage": {
+      "type": "object",
+      "properties": {
+        "codex_runs": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "image_calls": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "cache_hits": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "codex_runs",
+        "image_calls",
+        "cache_hits"
+      ]
+    }
+  },
+  "required": [
+    "job_id",
+    "status",
+    "motion_mp4",
+    "beats_json",
+    "sfx_cues_json",
+    "qa_json",
+    "stills",
+    "duration_s",
+    "frames",
+    "usage"
+  ]
+}

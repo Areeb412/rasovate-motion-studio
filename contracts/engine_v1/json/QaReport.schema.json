@@ -1,0 +1,55 @@
+{
+  "$id": "rasovate.motion.engine_v1.QaReport",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "contract": {
+      "default": "engine_v1",
+      "type": "string",
+      "const": "engine_v1"
+    },
+    "job_id": {
+      "type": "string"
+    },
+    "pass": {
+      "type": "boolean"
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "beat": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "pass": {
+            "type": "boolean"
+          },
+          "value": {
+            "type": "number"
+          },
+          "limit": {
+            "type": "number"
+          },
+          "detail": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "pass"
+        ]
+      }
+    }
+  },
+  "required": [
+    "job_id",
+    "pass",
+    "checks"
+  ]
+}

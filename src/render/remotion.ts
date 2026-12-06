@@ -1,7 +1,10 @@
 // Remotion implementation of the render layer (CLIENT-INSTALLED tool, used as a package; never copied).
 // Local only: @remotion/renderer on the VPS, pinned Chrome Headless Shell, no Lambda/cloud.
 import os from "node:os";
+import fs from "node:fs";
 import path from "node:path";
+import crypto from "node:crypto";
+import { codeHash } from "../jobs/util";
 import { bundle } from "@remotion/bundler";
 import { openBrowser, renderMedia, renderStill, selectComposition, type ChromiumOptions } from "@remotion/renderer";
 import type { Renderer, StillRequest, VideoRequest, VideoResult } from "./renderer";
@@ -16,9 +19,45 @@ export type RemotionRendererOptions = {
   logLevel?: "error" | "warn" | "info" | "verbose";
   /** per-page setup and per-frame timeout; raise on contended machines */
   timeoutMs?: number;
+  bundleCacheDir?: string;
   /** "chrome-for-testing" (new headless) works under WSL where the old headless shell deadlocks; both are Remotion-pinned 158.0.8127.2 */
   chromeMode?: "headless-shell" | "chrome-for-testing";
 };
+
+/** Insert -force_key_frames before the output path of the x264 encode (lossless split points at beat starts). */
+export function forceKeyframes(args: string[], times: number[]): string[] {
+  if (!args.some((a) => /libx264|h264/.test(a))) return args;
+  const out = [...args];
+  out.splice(out.length - 1, 0, "-force_key_frames", times.map((t) => t.toFixed(4)).join(","));
+  return out;
+}
+
+/** Intermediate encode without B-frames: every chunk starts at pts 0, so chunks from different renders join cleanly. */
+export const ENCODER_VERSION = 2;
+export function noBFrames(args: string[]): string[] {
+  if (!args.some((a) => /libx264|h264/.test(a)) || args.includes("-bf")) return args;
+  const out = [...args];
+  out.splice(out.length - 1, 0, "-bf", "0");
+  return out;
+}
+
+/** Hash of the public/ folder listing (names + sizes): new images/media invalidate the bundle cache. */
+function publicHash(dir: string): string {
+  const h = crypto.createHash("sha256");
+  const walk = (d: string) => {
+    if (!fs.existsSync(d)) return;
+    for (const e of fs.readdirSync(d, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+      const p = path.join(d, e.name);
+      if (e.isDirectory()) walk(p);
+      else h.update(`${path.relative(dir, p)}:${fs.statSync(p).size};`);
+    }
+  };
+  walk(dir);
+  return h.digest("hex").slice(0, 10);
+}
+
+/** Clients with a Remotion company licence set their key in the VPS secret store; it is passed through, never logged. */
+const licenceKey = (): Record<string, string> => (process.env.MS_REMOTION_LICENSE_KEY ? { licenseKey: process.env.MS_REMOTION_LICENSE_KEY } : {});
 
 export class RemotionRenderer implements Renderer {
   readonly name = "remotion";
@@ -41,10 +80,20 @@ export class RemotionRenderer implements Renderer {
   async prepare(): Promise<void> {
     if (!this.serveUrl) {
       const root = process.cwd();
-      this.serveUrl = await bundle({
-        entryPoint: this.opts.entryPoint ?? path.join(root, "src/remotion/index.ts"),
-        publicDir: this.opts.publicDir ?? path.join(root, "public"),
-      });
+      const entryPoint = this.opts.entryPoint ?? path.join(root, "src/remotion/index.ts");
+      const publicDir = this.opts.publicDir ?? path.join(root, "public");
+      // bundle cache: the same code + public assets reuse one bundle across jobs (saves ~20-40 s per job on 2 cores)
+      const outDir = path.join(this.opts.bundleCacheDir ?? path.join(root, "cache", "bundles"), `${codeHash(root)}-${publicHash(publicDir)}`);
+      if (fs.existsSync(path.join(outDir, "index.html"))) {
+        this.serveUrl = outDir;
+      } else {
+        const tmp = `${outDir}.tmp-${process.pid}`;
+        fs.rmSync(tmp, { recursive: true, force: true });
+        await bundle({ entryPoint, publicDir, outDir: tmp });
+        fs.rmSync(outDir, { recursive: true, force: true });
+        fs.renameSync(tmp, outDir);
+        this.serveUrl = outDir;
+      }
     }
     if (!this.browser) {
       // Browser launch has a fixed 25 s connect timeout; on a busy server retry instead of failing the job.
@@ -91,6 +140,9 @@ export class RemotionRenderer implements Renderer {
       logLevel: this.opts.logLevel ?? "error",
       timeoutInMilliseconds: this.timeout,
       onProgress: ({ progress }) => req.onProgress?.(progress),
+      onBrowserLog: req.onLog ? (log) => req.onLog!(log.text) : undefined,
+      ffmpegOverride: ({ args }) => noBFrames(req.keyframesAt?.length ? forceKeyframes(args, req.keyframesAt) : args),
+      ...licenceKey(),
     });
     const frames = req.frameRange ? req.frameRange[1] - req.frameRange[0] + 1 : composition.durationInFrames;
     return { outFile: req.outFile, frames, ms: Math.round(performance.now() - t0) };
@@ -108,6 +160,7 @@ export class RemotionRenderer implements Renderer {
       output: req.outFile,
       imageFormat: "png",
       timeoutInMilliseconds: this.timeout,
+      onBrowserLog: req.onLog ? (log) => req.onLog!(log.text) : undefined,
       scale: req.scale ?? 1,
       puppeteerInstance: this.browser!,
       chromeMode: this.mode,

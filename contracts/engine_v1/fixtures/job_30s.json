@@ -1,0 +1,492 @@
+{
+ "contract": "engine_v1",
+ "job_id": "fx_30s_flat",
+ "client_id": "fixture",
+ "canvas": {
+  "w": 1080,
+  "h": 1920,
+  "fps": 30
+ },
+ "duration_s": 33.91,
+ "style_pack": "core-flat",
+ "brand_kit": {
+  "brand_name": "",
+  "primary_font": "Inter",
+  "secondary_font": "Instrument Serif",
+  "accent_color_hex": "#FF6A55",
+  "background_color_hex": "#F7F4EE",
+  "text_color_hex": "#1C2140",
+  "glossary": []
+ },
+ "script": "Most small brands post every day and still feel stuck. The problem is not effort, it is the system. Here is how ours works. First, research finds three ideas that already worked. Next, the script is written in your voice. Then the video is built scene by scene. Finally, you approve it in chat, and it posts itself. One script becomes a reel, a carousel and a post. That is five posts a day, without a team.",
+ "word_times": [
+  {
+   "w": "Most",
+   "s": 0.25,
+   "e": 0.58
+  },
+  {
+   "w": "small",
+   "s": 0.63,
+   "e": 1.0
+  },
+  {
+   "w": "brands",
+   "s": 1.05,
+   "e": 1.46
+  },
+  {
+   "w": "post",
+   "s": 1.51,
+   "e": 1.84
+  },
+  {
+   "w": "every",
+   "s": 1.89,
+   "e": 2.26
+  },
+  {
+   "w": "day",
+   "s": 2.31,
+   "e": 2.59
+  },
+  {
+   "w": "and",
+   "s": 2.64,
+   "e": 2.93
+  },
+  {
+   "w": "still",
+   "s": 2.98,
+   "e": 3.35
+  },
+  {
+   "w": "feel",
+   "s": 3.4,
+   "e": 3.73
+  },
+  {
+   "w": "stuck.",
+   "s": 3.78,
+   "e": 4.15
+  },
+  {
+   "w": "The",
+   "s": 4.52,
+   "e": 4.8
+  },
+  {
+   "w": "problem",
+   "s": 4.85,
+   "e": 5.31
+  },
+  {
+   "w": "is",
+   "s": 5.36,
+   "e": 5.6
+  },
+  {
+   "w": "not",
+   "s": 5.65,
+   "e": 5.94
+  },
+  {
+   "w": "effort,",
+   "s": 5.99,
+   "e": 6.4
+  },
+  {
+   "w": "it",
+   "s": 6.59,
+   "e": 6.83
+  },
+  {
+   "w": "is",
+   "s": 6.88,
+   "e": 7.13
+  },
+  {
+   "w": "the",
+   "s": 7.18,
+   "e": 7.46
+  },
+  {
+   "w": "system.",
+   "s": 7.51,
+   "e": 7.93
+  },
+  {
+   "w": "Here",
+   "s": 8.3,
+   "e": 8.62
+  },
+  {
+   "w": "is",
+   "s": 8.67,
+   "e": 8.92
+  },
+  {
+   "w": "how",
+   "s": 8.97,
+   "e": 9.25
+  },
+  {
+   "w": "ours",
+   "s": 9.3,
+   "e": 9.63
+  },
+  {
+   "w": "works.",
+   "s": 9.68,
+   "e": 10.05
+  },
+  {
+   "w": "First,",
+   "s": 10.42,
+   "e": 10.79
+  },
+  {
+   "w": "research",
+   "s": 10.98,
+   "e": 11.48
+  },
+  {
+   "w": "finds",
+   "s": 11.53,
+   "e": 11.9
+  },
+  {
+   "w": "three",
+   "s": 11.95,
+   "e": 12.32
+  },
+  {
+   "w": "ideas",
+   "s": 12.37,
+   "e": 12.74
+  },
+  {
+   "w": "that",
+   "s": 12.79,
+   "e": 13.12
+  },
+  {
+   "w": "already",
+   "s": 13.17,
+   "e": 13.62
+  },
+  {
+   "w": "worked.",
+   "s": 13.67,
+   "e": 14.08
+  },
+  {
+   "w": "Next,",
+   "s": 14.45,
+   "e": 14.78
+  },
+  {
+   "w": "the",
+   "s": 14.97,
+   "e": 15.26
+  },
+  {
+   "w": "script",
+   "s": 15.31,
+   "e": 15.72
+  },
+  {
+   "w": "is",
+   "s": 15.77,
+   "e": 16.01
+  },
+  {
+   "w": "written",
+   "s": 16.06,
+   "e": 16.52
+  },
+  {
+   "w": "in",
+   "s": 16.57,
+   "e": 16.81
+  },
+  {
+   "w": "your",
+   "s": 16.86,
+   "e": 17.19
+  },
+  {
+   "w": "voice.",
+   "s": 17.24,
+   "e": 17.61
+  },
+  {
+   "w": "Then",
+   "s": 17.98,
+   "e": 18.31
+  },
+  {
+   "w": "the",
+   "s": 18.36,
+   "e": 18.64
+  },
+  {
+   "w": "video",
+   "s": 18.69,
+   "e": 19.06
+  },
+  {
+   "w": "is",
+   "s": 19.11,
+   "e": 19.36
+  },
+  {
+   "w": "built",
+   "s": 19.41,
+   "e": 19.78
+  },
+  {
+   "w": "scene",
+   "s": 19.83,
+   "e": 20.2
+  },
+  {
+   "w": "by",
+   "s": 20.25,
+   "e": 20.49
+  },
+  {
+   "w": "scene.",
+   "s": 20.54,
+   "e": 20.91
+  },
+  {
+   "w": "Finally,",
+   "s": 21.28,
+   "e": 21.73
+  },
+  {
+   "w": "you",
+   "s": 21.92,
+   "e": 22.21
+  },
+  {
+   "w": "approve",
+   "s": 22.26,
+   "e": 22.71
+  },
+  {
+   "w": "it",
+   "s": 22.76,
+   "e": 23.01
+  },
+  {
+   "w": "in",
+   "s": 23.06,
+   "e": 23.3
+  },
+  {
+   "w": "chat,",
+   "s": 23.35,
+   "e": 23.68
+  },
+  {
+   "w": "and",
+   "s": 23.87,
+   "e": 24.16
+  },
+  {
+   "w": "it",
+   "s": 24.21,
+   "e": 24.45
+  },
+  {
+   "w": "posts",
+   "s": 24.5,
+   "e": 24.87
+  },
+  {
+   "w": "itself.",
+   "s": 24.92,
+   "e": 25.33
+  },
+  {
+   "w": "One",
+   "s": 25.7,
+   "e": 25.99
+  },
+  {
+   "w": "script",
+   "s": 26.04,
+   "e": 26.45
+  },
+  {
+   "w": "becomes",
+   "s": 26.5,
+   "e": 26.95
+  },
+  {
+   "w": "a",
+   "s": 27.0,
+   "e": 27.21
+  },
+  {
+   "w": "reel,",
+   "s": 27.26,
+   "e": 27.58
+  },
+  {
+   "w": "a",
+   "s": 27.77,
+   "e": 27.98
+  },
+  {
+   "w": "carousel",
+   "s": 28.03,
+   "e": 28.52
+  },
+  {
+   "w": "and",
+   "s": 28.57,
+   "e": 28.86
+  },
+  {
+   "w": "a",
+   "s": 28.91,
+   "e": 29.11
+  },
+  {
+   "w": "post.",
+   "s": 29.16,
+   "e": 29.49
+  },
+  {
+   "w": "That",
+   "s": 29.86,
+   "e": 30.19
+  },
+  {
+   "w": "is",
+   "s": 30.24,
+   "e": 30.48
+  },
+  {
+   "w": "five",
+   "s": 30.53,
+   "e": 30.86
+  },
+  {
+   "w": "posts",
+   "s": 30.91,
+   "e": 31.28
+  },
+  {
+   "w": "a",
+   "s": 31.33,
+   "e": 31.53
+  },
+  {
+   "w": "day,",
+   "s": 31.58,
+   "e": 31.87
+  },
+  {
+   "w": "without",
+   "s": 32.06,
+   "e": 32.51
+  },
+  {
+   "w": "a",
+   "s": 32.56,
+   "e": 32.76
+  },
+  {
+   "w": "team.",
+   "s": 32.81,
+   "e": 33.14
+  }
+ ],
+ "language": "en",
+ "mode": "full",
+ "platforms": [
+  "instagram",
+  "tiktok",
+  "youtube_shorts"
+ ],
+ "safe_zones": {
+  "source": "fixture",
+  "margin_px": 64,
+  "caption_band": {
+   "x0": 0,
+   "y0": 1340,
+   "x1": 1080,
+   "y1": 1720
+  },
+  "platform": {
+   "instagram": [
+    {
+     "x0": 0,
+     "y0": 0,
+     "x1": 1080,
+     "y1": 220
+    },
+    {
+     "x0": 0,
+     "y0": 1500,
+     "x1": 1080,
+     "y1": 1920
+    },
+    {
+     "x0": 940,
+     "y0": 880,
+     "x1": 1080,
+     "y1": 1720
+    }
+   ],
+   "tiktok": [
+    {
+     "x0": 0,
+     "y0": 0,
+     "x1": 1080,
+     "y1": 200
+    },
+    {
+     "x0": 0,
+     "y0": 1440,
+     "x1": 1080,
+     "y1": 1920
+    },
+    {
+     "x0": 920,
+     "y0": 700,
+     "x1": 1080,
+     "y1": 1620
+    }
+   ],
+   "youtube_shorts": [
+    {
+     "x0": 0,
+     "y0": 0,
+     "x1": 1080,
+     "y1": 200
+    },
+    {
+     "x0": 0,
+     "y0": 1540,
+     "x1": 1080,
+     "y1": 1920
+    },
+    {
+     "x0": 940,
+     "y0": 900,
+     "x1": 1080,
+     "y1": 1660
+    }
+   ]
+  }
+ },
+ "profile": "final",
+ "image_gen": false,
+ "script_approved": true,
+ "_note": "Synthetic word times until the engine end-to-end hook supplies real ones (engine_requests.md #1)."
+}

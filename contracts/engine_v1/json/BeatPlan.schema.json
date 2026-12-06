@@ -1,0 +1,216 @@
+{
+  "$id": "rasovate.motion.engine_v1.BeatPlan",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "contract": {
+      "default": "engine_v1",
+      "type": "string",
+      "const": "engine_v1"
+    },
+    "job_id": {
+      "type": "string"
+    },
+    "style_pack": {
+      "type": "string"
+    },
+    "pack_version": {
+      "default": "0",
+      "type": "string"
+    },
+    "canvas": {
+      "type": "object",
+      "properties": {
+        "w": {
+          "type": "integer",
+          "minimum": 240,
+          "maximum": 3840
+        },
+        "h": {
+          "type": "integer",
+          "minimum": 240,
+          "maximum": 3840
+        },
+        "fps": {
+          "default": 30,
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "const": 30
+                    },
+                    {
+                      "type": "number",
+                      "const": 25
+                    }
+                  ]
+                },
+                {
+                  "type": "number",
+                  "const": 24
+                }
+              ]
+            },
+            {
+              "type": "number",
+              "const": 60
+            }
+          ]
+        }
+      },
+      "required": [
+        "w",
+        "h"
+      ]
+    },
+    "beats": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "from": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 600
+          },
+          "to": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 600
+          },
+          "words": {
+            "type": "string"
+          },
+          "layout": {
+            "type": "string",
+            "minLength": 1
+          },
+          "parts": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "part": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]{1,40}$"
+                },
+                "props": {
+                  "default": {},
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string"
+                  },
+                  "additionalProperties": {}
+                },
+                "spec": {
+                  "type": "string",
+                  "maxLength": 400
+                }
+              },
+              "required": [
+                "part"
+              ]
+            }
+          },
+          "headline": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              },
+              "highlight": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ]
+          },
+          "camera": {
+            "type": "object",
+            "properties": {
+              "move": {
+                "type": "string"
+              },
+              "focus": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "move"
+            ]
+          },
+          "transition_in": {
+            "default": "cut",
+            "type": "string"
+          },
+          "sfx": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "cue": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "at": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 600
+                },
+                "gain_db": {
+                  "default": -18,
+                  "type": "number",
+                  "minimum": -40,
+                  "maximum": 0
+                }
+              },
+              "required": [
+                "cue",
+                "at"
+              ]
+            }
+          },
+          "images": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "notes": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "from",
+          "to",
+          "words",
+          "layout"
+        ]
+      }
+    }
+  },
+  "required": [
+    "job_id",
+    "style_pack",
+    "canvas",
+    "beats"
+  ]
+}

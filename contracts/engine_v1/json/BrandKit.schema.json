@@ -1,0 +1,107 @@
+{
+  "$id": "rasovate.motion.engine_v1.BrandKit",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "brand_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "brand_name": {
+      "default": "",
+      "type": "string"
+    },
+    "primary_font": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "secondary_font": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "accent_color_hex": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "background_color_hex": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "text_color_hex": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "logo_path": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "language": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "glossary": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "term": {
+            "type": "string",
+            "minLength": 1
+          },
+          "spoken": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "term"
+        ],
+        "additionalProperties": {}
+      }
+    },
+    "image_gen": {
+      "type": "boolean"
+    },
+    "image_gen_cap": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 20
+    }
+  },
+  "additionalProperties": {}
+}

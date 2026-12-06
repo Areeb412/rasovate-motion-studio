@@ -16,6 +16,8 @@ Checked at the pinned versions on 2026-12-01 (LICENSE file in the installed pack
 | Chrome for Testing / Chrome Headless Shell 158.0.8127.2 | Chromium BSD-3 plus bundled third-party licences; downloaded by Remotion from Google's official storage. |
 | Everything else below | Permissive; no client action. |
 
+Remotion licence key: a client on a Remotion company/automators licence stores its key in the VPS secret store as `MS_REMOTION_LICENSE_KEY`; the renderer passes it to `renderMedia` (`licenseKey`) and never logs it. Individuals / companies of up to 3 employees leave it unset.
+
 Note for Rasovate itself: building and testing on Rasovate's own machines is also Remotion use. Check Rasovate's own eligibility (≤ 3 employees) or licence.
 
 ## npm packages (exact pins from package.json / package-lock.json)
@@ -60,6 +62,24 @@ Note for Rasovate itself: building and testing on Rasovate's own machines is als
 | pixelmatch (dev) | 8.0.0 | bundle | ISC | https://github.com/mapbox/pixelmatch |
 | pngjs (dev) | 7.0.0 | bundle | MIT | https://github.com/pngjs/pngjs |
 | @types/* (dev: node 22.20.7, react 19.3.3, react-dom 19.3.0, three 0.187.0, d3 7.4.3, katex 0.16.8) | as listed | bundle | MIT | https://github.com/DefinitelyTyped/DefinitelyTyped |
+
+### Used transitively (already pinned in package-lock.json, no extra install)
+
+| Package | Version | Licence | Use |
+|---|---|---|---|
+| esbuild | as pinned by tsx / @remotion/bundler | MIT | syntax check + transform in the builder-pool lint (`src/build/lint.ts`) |
+
+## Server-provided (not installed by Motion Studio)
+
+| Tool | Licence | Use | Condition |
+|---|---|---|---|
+| Redis | BSD-3 (redis 7.2) / per the server's packaged version | BullMQ job queue for `serve` mode | provided by the client stack (prompt 4); `run`/`mcp` modes work without it |
+
+## Pending approval
+
+| Tool | Licence | Why |
+|---|---|---|
+| rapidocr-onnxruntime (pinned, into .venv-cutout) | Apache-2.0 | OCR read-back of generated images (rule 5: reject images with text) and doc 29 s7 OCR QA on stills. Until approved, the image sidecar records `ocr: "unavailable"` (same behaviour as the engine) and on-screen text QA relies on the DOM probe (text is live HTML) plus the engine's OCR read-back in the end-to-end test. |
 
 ## Runtimes, browsers, Python
 

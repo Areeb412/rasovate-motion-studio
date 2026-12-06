@@ -1,0 +1,394 @@
+{
+  "$id": "rasovate.motion.engine_v1.Job",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "contract": {
+      "default": "engine_v1",
+      "type": "string",
+      "const": "engine_v1"
+    },
+    "job_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]{3,64}$"
+    },
+    "client_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]{2,64}$"
+    },
+    "canvas": {
+      "default": {
+        "w": 1080,
+        "h": 1920,
+        "fps": 30
+      },
+      "type": "object",
+      "properties": {
+        "w": {
+          "type": "integer",
+          "minimum": 240,
+          "maximum": 3840
+        },
+        "h": {
+          "type": "integer",
+          "minimum": 240,
+          "maximum": 3840
+        },
+        "fps": {
+          "default": 30,
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "const": 30
+                    },
+                    {
+                      "type": "number",
+                      "const": 25
+                    }
+                  ]
+                },
+                {
+                  "type": "number",
+                  "const": 24
+                }
+              ]
+            },
+            {
+              "type": "number",
+              "const": 60
+            }
+          ]
+        }
+      },
+      "required": [
+        "w",
+        "h"
+      ]
+    },
+    "duration_s": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 600
+    },
+    "style_pack": {
+      "type": "string",
+      "minLength": 1
+    },
+    "pack_version": {
+      "type": "string"
+    },
+    "brand_kit": {
+      "default": {
+        "brand_name": "",
+        "glossary": []
+      },
+      "type": "object",
+      "properties": {
+        "brand_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "brand_name": {
+          "default": "",
+          "type": "string"
+        },
+        "primary_font": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "secondary_font": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "accent_color_hex": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^#[0-9A-Fa-f]{6}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "background_color_hex": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^#[0-9A-Fa-f]{6}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "text_color_hex": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^#[0-9A-Fa-f]{6}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "logo_path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "language": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "glossary": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "term": {
+                "type": "string",
+                "minLength": 1
+              },
+              "spoken": {
+                "default": [],
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "term"
+            ],
+            "additionalProperties": {}
+          }
+        },
+        "image_gen": {
+          "type": "boolean"
+        },
+        "image_gen_cap": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20
+        }
+      },
+      "additionalProperties": {}
+    },
+    "script": {
+      "type": "string",
+      "minLength": 1
+    },
+    "word_times": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "w": {
+            "type": "string",
+            "minLength": 1
+          },
+          "s": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 600
+          },
+          "e": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 600
+          }
+        },
+        "required": [
+          "w",
+          "s",
+          "e"
+        ]
+      }
+    },
+    "language": {
+      "default": "en",
+      "type": "string"
+    },
+    "mode": {
+      "default": "full",
+      "type": "string",
+      "enum": [
+        "full",
+        "cutaways"
+      ]
+    },
+    "cutaway_slots": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 600
+          },
+          "to": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 600
+          },
+          "hint": {
+            "type": "string",
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "from",
+          "to"
+        ]
+      }
+    },
+    "platforms": {
+      "default": [
+        "instagram"
+      ],
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "instagram",
+          "tiktok",
+          "youtube_shorts",
+          "linkedin",
+          "facebook"
+        ]
+      }
+    },
+    "safe_zones": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string",
+          "enum": [
+            "engine",
+            "fixture"
+          ]
+        },
+        "margin_px": {
+          "default": 64,
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 240
+        },
+        "caption_band": {
+          "type": "object",
+          "properties": {
+            "x0": {
+              "type": "number"
+            },
+            "y0": {
+              "type": "number"
+            },
+            "x1": {
+              "type": "number"
+            },
+            "y1": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "x0",
+            "y0",
+            "x1",
+            "y1"
+          ]
+        },
+        "platform": {
+          "default": {},
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "x0": {
+                  "type": "number"
+                },
+                "y0": {
+                  "type": "number"
+                },
+                "x1": {
+                  "type": "number"
+                },
+                "y1": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "x0",
+                "y0",
+                "x1",
+                "y1"
+              ]
+            }
+          }
+        }
+      },
+      "required": [
+        "source",
+        "caption_band"
+      ]
+    },
+    "profile": {
+      "default": "final",
+      "type": "string",
+      "enum": [
+        "draft",
+        "final"
+      ]
+    },
+    "image_gen": {
+      "default": true,
+      "type": "boolean"
+    },
+    "look": {
+      "default": {},
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {}
+    },
+    "script_approved": {
+      "default": false,
+      "type": "boolean"
+    },
+    "voice_path": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "job_id",
+    "client_id",
+    "duration_s",
+    "style_pack",
+    "script",
+    "word_times"
+  ]
+}

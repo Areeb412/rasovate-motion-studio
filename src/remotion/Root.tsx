@@ -8,6 +8,13 @@ import { FlatBeat } from "./spike/FlatBeat";
 import { BlueprintBeat } from "./spike/BlueprintBeat";
 import { GlossyBeat3D } from "./spike/GlossyBeat3D";
 import fixture from "../../tests/fixtures/spike_b1.json";
+import { MotionReel, type MotionReelProps } from "./reel/MotionReel";
+import { PartPreview, type PartPreviewProps } from "./reel/PartPreview";
+import jobFixture from "../../contracts/engine_v1/fixtures/job_30s.json";
+import packFixture from "../../packs/core-flat/pack.json";
+import { Job, SafeZones } from "../../contracts/engine_v1/schema";
+import { Pack } from "../packs/types";
+import { planScenes } from "../plan/scene";
 
 ensureFonts();
 
@@ -50,8 +57,44 @@ const SpikeReel: React.FC<FpsProps & { shadows: boolean; plateScale?: number }> 
 
 const NoShadow3D: React.FC<FpsProps & { words: WordTime[]; emphasis: string }> = (p) => <GlossyBeat3D {...p} shadows={false} />;
 
+const fxJob = Job.parse(jobFixture);
+const fxPack = Pack.parse(packFixture);
+const reelDefaults: MotionReelProps = {
+  plan: planScenes(fxJob, fxPack),
+  words: fxJob.word_times,
+  pack: fxPack,
+  zones: SafeZones.parse(fxJob.safe_zones),
+  platforms: fxJob.platforms,
+};
+
+const previewDefaults: PartPreviewProps = { part: "stat", props: { value: "five", label: "posts", at: 0.2 }, pack: fxPack, box: { x: 64, y: 500, w: 856, h: 700 }, seconds: 3 };
+
 export const Root: React.FC = () => (
   <>
+    <Composition
+      id="PartPreview"
+      component={PartPreview}
+      durationInFrames={90}
+      fps={FINAL_FPS}
+      width={W}
+      height={H}
+      defaultProps={previewDefaults}
+      calculateMetadata={({ props }) => ({ durationInFrames: Math.round((props.seconds ?? 3) * FINAL_FPS) })}
+    />
+    <Composition
+      id="MotionReel"
+      component={MotionReel}
+      durationInFrames={30}
+      fps={FINAL_FPS}
+      width={W}
+      height={H}
+      defaultProps={reelDefaults}
+      calculateMetadata={({ props }) => {
+        const fps = props.fps ?? props.plan.canvas.fps;
+        const last = props.plan.beats[props.plan.beats.length - 1];
+        return { fps, width: props.plan.canvas.w, height: props.plan.canvas.h, durationInFrames: Math.max(1, Math.round(last.to * fps)) };
+      }}
+    />
     <Composition id="SpikeFlat" component={FlatBeat} durationInFrames={150} fps={FINAL_FPS} width={W} height={H} defaultProps={{ words: bw(0), emphasis: B[0].emphasis }} calculateMetadata={({ props }) => fpsMeta(props, BEAT_S)} />
     <Composition id="SpikeBlueprint" component={BlueprintBeat} durationInFrames={150} fps={FINAL_FPS} width={W} height={H} defaultProps={{ words: bw(1), emphasis: B[1].emphasis }} calculateMetadata={({ props }) => fpsMeta(props, BEAT_S)} />
     <Composition id="Spike3D" component={GlossyBeat3D} durationInFrames={150} fps={FINAL_FPS} width={W} height={H} defaultProps={{ words: bw(2), emphasis: B[2].emphasis, shadows: true }} calculateMetadata={({ props }) => fpsMeta(props, BEAT_S)} />

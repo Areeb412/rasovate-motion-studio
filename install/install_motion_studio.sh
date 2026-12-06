@@ -120,7 +120,13 @@ fi
 # ---------- 6. fonts (open licences, SHA-256 checked against fonts/SOURCES.lock) ----------
 if [[ -x scripts/fetch_fonts.sh ]]; then log "fonts"; bash scripts/fetch_fonts.sh; fi
 
-# ---------- 7. licence record for onboarding ----------
+# ---------- 7. queue backend check (Redis is provided by the server stack; prompt 4 installs/starts it) ----------
+if command -v redis-cli >/dev/null; then
+  if timeout 5 redis-cli -u "${MS_REDIS_URL:-redis://127.0.0.1:6379}" ping 2>/dev/null | grep -q PONG; then log "redis reachable"
+  else log "NOTE: Redis not reachable at ${MS_REDIS_URL:-redis://127.0.0.1:6379}; 'serve' needs it (the CLI 'run' and 'mcp' modes do not)."; fi
+fi
+
+# ---------- 8. licence record for onboarding ----------
 mkdir -p state
 cat > state/licence_status.json <<EOF
 { "remotion": { "kind": "client-installed", "version": "4.0.548",

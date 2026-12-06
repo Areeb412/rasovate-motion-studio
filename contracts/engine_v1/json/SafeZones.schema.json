@@ -1,0 +1,80 @@
+{
+  "$id": "rasovate.motion.engine_v1.SafeZones",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "source": {
+      "type": "string",
+      "enum": [
+        "engine",
+        "fixture"
+      ]
+    },
+    "margin_px": {
+      "default": 64,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 240
+    },
+    "caption_band": {
+      "type": "object",
+      "properties": {
+        "x0": {
+          "type": "number"
+        },
+        "y0": {
+          "type": "number"
+        },
+        "x1": {
+          "type": "number"
+        },
+        "y1": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "x0",
+        "y0",
+        "x1",
+        "y1"
+      ]
+    },
+    "platform": {
+      "default": {},
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "x0": {
+              "type": "number"
+            },
+            "y0": {
+              "type": "number"
+            },
+            "x1": {
+              "type": "number"
+            },
+            "y1": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "x0",
+            "y0",
+            "x1",
+            "y1"
+          ]
+        }
+      }
+    }
+  },
+  "required": [
+    "source",
+    "caption_band"
+  ]
+}

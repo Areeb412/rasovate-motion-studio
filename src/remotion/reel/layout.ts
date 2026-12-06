@@ -1,0 +1,39 @@
+// Layout regions inside the content area (which already excludes caption band and platform UI zones).
+import type { Box } from "../../plan/zones";
+import type { Tokens } from "../../packs/types";
+
+export type Regions = { headline: Box; visual: Box; headlineSize: number; align: "left" | "center" };
+
+/** Deterministic font-size fit: shrink until the text fits in `maxLines` at ~0.56 em average glyph width. */
+export function fitSize(text: string, width: number, start: number, min: number, maxLines: number, perEm = 0.56): number {
+  const words = text.split(/\s+/);
+  for (let size = start; size >= min; size -= 2) {
+    let lines = 1;
+    let line = 0;
+    for (const w of words) {
+      const wlen = (w.length + 1) * perEm * size;
+      if (line + wlen > width && line > 0) {
+        lines++;
+        line = wlen;
+      } else line += wlen;
+    }
+    if (lines <= maxLines) return size;
+  }
+  return min;
+}
+
+export function regions(layout: string, area: Box, text: string, t: Tokens): Regions {
+  const min = Math.max(t.type.minText, Math.round(t.type.headline * 0.55));
+  if (layout === "hook-center") {
+    const size = fitSize(text, area.w, t.type.headlineHook, min, 4);
+    const hh = Math.ceil(size * 1.12 * 4);
+    const y = area.y + Math.max(0, Math.round(area.h * 0.18));
+    return { headline: { x: area.x, y, w: area.w, h: hh }, visual: { x: area.x, y: y + hh + 40, w: area.w, h: Math.max(0, area.y + area.h - (y + hh + 40)) }, headlineSize: size, align: "left" };
+  }
+  const maxLines = 3;
+  const size = fitSize(text, area.w, t.type.headline, min, maxLines);
+  const hh = Math.ceil(size * 1.1 * maxLines);
+  const top = area.y + 24;
+  const vy = top + hh + 48;
+  return { headline: { x: area.x, y: top, w: area.w, h: hh }, visual: { x: area.x, y: vy, w: area.w, h: Math.max(0, area.y + area.h - vy) }, headlineSize: size, align: "left" };
+}
