@@ -100,6 +100,11 @@ const CAM_SPECS: Record<string, CamSpec> = {
   "clay-diorama": { radius: 9.2, height: 3.5, startAngle: -0.32, sweep: 0.55, lookY: 0.55, fov: 35 },
   "low-poly-atlas": { radius: 8.6, height: 4.6, startAngle: -0.28, sweep: 0.42, lookY: 0.15, fov: 36 },
   "physics-toybox": { radius: 15.6, height: 4.1, startAngle: 0.08, sweep: 0.18, lookX: -0.15, lookY: 0.9, fov: 34 },
+  "bio-glow": { radius: 6.8, height: 0.4, startAngle: 0, sweep: 0.16, lookY: 0, fov: 38 },
+  "cosmic-scale": { radius: 9.8, height: 0.55, startAngle: 0, sweep: 0.14, lookX: -0.1, lookY: 0, fov: 36 },
+  "glass-icons": { radius: 7.2, height: 0.85, startAngle: -0.15, sweep: 0.3, lookY: 0, fov: 38 },
+  "deep-layers": { radius: 8.6, height: 2.1, startAngle: 0.48, sweep: 0.18, lookY: 0.25, fov: 36 },
+  "synth-grid": { radius: 8.2, height: 2.2, startAngle: 0, sweep: 0.06, lookY: 0.3, fov: 44 },
 };
 
 // ---------------------------------------------------------------------------
@@ -1407,7 +1412,7 @@ const BioGlowScene: React.FC = () => {
   ];
   return (
     <>
-      <OrbitCam spec={{ radius: 6.2, height: 0.4, startAngle: 0, sweep: 0.15 }} />
+      <OrbitCam spec={CAM_SPECS["bio-glow"]} />
       <ambientLight intensity={0.45} color="#FECACA" />
       <directionalLight position={[4, 6, 5]} intensity={1.6} color="#FFFFFF" />
       {cells.map(([x, y, z, sc], i) => (
@@ -1426,19 +1431,54 @@ const BioGlowScene: React.FC = () => {
 
 const CosmicScaleScene: React.FC<{ progress: number }> = ({ progress }) => {
   const frame = useCurrentFrame();
+  const sunTex = useMemo(() => {
+    const res = makeCanvas(256, 128);
+    if (!res) return null;
+    const [c, ctx] = res;
+    const g = ctx.createLinearGradient(0, 0, 256, 128);
+    g.addColorStop(0, "#FEF08A");
+    g.addColorStop(0.45, "#F97316");
+    g.addColorStop(1, "#EA580C");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 256, 128);
+    for (let i = 0; i < 90; i++) {
+      ctx.fillStyle = i % 2 === 0 ? "rgba(254,240,138,0.45)" : "rgba(194,65,12,0.35)";
+      ctx.beginPath();
+      ctx.arc((i * 37) % 256, (i * 53) % 128, 6 + (i % 10), 0, Math.PI * 2);
+      ctx.fill();
+    }
+    const tex = new THREE.CanvasTexture(c);
+    tex.needsUpdate = true;
+    return tex;
+  }, []);
+  const earthTex = useMemo(() => makeGlobeTexture(), []);
   return (
     <>
-      <OrbitCam spec={{ radius: 7.2, height: 0.8, startAngle: 0, sweep: 0.2 }} />
-      <ambientLight intensity={0.4} />
-      <pointLight position={[1.1, 0, 1]} intensity={2.2} color="#FDE047" />
-      <mesh position={[1.1, 0, 0]} rotation={[0, frame * 0.008, 0]} scale={Math.max(0.1, progress)}>
-        <sphereGeometry args={[2.1, 32, 32]} />
-        <meshStandardMaterial color="#F59E0B" emissive="#F97316" emissiveIntensity={0.9} roughness={0.4} />
-      </mesh>
-      <mesh position={[-2.1, 0.15, 0.5]} rotation={[0, frame * 0.02, 0]}>
-        <sphereGeometry args={[0.28, 20, 20]} />
-        <meshStandardMaterial color="#38BDF8" roughness={0.35} />
-      </mesh>
+      <OrbitCam spec={CAM_SPECS["cosmic-scale"]} />
+      <ambientLight intensity={0.55} />
+      <pointLight position={[0.6, 0, 2.2]} intensity={2.6} color="#FEF08A" />
+      {/* Entire fiery Sun strictly inside right half with glowing solar corona */}
+      <group position={[0.65, 0, 0]} scale={Math.max(0.1, progress)}>
+        <mesh rotation={[0, frame * 0.008, 0]}>
+          <sphereGeometry args={[1.65, 36, 36]} />
+          <meshStandardMaterial map={sunTex ?? undefined} color="#FDE047" emissive="#F97316" emissiveIntensity={0.85} roughness={0.45} />
+        </mesh>
+        <mesh>
+          <sphereGeometry args={[1.88, 32, 32]} />
+          <meshBasicMaterial color="#F59E0B" transparent opacity={0.18} side={THREE.BackSide} />
+        </mesh>
+      </group>
+      {/* Textured Earth with cyan atmosphere */}
+      <group position={[-2.05, 0.15, 0.4]}>
+        <mesh rotation={[0, frame * 0.02, 0]}>
+          <sphereGeometry args={[0.3, 24, 24]} />
+          <meshStandardMaterial map={earthTex ?? undefined} color="#FFFFFF" roughness={0.4} />
+        </mesh>
+        <mesh>
+          <sphereGeometry args={[0.35, 20, 20]} />
+          <meshBasicMaterial color="#38BDF8" transparent opacity={0.22} side={THREE.BackSide} />
+        </mesh>
+      </group>
     </>
   );
 };
@@ -1447,7 +1487,7 @@ const GlassIconsScene: React.FC<{ progress: number }> = ({ progress }) => {
   const frame = useCurrentFrame();
   return (
     <>
-      <OrbitCam spec={{ radius: 6.4, height: 0.9, startAngle: -0.15, sweep: 0.35 }} />
+      <OrbitCam spec={CAM_SPECS["glass-icons"]} />
       <ambientLight intensity={0.8} />
       <directionalLight position={[4, 7, 5]} intensity={1.5} color="#FFFFFF" />
       <RoundedBox args={[2.1, 2.1, 0.45]} radius={0.35} smoothness={4} position={[0, Math.sin(frame / 18) * 0.15, 0]} rotation={[0.12, -0.25 + frame * 0.008, 0]} scale={Math.max(0.1, progress)}>
@@ -1472,7 +1512,7 @@ const DeepLayersScene: React.FC<{ progress: number }> = ({ progress }) => {
   ];
   return (
     <>
-      <OrbitCam spec={{ radius: 7.4, height: 1.8, startAngle: 0.42, sweep: 0.18 }} />
+      <OrbitCam spec={CAM_SPECS["deep-layers"]} />
       <ambientLight intensity={0.65} />
       <directionalLight position={[5, 8, 5]} intensity={1.3} />
       <group scale={[1, Math.max(0.05, progress), 1]}>
@@ -1498,16 +1538,60 @@ const DeepLayersScene: React.FC<{ progress: number }> = ({ progress }) => {
 const SynthGridScene: React.FC = () => {
   const frame = useCurrentFrame();
   const zShift = (frame * 0.08) % 1;
+  const sunTex = useMemo(() => {
+    const res = makeCanvas(256, 256);
+    if (!res) return null;
+    const [c, ctx] = res;
+    const g = ctx.createLinearGradient(0, 0, 0, 256);
+    g.addColorStop(0, "#FEF08A");
+    g.addColorStop(0.45, "#FB923C");
+    g.addColorStop(0.75, "#EC4899");
+    g.addColorStop(1, "#A855F7");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 256, 256);
+    // Classic 80s retro horizontal scanline cuts on lower half
+    ctx.fillStyle = "#16072B";
+    for (const [y, h] of [[140, 6], [164, 9], [190, 12], [218, 16]]) {
+      ctx.fillRect(0, y, 256, h);
+    }
+    const tex = new THREE.CanvasTexture(c);
+    tex.needsUpdate = true;
+    return tex;
+  }, []);
+
+  // Explicit crisp glowing neon magenta/cyan perspective floor grid (BOTH receding longitudinal rays + horizontal depth lines!)
+  const gridLines = useMemo(() => {
+    const pts: number[] = [];
+    for (let x = -12; x <= 12; x += 1.2) {
+      pts.push(x, -0.85, -14, x, -0.85, 6);
+    }
+    for (let z = -14; z <= 6; z += 1.0) {
+      pts.push(-12, -0.85, z, 12, -0.85, z);
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.Float32BufferAttribute(pts, 3));
+    return g;
+  }, []);
+
   return (
     <>
-      <OrbitCam spec={{ radius: 6.8, height: 1.6, startAngle: 0, sweep: 0.08, lookY: 0.4 }} />
-      <ambientLight intensity={0.5} />
-      <directionalLight position={[0, 4, -6]} intensity={1.6} color="#FF4FD8" />
-      <gridHelper args={[18, 18, "#FF4FD8", "#A855F7"]} position={[0, -0.8, zShift]} />
-      <mesh position={[0, 1.15, -3.5]}>
-        <sphereGeometry args={[1.65, 24, 24]} />
-        <meshStandardMaterial color="#F59E0B" emissive="#EC4899" emissiveIntensity={0.8} />
-      </mesh>
+      <OrbitCam spec={CAM_SPECS["synth-grid"]} />
+      <ambientLight intensity={0.7} />
+      <directionalLight position={[0, 4, 4]} intensity={1.5} color="#FF4FD8" />
+      <lineSegments geometry={gridLines} position={[0, 0, zShift]}>
+        <lineBasicMaterial color="#FF4FD8" transparent opacity={0.85} />
+      </lineSegments>
+      {/* Retro 80s striped synthwave sunset orb + outer magenta glow */}
+      <group position={[0, 1.3, -3.8]}>
+        <mesh>
+          <circleGeometry args={[1.62, 48]} />
+          <meshBasicMaterial map={sunTex ?? undefined} color="#FFFFFF" />
+        </mesh>
+        <mesh position={[0, 0, -0.05]}>
+          <circleGeometry args={[1.95, 48]} />
+          <meshBasicMaterial color="#EC4899" transparent opacity={0.24} />
+        </mesh>
+      </group>
     </>
   );
 };
@@ -1614,6 +1698,40 @@ function computeDynamicPins(
       { lx: 6, ly: 19, tx: pBall.tx, ty: pBall.ty, align: "left" },
       { lx: 94, ly: 19, tx: pBlk.tx, ty: pBlk.ty, align: "right" },
     ];
+  }
+  if (preset === "bio-glow") {
+    const pRbc = proj(1.3, 0.3, 0.6);
+    const pWbc = proj(0.1, 0.9, 0.8);
+    return [
+      { lx: 94, ly: 78, tx: pRbc.tx, ty: pRbc.ty, align: "right" },
+      { lx: 6, ly: 18, tx: pWbc.tx, ty: pWbc.ty, align: "left" },
+    ];
+  }
+  if (preset === "cosmic-scale") {
+    const pSun = proj(0.65, 0, 0);
+    const pEarth = proj(-2.05, 0.15, 0.4);
+    return [
+      { lx: 6, ly: 78, tx: pEarth.tx, ty: pEarth.ty, align: "left" },
+      { lx: 94, ly: 18, tx: pSun.tx, ty: pSun.ty, align: "right" },
+    ];
+  }
+  if (preset === "glass-icons") {
+    const pMain = proj(0, 0, 0);
+    return [{ lx: 94, ly: 20, tx: pMain.tx, ty: pMain.ty, align: "right" }];
+  }
+  if (preset === "deep-layers") {
+    const pTop = proj(0, 1.5, 0);
+    const pMid = proj(0, -0.2, 0);
+    const pCore = proj(0, -1.35, 0);
+    return [
+      { lx: 95, ly: 24, tx: pTop.tx, ty: pTop.ty, align: "right" },
+      { lx: 95, ly: 52, tx: pMid.tx, ty: pMid.ty, align: "right" },
+      { lx: 95, ly: 78, tx: pCore.tx, ty: pCore.ty, align: "right" },
+    ];
+  }
+  if (preset === "synth-grid") {
+    const pSun = proj(0, 1.15, -3.5);
+    return [{ lx: 94, ly: 20, tx: pSun.tx, ty: pSun.ty, align: "right" }];
   }
   return null;
 }

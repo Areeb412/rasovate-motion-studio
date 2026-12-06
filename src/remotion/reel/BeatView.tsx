@@ -52,7 +52,7 @@ const textureStyle = (kind: Pack["tokens"]["texture"], family: Pack["family"]): 
 };
 
 /** Family-native background chrome: static or transform-only layers so 2-core CPU render stays fast. */
-const FamilyBackdrop: React.FC<{ pack: Pack; area: Box; visualBox: Box; headlineBox: Box; drift: number; accentOverride?: string }> = ({ pack, area, visualBox, drift, accentOverride }) => {
+const FamilyBackdrop: React.FC<{ pack: Pack; area: Box; visualBox: Box; headlineBox: Box; drift: number; accentOverride?: string }> = ({ pack, area, visualBox, headlineBox, drift, accentOverride }) => {
   const t = pack.tokens;
   const dividerY = visualBox.y - 18;
   if (pack.family === "blueprint") {
@@ -106,16 +106,22 @@ const FamilyBackdrop: React.FC<{ pack: Pack; area: Box; visualBox: Box; headline
     );
   }
   if (pack.family === "editorial") {
+    const headerH = Math.min(148, Math.max(20, area.y - 24));
+    const discSize = Math.round(headerH * 0.54);
+    const stacked = visualBox.y > headlineBox.y + headlineBox.h - 4;
     return (
       <div style={{ position: "absolute", inset: 0, pointerEvents: "none", overflow: "hidden" }}>
         {t.decor !== false ? (
           <>
-            <div style={{ position: "absolute", left: 0, top: 0, width: "100%", height: 148, background: t.colors.accent }} />
-            {/* Swiss cobalt disc placed cleanly in the red header right edge — zero collision with visual cards */}
-            <div style={{ position: "absolute", right: 72, top: 34, width: 80, height: 80, borderRadius: 999, background: t.colors.accent2 }} />
+            <div style={{ position: "absolute", left: 0, top: 0, width: "100%", height: headerH, background: t.colors.accent }} />
+            {discSize >= 20 ? (
+              <div style={{ position: "absolute", right: 72, top: Math.round((headerH - discSize) / 2), width: discSize, height: discSize, borderRadius: 999, background: t.colors.accent2 }} />
+            ) : null}
           </>
         ) : null}
-        <div style={{ position: "absolute", left: area.x, top: dividerY, width: area.w, height: t.decor !== false ? 4 : 2, background: t.colors.ink, opacity: t.decor !== false ? 0.85 : 0.16 }} />
+        {stacked ? (
+          <div style={{ position: "absolute", left: area.x, top: dividerY, width: area.w, height: t.decor !== false ? 4 : 2, background: t.colors.ink, opacity: t.decor !== false ? 0.85 : 0.16 }} />
+        ) : null}
       </div>
     );
   }
@@ -216,6 +222,10 @@ const SCENE_3D_STAGE: Record<string, { bg: string; gradient: string; ink: string
   "physics-toybox": { bg: "#FEF4A8", gradient: "linear-gradient(180deg, #FEF9C3 0%, #FDE047 100%)", ink: "#0F172A" },
   "veos-diorama": { bg: "#080E1C", gradient: "radial-gradient(circle at 50% 58%, #162547 0%, #080E1C 74%)", ink: "#F8FAFC" },
   "glass-icons": { bg: "#EEF2FF", gradient: "linear-gradient(160deg, #E0F2FE 0%, #F3E8FF 55%, #FFE4E6 100%)", ink: "#0F172A" },
+  "bio-glow": { bg: "#14060A", gradient: "radial-gradient(circle at 50% 55%, #450A14 0%, #14060A 74%)", ink: "#FFF1F2" },
+  "cosmic-scale": { bg: "#040714", gradient: "radial-gradient(circle at 62% 52%, #291807 0%, #060B1E 54%, #02040A 100%)", ink: "#F8FAFC" },
+  "deep-layers": { bg: "#EBF4F8", gradient: "linear-gradient(180deg, #E0F2FE 0%, #F5EFE6 100%)", ink: "#0F172A" },
+  "synth-grid": { bg: "#0D061C", gradient: "linear-gradient(180deg, #1E0B3B 0%, #0B0517 70%)", ink: "#FAF5FF" },
 };
 
 export const BeatView: React.FC<{ beat: Beat; words: WordTime[]; pack: Pack; area: Box; qa?: boolean }> = ({ beat, words, pack, area, qa = false }) => {

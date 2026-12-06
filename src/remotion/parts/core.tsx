@@ -14,6 +14,7 @@ import { SHORTS_PARTS } from "./shorts";
 import { THREE_D_PART_MAP } from "./three3d";
 import { CHARACTER_PARTS } from "./characters";
 import { PRESENTER_PARTS } from "./presenter";
+import { SECTION_A_PARTS } from "./section_a";
 
 export type PartProps<P = Record<string, unknown>> = { props: P; tokens: Tokens; motion: Motion; box: Box };
 
@@ -64,22 +65,24 @@ export const IconCards: React.FC<PartProps<{ items: { icon: string; at?: number 
 /** A spoken number shown large with a short label. The value is always a script token (critic enforces it). */
 export const Stat: React.FC<PartProps<{ value: string; label?: string; at?: number }>> = ({ props, tokens, motion, box }) => {
   const { p, on } = useEntry(props.at, motion);
-  const ring = Math.min(box.w, box.h) * 0.92;
-  // fit the value inside the card: ~0.62 em per glyph for a heavy display face, 84 % of the card width
-  const valueSize = Math.min(box.h * 0.48, 300, (ring * 0.84) / Math.max(1, props.value.length * 0.62));
-  const { path } = makeRect({ width: ring, height: ring * 0.62, cornerRadius: tokens.radius * 1.5 });
+  const ring = Math.min(box.w * 0.92, box.h / 0.62 * 0.88);
+  const cardH = ring * 0.62;
+  // fit both the big value and the label comfortably inside cardH with >= 20% vertical padding across 9:16, 4:5, 1:1, 16:9
+  const valueSize = Math.min(cardH * 0.52, 260, (ring * 0.78) / Math.max(1, props.value.length * 0.62));
+  const labelSize = Math.min(tokens.type.label, Math.max(24, Math.floor(cardH * 0.14)));
+  const { path } = makeRect({ width: ring, height: cardH, cornerRadius: tokens.radius * 1.5 });
   const ev = evolvePath(Math.min(1, p), path);
   return (
-    <div style={{ position: "absolute", left: box.x + (box.w - ring) / 2, top: box.y + (box.h - ring * 0.62) / 2, width: ring, height: ring * 0.62, borderRadius: tokens.radius * 1.1, boxShadow: tokens.shadow }}>
-      <svg width={ring} height={ring * 0.62} style={{ position: "absolute", inset: 0, overflow: "visible" }}>
+    <div style={{ position: "absolute", left: box.x + (box.w - ring) / 2, top: box.y + (box.h - cardH) / 2, width: ring, height: cardH, borderRadius: tokens.radius * 1.1, boxShadow: tokens.shadow }}>
+      <svg width={ring} height={cardH} style={{ position: "absolute", inset: 0, overflow: "visible" }}>
         <path d={path} fill={tokens.colors.surface} stroke={tokens.stroke >= 4 ? tokens.colors.ink : tokens.colors.accent} strokeWidth={Math.max(6, tokens.stroke)} strokeDasharray={ev.strokeDasharray} strokeDashoffset={ev.strokeDashoffset} opacity={on ? 1 : 0} />
       </svg>
-      <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", opacity: on ? 1 : 0 }}>
+      <div style={{ position: "absolute", inset: 0, padding: "12px 24px", boxSizing: "border-box", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", opacity: on ? 1 : 0 }}>
         <div data-text-slot="stat-value" style={{ fontFamily: tokens.fonts.display, fontWeight: 900, fontSize: valueSize, lineHeight: 1, color: tokens.colors.accentText ?? tokens.colors.accent, transform: `scale(${0.6 + 0.4 * p})`, textTransform: tokens.type.uppercase ? "uppercase" : "none" }}>
           {props.value}
         </div>
         {props.label ? (
-          <div data-text-slot="stat-label" style={{ marginTop: 16, fontFamily: tokens.fonts.body, fontWeight: 700, fontSize: tokens.type.label, color: tokens.colors.ink, opacity: interpolate(p, [0.5, 1], [0, 1], { extrapolateLeft: "clamp" }) }}>
+          <div data-text-slot="stat-label" style={{ marginTop: Math.min(16, Math.round(cardH * 0.05)), fontFamily: tokens.fonts.body, fontWeight: 700, fontSize: labelSize, color: tokens.colors.ink, textAlign: "center", opacity: interpolate(p, [0.5, 1], [0, 1], { extrapolateLeft: "clamp" }) }}>
             {props.label}
           </div>
         ) : null}
@@ -251,4 +254,5 @@ export const CORE_PARTS: Record<string, React.FC<PartProps<never>>> = {
   ...THREE_D_PART_MAP,
   ...CHARACTER_PARTS,
   ...PRESENTER_PARTS,
+  ...SECTION_A_PARTS,
 };

@@ -40,6 +40,7 @@ export const CORE_PART_NAMES = [
   "rubber-hose",
   "flat-cartoon",
   "presenter-stage",
+  "section-a-stage",
 ] as const;
 
 export type LibraryEntry = { name: string; client_id: string; file: string; approved: string; source: "builder-pool"; prompt_hash: string; props_schema?: Record<string, unknown>; tags?: string[] };

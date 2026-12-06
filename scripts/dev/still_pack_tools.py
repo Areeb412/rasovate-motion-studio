@@ -23,24 +23,31 @@ def build_contact_sheet(pngs: list[str], out_png: str, cols: int = 4, thumb_w: i
     rows = math.ceil(len(imgs) / cols)
     pad = 24
     label_h = 34
-    aspect = imgs[0].height / max(1, imgs[0].width)
-    thumb_h = int(round(thumb_w * aspect))
+    # Preserve each tile's EXACT native aspect ratio inside uniform cell slots (no stretching on mixed 9:16 + 16:9 sheets!)
+    max_aspect = max(im.height / max(1, im.width) for im in imgs)
+    cell_h = int(round(thumb_w * min(max_aspect, 1.8)))
 
     sheet_w = pad + cols * (thumb_w + pad)
-    sheet_h = pad + rows * (thumb_h + label_h + pad)
+    sheet_h = pad + rows * (cell_h + label_h + pad)
     canvas = Image.new("RGB", (sheet_w, sheet_h), (15, 23, 42))
     draw = ImageDraw.Draw(canvas)
 
     for idx, (im, src_path) in enumerate(zip(imgs, pngs)):
         r = idx // cols
         c = idx % cols
-        x = pad + c * (thumb_w + pad)
-        y = pad + r * (thumb_h + label_h + pad)
-        resized = im.resize((thumb_w, thumb_h), Image.Resampling.LANCZOS)
-        canvas.paste(resized, (x, y))
-        draw.rectangle([x - 1, y - 1, x + thumb_w, y + thumb_h], outline=(100, 116, 139), width=2)
-        caption = f"#{idx + 1:02d}  {os.path.basename(src_path)}"
-        draw.text((x + 6, y + thumb_h + 8), caption, fill=(241, 245, 249))
+        cx = pad + c * (thumb_w + pad)
+        cy = pad + r * (cell_h + label_h + pad)
+        # Subtle cell frame backdrop
+        draw.rectangle([cx - 1, cy - 1, cx + thumb_w, cy + cell_h], fill=(30, 41, 59), outline=(71, 85, 105), width=2)
+        scale = min(thumb_w / max(1, im.width), cell_h / max(1, im.height))
+        nw = max(1, int(round(im.width * scale)))
+        nh = max(1, int(round(im.height * scale)))
+        resized = im.resize((nw, nh), Image.Resampling.LANCZOS)
+        px = cx + (thumb_w - nw) // 2
+        py = cy + (cell_h - nh) // 2
+        canvas.paste(resized, (px, py))
+        caption = f"#{idx + 1:02d}  {os.path.basename(src_path)} ({im.width}x{im.height})"
+        draw.text((cx + 4, cy + cell_h + 8), caption, fill=(241, 245, 249))
 
     os.makedirs(os.path.dirname(os.path.abspath(out_png)), exist_ok=True)
     canvas.save(out_png, "PNG")
