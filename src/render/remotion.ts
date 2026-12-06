@@ -111,7 +111,16 @@ export class RemotionRenderer implements Renderer {
 
   private async comp(id: string, inputProps: Record<string, unknown>) {
     await this.prepare();
-    return selectComposition({ serveUrl: this.serveUrl!, id, inputProps, puppeteerInstance: this.browser!, chromeMode: this.mode, chromiumOptions: this.chromium, logLevel: this.opts.logLevel ?? "error", timeoutInMilliseconds: this.timeout });
+    let lastErr: unknown;
+    for (let attempt = 1; attempt <= 3; attempt++) {
+      try {
+        return await selectComposition({ serveUrl: this.serveUrl!, id, inputProps, puppeteerInstance: this.browser!, chromeMode: this.mode, chromiumOptions: this.chromium, logLevel: this.opts.logLevel ?? "error", timeoutInMilliseconds: this.timeout });
+      } catch (err) {
+        lastErr = err;
+        if (attempt < 3) await new Promise((res) => setTimeout(res, 500 * attempt));
+      }
+    }
+    throw lastErr;
   }
 
   async renderVideo(req: VideoRequest): Promise<VideoResult> {

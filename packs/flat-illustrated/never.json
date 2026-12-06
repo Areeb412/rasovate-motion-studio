@@ -1,0 +1,12 @@
+{
+  "crossfade": true,
+  "particles": true,
+  "cameraShake": true,
+  "lensFlare": true,
+  "glowGridFloor": true,
+  "textInCorners": true,
+  "neon": true,
+  "extra": [
+    "Never clutter more than one hero focal point per beat."
+  ]
+}

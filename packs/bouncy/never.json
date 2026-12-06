@@ -1,0 +1,12 @@
+{
+  "crossfade": true,
+  "particles": true,
+  "cameraShake": true,
+  "lensFlare": true,
+  "glowGridFloor": true,
+  "textInCorners": true,
+  "neon": true,
+  "extra": [
+    "Never use stiff linear slides or cold corporate palettes."
+  ]
+}

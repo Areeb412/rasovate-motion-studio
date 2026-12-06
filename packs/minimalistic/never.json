@@ -1,0 +1,12 @@
+{
+  "crossfade": true,
+  "particles": true,
+  "cameraShake": true,
+  "lensFlare": true,
+  "glowGridFloor": true,
+  "textInCorners": true,
+  "neon": true,
+  "extra": [
+    "Never add decorative clutter, thick comic borders, or loud gradients."
+  ]
+}

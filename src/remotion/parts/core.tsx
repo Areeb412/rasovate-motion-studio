@@ -9,6 +9,7 @@ import { makeRect } from "@remotion/shapes";
 import type { Tokens, Motion } from "../../packs/types";
 import type { Box } from "../../plan/zones";
 import { MediaPart } from "./media";
+import { EXTRA_PARTS } from "./extra";
 
 export type PartProps<P = Record<string, unknown>> = { props: P; tokens: Tokens; motion: Motion; box: Box };
 
@@ -41,7 +42,7 @@ export const IconCards: React.FC<PartProps<{ items: { icon: string; at?: number 
             key={i}
             data-part="icon-card"
             style={{
-              width: size, height: size, borderRadius: tokens.radius * (size / 220), background: tokens.colors.surface, boxShadow: tokens.shadow,
+              width: size, height: size, borderRadius: tokens.radius * (size / 220), background: tokens.colors.surface, border: tokens.stroke > 0 ? `${tokens.stroke}px solid ${tokens.colors.ink}` : undefined, boxShadow: tokens.shadow,
               display: "grid", placeItems: "center", opacity: on ? Math.min(1, p * 1.4) : 0,
               transform: `translateY(${(1 - p) * 60}px) scale(${0.7 + 0.3 * p})`, willChange: "transform",
             }}
@@ -65,9 +66,9 @@ export const Stat: React.FC<PartProps<{ value: string; label?: string; at?: numb
   const { path } = makeRect({ width: ring, height: ring * 0.62, cornerRadius: tokens.radius * 1.5 });
   const ev = evolvePath(Math.min(1, p), path);
   return (
-    <div style={{ position: "absolute", left: box.x + (box.w - ring) / 2, top: box.y + (box.h - ring * 0.62) / 2, width: ring, height: ring * 0.62 }}>
+    <div style={{ position: "absolute", left: box.x + (box.w - ring) / 2, top: box.y + (box.h - ring * 0.62) / 2, width: ring, height: ring * 0.62, borderRadius: tokens.radius * 1.1, boxShadow: tokens.shadow }}>
       <svg width={ring} height={ring * 0.62} style={{ position: "absolute", inset: 0, overflow: "visible" }}>
-        <path d={path} fill={tokens.colors.surface} stroke={tokens.colors.accent} strokeWidth={6} strokeDasharray={ev.strokeDasharray} strokeDashoffset={ev.strokeDashoffset} opacity={on ? 1 : 0} />
+        <path d={path} fill={tokens.colors.surface} stroke={tokens.stroke >= 4 ? tokens.colors.ink : tokens.colors.accent} strokeWidth={Math.max(6, tokens.stroke)} strokeDasharray={ev.strokeDasharray} strokeDashoffset={ev.strokeDashoffset} opacity={on ? 1 : 0} />
       </svg>
       <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", opacity: on ? 1 : 0 }}>
         <div data-text-slot="stat-value" style={{ fontFamily: tokens.fonts.display, fontWeight: 900, fontSize: valueSize, lineHeight: 1, color: tokens.colors.accentText ?? tokens.colors.accent, transform: `scale(${0.6 + 0.4 * p})`, textTransform: tokens.type.uppercase ? "uppercase" : "none" }}>
@@ -94,7 +95,7 @@ export const Steps: React.FC<PartProps<{ chip: string; label?: string; icon?: st
       <div data-text-slot="step-chip" style={{ display: "inline-block", padding: "14px 30px", borderRadius: 999, background: tokens.colors.ink, color: tokens.colors.surface, fontFamily: tokens.fonts.mono, fontWeight: 700, fontSize: tokens.type.label, letterSpacing: 3, textTransform: "uppercase", transform: `translateX(${(1 - p) * 48}px)`, opacity: Math.min(1, p * 1.6), willChange: "transform" }}>
         {props.chip}
       </div>
-      <div style={{ marginTop: 32, height: h - 120, borderRadius: tokens.radius, background: tokens.colors.surface, boxShadow: tokens.shadow, display: "flex", alignItems: "center", gap: 40, padding: "0 48px", transform: `translateY(${(1 - p2) * 70}px)`, opacity: Math.min(1, p2 * 1.5), willChange: "transform" }}>
+      <div style={{ marginTop: 32, height: h - 120, borderRadius: tokens.radius, background: tokens.colors.surface, border: tokens.stroke > 0 ? `${tokens.stroke}px solid ${tokens.colors.ink}` : undefined, boxShadow: tokens.shadow, display: "flex", alignItems: "center", gap: 40, padding: "0 48px", transform: `translateY(${(1 - p2) * 70}px)`, opacity: Math.min(1, p2 * 1.5), willChange: "transform" }}>
         <div style={{ width: 170, height: 170, borderRadius: tokens.radius, background: tokens.colors.soft, display: "grid", placeItems: "center", flex: "none" }}>
           <Icon name={props.icon} size={96} color={tokens.colors.accent2} />
         </div>
@@ -118,7 +119,7 @@ export const Checklist: React.FC<PartProps<{ items: { label: string; at?: number
         const { p, on } = useEntry(it.at, motion);
         const tick = evolvePath(interpolate(p, [0.3, 1], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }), "M 14 30 L 26 42 L 48 18");
         return (
-          <div key={i} style={{ height: rowH, marginBottom: 24, borderRadius: tokens.radius * 0.8, background: tokens.colors.surface, boxShadow: tokens.shadow, display: "flex", alignItems: "center", gap: 32, padding: "0 36px", opacity: on ? Math.min(1, p * 1.5) : 0, transform: `translateX(${(1 - p) * 90}px)`, willChange: "transform" }}>
+          <div key={i} style={{ height: rowH, marginBottom: 24, borderRadius: tokens.radius * 0.8, background: tokens.colors.surface, border: tokens.stroke > 0 ? `${tokens.stroke}px solid ${tokens.colors.ink}` : undefined, boxShadow: tokens.shadow, display: "flex", alignItems: "center", gap: 32, padding: "0 36px", opacity: on ? Math.min(1, p * 1.5) : 0, transform: `translateX(${(1 - p) * 90}px)`, willChange: "transform" }}>
             <svg width={62} height={62} viewBox="0 0 62 62" style={{ flex: "none" }}>
               <circle cx={31} cy={31} r={28} fill={tokens.colors.accent} />
               <path d="M 14 30 L 26 42 L 48 18" fill="none" stroke={tokens.colors.surface} strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={tick.strokeDasharray} strokeDashoffset={tick.strokeDashoffset} />
@@ -151,34 +152,67 @@ export const Phone: React.FC<PartProps<{ at?: number }>> = ({ props, tokens, mot
   );
 };
 
-/** Boxes connected by arrows that draw on (blueprint-style flow); labels from script words. */
+/** Boxes connected by arrows that draw on (blueprint technical flow OR hand-drawn marker flow when stroke >= 4). */
 export const Flow: React.FC<PartProps<{ nodes: { label: string; at?: number }[] }>> = ({ props, tokens, box }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const nodes = props.nodes.slice(0, 4);
-  const gap = 56;
-  const bh = Math.min(150, (box.h - gap * (nodes.length - 1)) / nodes.length);
-  const bw = Math.min(box.w * 0.8, 620);
+  const gap = 52;
+  const topPad = 32;
+  const bh = Math.min(144, (box.h - topPad - gap * (nodes.length - 1)) / nodes.length);
+  const bw = Math.min(box.w * 0.8, 630);
   const x = box.x + (box.w - bw) / 2;
+  const isMarker = tokens.stroke >= 4;
   return (
     <svg width={box.x + box.w} height={box.y + box.h} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
       {nodes.map((n, i) => {
-        const y = box.y + i * (bh + gap);
+        const y = box.y + topPad + i * (bh + gap);
         const s = Math.round((n.at ?? i * 0.5) * fps);
         const d = interpolate(frame, [s, s + 16], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.inOut(Easing.cubic) });
-        const { path } = makeRect({ width: bw, height: bh, cornerRadius: 6 });
+        const { path } = makeRect({ width: bw, height: bh, cornerRadius: isMarker ? 22 : 6 });
         const ev = evolvePath(d, path);
         const arrow = `M ${x + bw / 2} ${y + bh + 8} L ${x + bw / 2} ${y + bh + gap - 8}`;
         const next = nodes[i + 1];
         const ad = next ? interpolate(frame, [Math.round((next.at ?? (i + 1) * 0.5) * fps) - 8, Math.round((next.at ?? (i + 1) * 0.5) * fps)], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 0;
         const aev = evolvePath(ad, arrow);
+        // Hand-drawn red marker oval around the pain/focal node (if last node is negative like "still stuck", circle it in red; else circle middle node)
+        const negNode = /\b(stuck|problem|fail|slow|lost|error|zero|never|not)\b/i.test(n.label);
+        const anyNeg = nodes.some((x) => /\b(stuck|problem|fail|slow|lost|error|zero|never|not)\b/i.test(x.label));
+        const shouldCircle = isMarker && (anyNeg ? negNode : i === 1);
+        const loopPath = `M ${x - 24} ${y + bh / 2} C ${x - 18} ${y - 24}, ${x + bw + 18} ${y - 20}, ${x + bw + 24} ${y + bh / 2} C ${x + bw + 20} ${y + bh + 22}, ${x - 16} ${y + bh + 20}, ${x - 18} ${y + bh / 2 - 8}`;
+        const loopEv = shouldCircle ? evolvePath(d, loopPath) : null;
+        const isBlueprintWarn = !isMarker && negNode;
+        const boxStroke = isBlueprintWarn ? "#FFB8B8" : tokens.colors.ink;
+        const labelColor = isMarker ? (negNode ? tokens.colors.accentText ?? tokens.colors.accent : i === 2 ? tokens.colors.accent2 : tokens.colors.ink) : isBlueprintWarn ? "#FFB8B8" : tokens.colors.ink;
         return (
           <g key={i}>
-            {d > 0 ? <path transform={`translate(${x} ${y})`} d={path} fill="none" stroke={tokens.colors.ink} strokeWidth={4} strokeDasharray={ev.strokeDasharray} strokeDashoffset={ev.strokeDashoffset} /> : null}
-            <text data-text-slot="flow-label" x={x + bw / 2} y={y + bh / 2} textAnchor="middle" dominantBaseline="central" fill={tokens.colors.ink} opacity={interpolate(d, [0.5, 1], [0, 1], { extrapolateLeft: "clamp" })} style={{ fontFamily: tokens.fonts.mono, fontWeight: 600, fontSize: Math.min(44, bh * 0.36), letterSpacing: 3, textTransform: "uppercase" }}>
+            {isMarker && d > 0 ? <rect x={x + 6} y={y + 6} width={bw} height={bh} rx={22} fill={tokens.colors.ink} opacity={0.9 * d} /> : null}
+            {d > 0 ? <path transform={`translate(${x} ${y})`} d={path} fill={isMarker ? tokens.colors.surface : isBlueprintWarn ? "rgba(255,184,184,0.08)" : "none"} stroke={boxStroke} strokeWidth={isMarker ? 5 : 4} strokeDasharray={isBlueprintWarn && d >= 0.99 ? "10 8" : ev.strokeDasharray} strokeDashoffset={isBlueprintWarn && d >= 0.99 ? 0 : ev.strokeDashoffset} /> : null}
+            {loopEv && d > 0.2 ? <path d={loopPath} fill="none" stroke={tokens.colors.accent} strokeWidth={5} strokeLinecap="round" strokeDasharray={loopEv.strokeDasharray} strokeDashoffset={loopEv.strokeDashoffset} /> : null}
+            <text
+              data-text-slot="flow-label"
+              x={x + bw / 2}
+              y={y + bh / 2}
+              textAnchor="middle"
+              dominantBaseline="central"
+              fill={labelColor}
+              opacity={interpolate(d, [0.5, 1], [0, 1], { extrapolateLeft: "clamp" })}
+              style={{
+                fontFamily: isMarker ? `${tokens.fonts.display}, sans-serif` : tokens.fonts.mono,
+                fontWeight: isMarker ? 700 : 600,
+                fontSize: Math.min(isMarker ? 48 : 42, bh * 0.36),
+                letterSpacing: isMarker ? 0 : 3,
+                textTransform: isMarker ? "none" : "uppercase",
+              }}
+            >
               {n.label}
             </text>
-            {next && ad > 0 ? <path d={arrow} stroke={tokens.colors.ink} strokeWidth={4} fill="none" strokeDasharray={aev.strokeDasharray} strokeDashoffset={aev.strokeDashoffset} /> : null}
+            {next && ad > 0 ? (
+              <g>
+                <path d={arrow} stroke={tokens.colors.ink} strokeWidth={isMarker ? 5 : 4} fill="none" strokeDasharray={aev.strokeDasharray} strokeDashoffset={aev.strokeDashoffset} />
+                {ad > 0.75 ? <path d={`M ${x + bw / 2 - 12} ${y + bh + gap - 22} L ${x + bw / 2} ${y + bh + gap - 8} L ${x + bw / 2 + 12} ${y + bh + gap - 22}`} stroke={tokens.colors.ink} strokeWidth={isMarker ? 5 : 4} fill="none" strokeLinecap="round" strokeLinejoin="round" /> : null}
+              </g>
+            ) : null}
           </g>
         );
       })}
@@ -208,4 +242,5 @@ export const CORE_PARTS: Record<string, React.FC<PartProps<never>>> = {
   flow: Flow as React.FC<PartProps<never>>,
   "hero-image": HeroImage as React.FC<PartProps<never>>,
   media: MediaPart as React.FC<PartProps<never>>,
+  ...EXTRA_PARTS,
 };

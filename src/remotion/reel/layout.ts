@@ -24,6 +24,7 @@ export function fitSize(text: string, width: number, start: number, min: number,
 
 export function regions(layout: string, area: Box, text: string, t: Tokens): Regions {
   const min = Math.max(t.type.minText, Math.round(t.type.headline * 0.55));
+  const perEm = t.type.uppercase ? 0.64 : t.fonts.display === "Fredoka" ? 0.62 : 0.56;
   // Landscape (16:9): headline left half, visual right half
   if (area.w > 1.2 * area.h) {
     const gap = 48;
@@ -31,7 +32,7 @@ export function regions(layout: string, area: Box, text: string, t: Tokens): Reg
     const rightW = area.w - gap - leftW;
     const maxLines = layout === "hook-center" ? 4 : 3;
     const start = layout === "hook-center" ? t.type.headlineHook : t.type.headline;
-    const size = fitSize(text, leftW, start, min, maxLines);
+    const size = fitSize(text, leftW, start, min, maxLines, perEm);
     const hh = Math.min(area.h, Math.ceil(size * 1.12 * maxLines));
     const hy = area.y + Math.max(0, Math.round((area.h - hh) * 0.35));
     return {
@@ -46,7 +47,7 @@ export function regions(layout: string, area: Box, text: string, t: Tokens): Reg
     const maxLines = 3;
     const headMaxH = Math.round(area.h * 0.4);
     const start = Math.min(layout === "hook-center" ? t.type.headlineHook : t.type.headline, Math.floor(headMaxH / (1.12 * maxLines)));
-    const size = fitSize(text, area.w, Math.max(min, start), min, maxLines);
+    const size = fitSize(text, area.w, Math.max(min, start), min, maxLines, perEm);
     const hh = Math.min(headMaxH, Math.ceil(size * 1.12 * maxLines));
     const top = area.y + 16;
     const vy = top + hh + 24;
@@ -58,15 +59,15 @@ export function regions(layout: string, area: Box, text: string, t: Tokens): Reg
     };
   }
   if (layout === "hook-center") {
-    const size = fitSize(text, area.w, t.type.headlineHook, min, 4);
-    const hh = Math.ceil(size * 1.12 * 4);
-    const y = area.y + Math.max(0, Math.round(area.h * 0.18));
-    return { headline: { x: area.x, y, w: area.w, h: hh }, visual: { x: area.x, y: y + hh + 40, w: area.w, h: Math.max(0, area.y + area.h - (y + hh + 40)) }, headlineSize: size, align: "left" };
+    const size = fitSize(text, area.w, t.type.headlineHook, min, 4, perEm);
+    const hh = Math.ceil(size * 1.15 * 4);
+    const y = area.y + Math.max(0, Math.round(area.h * 0.14));
+    return { headline: { x: area.x, y, w: area.w, h: hh }, visual: { x: area.x, y: y + hh + 48, w: area.w, h: Math.max(0, area.y + area.h - (y + hh + 48)) }, headlineSize: size, align: "left" };
   }
   const maxLines = 3;
-  const size = fitSize(text, area.w, t.type.headline, min, maxLines);
-  const hh = Math.ceil(size * 1.1 * maxLines);
+  const size = fitSize(text, area.w, t.type.headline, min, maxLines, perEm);
+  const hh = Math.ceil(size * 1.14 * maxLines);
   const top = area.y + 24;
-  const vy = top + hh + 48;
+  const vy = top + hh + 52;
   return { headline: { x: area.x, y: top, w: area.w, h: hh }, visual: { x: area.x, y: vy, w: area.w, h: Math.max(0, area.y + area.h - vy) }, headlineSize: size, align: "left" };
 }

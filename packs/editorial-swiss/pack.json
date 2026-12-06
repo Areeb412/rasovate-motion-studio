@@ -1,0 +1,98 @@
+{
+  "id": "editorial-swiss",
+  "version": "1.0.0",
+  "name": "Editorial Swiss",
+  "family": "editorial",
+  "suits": "Data facts, editorial commentary, essays, brand manifestos, and #34 Swiss Grid / Magazine Layout / Blue Editorial looks.",
+  "tokens": {
+    "colors": {
+      "bg": "#F4F2EC",
+      "bg2": "#E8E5DC",
+      "ink": "#111114",
+      "muted": "#55555E",
+      "accent": "#D62018",
+      "accent2": "#1B4BE0",
+      "surface": "#FFFFFF",
+      "soft": "#E5E7F0",
+      "soft2": "#FADAD8",
+      "accentText": "#BD1B14"
+    },
+    "fonts": {
+      "display": "Inter",
+      "body": "Inter",
+      "emphasis": "Instrument Serif",
+      "mono": "JetBrains Mono"
+    },
+    "type": {
+      "headline": 84,
+      "headlineHook": 108,
+      "label": 38,
+      "minText": 32,
+      "weight": 900,
+      "letterSpacing": -2,
+      "uppercase": true
+    },
+    "radius": 4,
+    "shadow": "0 6px 14px rgba(17,17,20,0.08)",
+    "stroke": 2,
+    "emphasis": {
+      "italic": true,
+      "useEmphasisFont": true,
+      "underline": false
+    },
+    "texture": "paper",
+    "decor": true
+  },
+  "motion": {
+    "entry": "rise",
+    "spring": {
+      "damping": 20,
+      "stiffness": 180,
+      "mass": 0.8
+    },
+    "transitions": [
+      "cut",
+      "wipe-up",
+      "push-left"
+    ],
+    "transitionFrames": 6,
+    "cameraPush": 0.02,
+    "stagger": 3,
+    "bounceMoments": 1
+  },
+  "never": {
+    "crossfade": true,
+    "particles": true,
+    "cameraShake": true,
+    "lensFlare": true,
+    "glowGridFloor": true,
+    "textInCorners": true,
+    "neon": true,
+    "extra": [
+      "Never use bouncy cartoon springs or heavy drop shadows; keep strict Swiss grid precision."
+    ]
+  },
+  "layouts": [
+    "hook-center",
+    "hero-top",
+    "list-top"
+  ],
+  "parts": [
+    "metric-grid",
+    "compare-split",
+    "bar-chart",
+    "isotype-grid",
+    "stat",
+    "timeline",
+    "checklist",
+    "steps",
+    "browser",
+    "badge-stamp",
+    "flow",
+    "equation",
+    "notification",
+    "hero-image",
+    "media"
+  ],
+  "imageStyle": "Swiss International Typographic Style geometric editorial graphic on warm off-white paper, signal red and cobalt blue blocks, no text, no logos"
+}

@@ -1,0 +1,98 @@
+{
+  "id": "blueprint",
+  "version": "1.0.0",
+  "name": "Blueprint",
+  "family": "blueprint",
+  "suits": "Technical breakdowns, system architectures, step-by-step engineering explainers, and ReelFactory Blueprint / #24 Blueprint / Pencil-to-Blueprint / Blue Grid looks.",
+  "tokens": {
+    "colors": {
+      "bg": "#0D3B82",
+      "bg2": "#0A2E66",
+      "ink": "#F2F7FF",
+      "muted": "#A9C6EB",
+      "accent": "#FFD23F",
+      "accent2": "#7CC8FF",
+      "surface": "#124696",
+      "soft": "#1B54AD",
+      "soft2": "#174B99",
+      "accentText": "#FFD23F"
+    },
+    "fonts": {
+      "display": "Space Grotesk",
+      "body": "Inter",
+      "emphasis": "JetBrains Mono",
+      "mono": "JetBrains Mono"
+    },
+    "type": {
+      "headline": 82,
+      "headlineHook": 102,
+      "label": 38,
+      "minText": 32,
+      "weight": 700,
+      "letterSpacing": 1,
+      "uppercase": true
+    },
+    "radius": 8,
+    "shadow": "0 10px 24px rgba(4,16,42,0.35)",
+    "stroke": 2,
+    "emphasis": {
+      "italic": false,
+      "useEmphasisFont": false,
+      "underline": true
+    },
+    "texture": "grid",
+    "decor": true
+  },
+  "motion": {
+    "entry": "rise",
+    "spring": {
+      "damping": 18,
+      "stiffness": 170,
+      "mass": 0.75
+    },
+    "transitions": [
+      "wipe-up",
+      "cut",
+      "slide-up"
+    ],
+    "transitionFrames": 7,
+    "cameraPush": 0.025,
+    "stagger": 4,
+    "bounceMoments": 1
+  },
+  "never": {
+    "crossfade": true,
+    "particles": true,
+    "cameraShake": true,
+    "lensFlare": true,
+    "glowGridFloor": true,
+    "textInCorners": true,
+    "neon": true,
+    "extra": [
+      "Never use organic soft blobs or cartoon bounces; keep linework crisp and grid-aligned."
+    ]
+  },
+  "layouts": [
+    "hook-center",
+    "hero-top",
+    "list-top"
+  ],
+  "parts": [
+    "flow",
+    "compare-split",
+    "timeline",
+    "stat",
+    "steps",
+    "checklist",
+    "bar-chart",
+    "node-graph",
+    "equation",
+    "terminal",
+    "browser",
+    "metric-grid",
+    "icon-cards",
+    "hero-image",
+    "media"
+  ],
+  "imageStyle": "white technical blueprint line drawing on deep Prussian blue drafting paper, crisp schematic strokes, no text, no logos"
+}

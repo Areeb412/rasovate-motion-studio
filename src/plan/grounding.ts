@@ -36,7 +36,7 @@ export function makeGrounding(src: GroundingSource) {
 
 /** All string values inside a part's props (text slots), recursively. Keys named icon/kind/variant/src/prompt/name/frame are identifiers or image prompts, not on-screen text. */
 export function textSlots(props: unknown, key = ""): string[] {
-  if (typeof props === "string") return ["icon", "kind", "variant", "id", "shape", "src", "media", "name", "frame", "prompt", "spec"].includes(key) ? [] : [props];
+  if (typeof props === "string") return ["icon", "kind", "variant", "status", "layout", "id", "shape", "src", "media", "name", "frame", "prompt", "spec"].includes(key) ? [] : [props];
   if (Array.isArray(props)) return props.flatMap((p) => textSlots(p, key));
   if (props && typeof props === "object") return Object.entries(props).flatMap(([k, v]) => textSlots(v, k));
   return [];

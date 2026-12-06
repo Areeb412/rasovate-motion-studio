@@ -1,0 +1,98 @@
+{
+  "id": "bold-kinetic",
+  "version": "1.0.0",
+  "name": "Bold Kinetic",
+  "family": "kinetic",
+  "suits": "Short hooks, punchy opinions, rapid-fire tips, high-retention promos, and Red Relief / Paint Comic kinetic typography looks.",
+  "tokens": {
+    "colors": {
+      "bg": "#0A0A0E",
+      "bg2": "#14141C",
+      "ink": "#FAF8F2",
+      "muted": "#A3A3B2",
+      "accent": "#FFE234",
+      "accent2": "#FF4D4D",
+      "surface": "#181822",
+      "soft": "#262417",
+      "soft2": "#2E181B",
+      "accentText": "#FFE234"
+    },
+    "fonts": {
+      "display": "Anton",
+      "body": "Inter",
+      "emphasis": "Anton",
+      "mono": "JetBrains Mono"
+    },
+    "type": {
+      "headline": 92,
+      "headlineHook": 116,
+      "label": 40,
+      "minText": 32,
+      "weight": 400,
+      "letterSpacing": 1,
+      "uppercase": true
+    },
+    "radius": 10,
+    "shadow": "10px 10px 0 #FF4D4D",
+    "stroke": 4,
+    "emphasis": {
+      "italic": false,
+      "useEmphasisFont": false,
+      "underline": true
+    },
+    "texture": "none",
+    "decor": true
+  },
+  "motion": {
+    "entry": "pop",
+    "spring": {
+      "damping": 14,
+      "stiffness": 240,
+      "mass": 0.6
+    },
+    "transitions": [
+      "cut",
+      "wipe-up",
+      "push-left"
+    ],
+    "transitionFrames": 4,
+    "cameraPush": 0.045,
+    "stagger": 3,
+    "bounceMoments": 1
+  },
+  "never": {
+    "crossfade": true,
+    "particles": true,
+    "cameraShake": true,
+    "lensFlare": true,
+    "glowGridFloor": true,
+    "textInCorners": true,
+    "neon": true,
+    "extra": [
+      "Never use slow drifts or soft pastel washes; every beat must hit with immediate contrast."
+    ]
+  },
+  "layouts": [
+    "hook-center",
+    "hero-top",
+    "list-top"
+  ],
+  "parts": [
+    "badge-stamp",
+    "compare-split",
+    "stat",
+    "steps",
+    "checklist",
+    "bar-chart",
+    "metric-grid",
+    "notification",
+    "icon-cards",
+    "timeline",
+    "flow",
+    "phone",
+    "browser",
+    "hero-image",
+    "media"
+  ],
+  "imageStyle": "high-contrast graphic poster object on pitch black background, stark electric yellow and crimson highlights, no text, no logos"
+}

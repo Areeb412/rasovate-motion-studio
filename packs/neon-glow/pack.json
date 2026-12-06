@@ -1,0 +1,98 @@
+{
+  "id": "neon-glow",
+  "version": "1.0.0",
+  "name": "Neon Glow",
+  "family": "glow",
+  "suits": "AI, futuristic tech, high-energy dark explainers, and Glow Orb / Glow World / Hologram / Neon Silhouette looks.",
+  "tokens": {
+    "colors": {
+      "bg": "#0D071A",
+      "bg2": "#1A0B2E",
+      "ink": "#F8F4FF",
+      "muted": "#B9A3D6",
+      "accent": "#FF4FD8",
+      "accent2": "#29E3FF",
+      "surface": "#180E2E",
+      "soft": "#3B1254",
+      "soft2": "#122E4A",
+      "accentText": "#FF7CE5"
+    },
+    "fonts": {
+      "display": "Space Grotesk",
+      "body": "Inter",
+      "emphasis": "Space Grotesk",
+      "mono": "JetBrains Mono"
+    },
+    "type": {
+      "headline": 86,
+      "headlineHook": 108,
+      "label": 38,
+      "minText": 32,
+      "weight": 700,
+      "letterSpacing": -1,
+      "uppercase": false
+    },
+    "radius": 24,
+    "shadow": "0 14px 32px rgba(255,79,216,0.22)",
+    "stroke": 1,
+    "emphasis": {
+      "italic": false,
+      "useEmphasisFont": false,
+      "underline": true
+    },
+    "texture": "none",
+    "decor": true
+  },
+  "motion": {
+    "entry": "rise",
+    "spring": {
+      "damping": 16,
+      "stiffness": 175,
+      "mass": 0.72
+    },
+    "transitions": [
+      "wipe-up",
+      "zoom-in",
+      "cut"
+    ],
+    "transitionFrames": 7,
+    "cameraPush": 0.04,
+    "stagger": 4,
+    "bounceMoments": 1
+  },
+  "never": {
+    "crossfade": true,
+    "particles": true,
+    "cameraShake": true,
+    "lensFlare": true,
+    "glowGridFloor": true,
+    "textInCorners": true,
+    "neon": false,
+    "extra": [
+      "Never wash out text contrast with heavy bloom; keep text crisp white or high-contrast cyan."
+    ]
+  },
+  "layouts": [
+    "hook-center",
+    "hero-top",
+    "list-top"
+  ],
+  "parts": [
+    "notification",
+    "metric-grid",
+    "stat",
+    "steps",
+    "checklist",
+    "bar-chart",
+    "terminal",
+    "browser",
+    "flow",
+    "timeline",
+    "badge-stamp",
+    "icon-cards",
+    "node-graph",
+    "hero-image",
+    "media"
+  ],
+  "imageStyle": "luminous minimalist glowing glass object on deep obsidian dark backdrop, electric cyan and violet rim light, no text, no logos"
+}

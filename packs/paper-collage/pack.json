@@ -1,0 +1,98 @@
+{
+  "id": "paper-collage",
+  "version": "1.0.0",
+  "name": "Paper Collage",
+  "family": "paper",
+  "suits": "Storytelling, cultural commentary, DIY explainers, and #22 Paper Craft / #25 Zine Collage / Paper Desk / Risograph looks.",
+  "tokens": {
+    "colors": {
+      "bg": "#F2E9D8",
+      "bg2": "#E6DAC2",
+      "ink": "#17161B",
+      "muted": "#59554E",
+      "accent": "#D91E73",
+      "accent2": "#1C7C54",
+      "surface": "#FFFDF7",
+      "soft": "#F7C8DC",
+      "soft2": "#F5E1A4",
+      "accentText": "#B3155D"
+    },
+    "fonts": {
+      "display": "Space Grotesk",
+      "body": "Inter",
+      "emphasis": "Caveat",
+      "mono": "JetBrains Mono"
+    },
+    "type": {
+      "headline": 84,
+      "headlineHook": 106,
+      "label": 38,
+      "minText": 32,
+      "weight": 700,
+      "letterSpacing": -1,
+      "uppercase": false
+    },
+    "radius": 8,
+    "shadow": "6px 6px 0 rgba(23,22,27,0.85)",
+    "stroke": 3,
+    "emphasis": {
+      "italic": false,
+      "useEmphasisFont": true,
+      "underline": true
+    },
+    "texture": "paper",
+    "decor": true
+  },
+  "motion": {
+    "entry": "pop",
+    "spring": {
+      "damping": 16,
+      "stiffness": 185,
+      "mass": 0.7
+    },
+    "transitions": [
+      "cut",
+      "slide-up",
+      "push-left"
+    ],
+    "transitionFrames": 6,
+    "cameraPush": 0.025,
+    "stagger": 4,
+    "bounceMoments": 1
+  },
+  "never": {
+    "crossfade": true,
+    "particles": true,
+    "cameraShake": true,
+    "lensFlare": true,
+    "glowGridFloor": true,
+    "textInCorners": true,
+    "neon": true,
+    "extra": [
+      "Never use glossy digital gradients; keep crisp paper edges and hard drop shadows."
+    ]
+  },
+  "layouts": [
+    "hook-center",
+    "hero-top",
+    "list-top"
+  ],
+  "parts": [
+    "notification",
+    "compare-split",
+    "badge-stamp",
+    "checklist",
+    "timeline",
+    "stat",
+    "steps",
+    "icon-cards",
+    "metric-grid",
+    "browser",
+    "bar-chart",
+    "flow",
+    "phone",
+    "hero-image",
+    "media"
+  ],
+  "imageStyle": "tactile cut-paper craft illustration on warm kraft paper, layered shadows, magenta and forest green accents, no text, no logos"
+}

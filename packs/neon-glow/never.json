@@ -1,0 +1,12 @@
+{
+  "crossfade": true,
+  "particles": true,
+  "cameraShake": true,
+  "lensFlare": true,
+  "glowGridFloor": true,
+  "textInCorners": true,
+  "neon": false,
+  "extra": [
+    "Never wash out text contrast with heavy bloom; keep text crisp white or high-contrast cyan."
+  ]
+}

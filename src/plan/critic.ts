@@ -2,6 +2,7 @@
 // Errors block the render (the planner gets one retry with the error list); warnings go to qa.json.
 import { BeatPlan, type Job } from "../../contracts/engine_v1/schema";
 import type { Pack } from "../packs/types";
+import { lintPlanNever } from "../packs/never_lint";
 import { makeGrounding, textSlots } from "./grounding";
 
 export const THREE_D_PARTS = new Set(["glossy-3d", "globe-arcs", "exploded-view", "data-city", "size-lineup", "iso-cutaway", "turntable", "clay-diorama", "low-poly", "toybox"]);
@@ -43,9 +44,9 @@ export function critique(planIn: unknown, job: Job, pack: Pack, registry: Set<st
     const dur = b.to - b.from;
     const timed = b.parts.flatMap((p) => JSON.stringify(p.props).match(/"at":/g) ?? []).length;
     if (dur > 3.5 && timed < 2 && !b.camera) warnings.push(`${tag}: ${dur.toFixed(1)} s with fewer than 2 timed changes and no camera move (visual change every 3 s)`);
-    if (pack.never.crossfade && /cross-?fade|dissolve/i.test(b.transition_in)) errors.push(`${tag}: crossfade is on the pack's never-list`);
     for (const s of b.sfx) if (s.at < b.from - 0.05 || s.at > b.to + 0.05) errors.push(`${tag}: sfx ${s.cue} at ${s.at}s outside the beat`);
   });
+  errors.push(...lintPlanNever(plan, pack));
   if (threeD > MAX_3D_BEATS) errors.push(`${threeD} 3D beats; at most ${MAX_3D_BEATS} per reel on KVM 2 (B1 cost)`);
   const last = plan.beats[plan.beats.length - 1];
   if (Math.abs(last.to - job.duration_s) > 0.05) errors.push(`plan ends at ${last.to}s but the job lasts ${job.duration_s}s`);

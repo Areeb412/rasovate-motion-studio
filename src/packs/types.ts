@@ -51,7 +51,7 @@ export const Pack = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
   version: z.string(),
   name: z.string(),
-  family: z.enum(["flat", "blueprint", "editorial", "glow", "paper", "kinetic", "3d", "format", "character"]),
+  family: z.enum(["flat", "blueprint", "editorial", "glow", "paper", "kinetic", "3d", "format", "character", "tech"]),
   suits: z.string(),
   tokens: Tokens,
   motion: Motion,

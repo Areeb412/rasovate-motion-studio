@@ -1,0 +1,99 @@
+{
+  "id": "flat-illustrated",
+  "version": "1.0.0",
+  "name": "Flat Illustrated",
+  "family": "flat",
+  "suits": "Friendly explainers, product walk-throughs, educational stories, and ReelFactory promo / #07 Pop Info / Storybook illustrated looks.",
+  "tokens": {
+    "colors": {
+      "bg": "#F7F4EE",
+      "bg2": "#EFEAE0",
+      "ink": "#1C2140",
+      "muted": "#5F647D",
+      "accent": "#FF6A55",
+      "accent2": "#2E5BFF",
+      "surface": "#FFFFFF",
+      "soft": "#DCE5FF",
+      "soft2": "#FFE1DB",
+      "accentText": "#C93822"
+    },
+    "fonts": {
+      "display": "Inter",
+      "body": "Inter",
+      "emphasis": "Instrument Serif",
+      "mono": "JetBrains Mono"
+    },
+    "type": {
+      "headline": 86,
+      "headlineHook": 110,
+      "label": 40,
+      "minText": 32,
+      "weight": 800,
+      "letterSpacing": -2,
+      "uppercase": false
+    },
+    "radius": 32,
+    "shadow": "0 12px 26px rgba(28,33,64,0.10)",
+    "stroke": 0,
+    "emphasis": {
+      "italic": true,
+      "useEmphasisFont": true,
+      "underline": false
+    },
+    "texture": "none",
+    "decor": true
+  },
+  "motion": {
+    "entry": "rise",
+    "spring": {
+      "damping": 15,
+      "stiffness": 165,
+      "mass": 0.7
+    },
+    "transitions": [
+      "slide-up",
+      "wipe-up",
+      "cut",
+      "push-left"
+    ],
+    "transitionFrames": 8,
+    "cameraPush": 0.035,
+    "stagger": 4,
+    "bounceMoments": 1
+  },
+  "never": {
+    "crossfade": true,
+    "particles": true,
+    "cameraShake": true,
+    "lensFlare": true,
+    "glowGridFloor": true,
+    "textInCorners": true,
+    "neon": true,
+    "extra": [
+      "Never clutter more than one hero focal point per beat."
+    ]
+  },
+  "layouts": [
+    "hook-center",
+    "hero-top",
+    "list-top"
+  ],
+  "parts": [
+    "flat-scene",
+    "compare-split",
+    "icon-cards",
+    "stat",
+    "steps",
+    "checklist",
+    "phone",
+    "browser",
+    "notification",
+    "metric-grid",
+    "flow",
+    "timeline",
+    "badge-stamp",
+    "hero-image",
+    "media"
+  ],
+  "imageStyle": "flat vector editorial illustration, warm ivory background, royal blue and coral accents, crisp clean shapes, no text, no logos"
+}

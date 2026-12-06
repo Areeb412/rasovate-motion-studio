@@ -1,0 +1,98 @@
+{
+  "id": "bouncy",
+  "version": "1.0.0",
+  "name": "Bouncy",
+  "family": "kinetic",
+  "suits": "Upbeat creator tips, approachable explainers, listicles, and ReelFactory Bouncy / Marker Board / Crayon Science looks.",
+  "tokens": {
+    "colors": {
+      "bg": "#FFF8EB",
+      "bg2": "#FCEFD5",
+      "ink": "#1D1B2A",
+      "muted": "#5A556E",
+      "accent": "#FF5D5D",
+      "accent2": "#0F9D7A",
+      "surface": "#FFFFFF",
+      "soft": "#FFE0C2",
+      "soft2": "#D4F5EA",
+      "accentText": "#C42B2B"
+    },
+    "fonts": {
+      "display": "Fredoka",
+      "body": "Fredoka",
+      "emphasis": "Caveat",
+      "mono": "JetBrains Mono"
+    },
+    "type": {
+      "headline": 84,
+      "headlineHook": 108,
+      "label": 38,
+      "minText": 32,
+      "weight": 700,
+      "letterSpacing": 0,
+      "uppercase": false
+    },
+    "radius": 36,
+    "shadow": "6px 6px 0 #1D1B2A",
+    "stroke": 4,
+    "emphasis": {
+      "italic": false,
+      "useEmphasisFont": false,
+      "underline": true
+    },
+    "texture": "dots",
+    "decor": true
+  },
+  "motion": {
+    "entry": "pop",
+    "spring": {
+      "damping": 11,
+      "stiffness": 220,
+      "mass": 0.65
+    },
+    "transitions": [
+      "slide-up",
+      "zoom-in",
+      "cut"
+    ],
+    "transitionFrames": 7,
+    "cameraPush": 0.035,
+    "stagger": 3,
+    "bounceMoments": 2
+  },
+  "never": {
+    "crossfade": true,
+    "particles": true,
+    "cameraShake": true,
+    "lensFlare": true,
+    "glowGridFloor": true,
+    "textInCorners": true,
+    "neon": true,
+    "extra": [
+      "Never use stiff linear slides or cold corporate palettes."
+    ]
+  },
+  "layouts": [
+    "hook-center",
+    "hero-top",
+    "list-top"
+  ],
+  "parts": [
+    "flow",
+    "compare-split",
+    "badge-stamp",
+    "icon-cards",
+    "notification",
+    "checklist",
+    "stat",
+    "steps",
+    "metric-grid",
+    "phone",
+    "browser",
+    "bar-chart",
+    "timeline",
+    "hero-image",
+    "media"
+  ],
+  "imageStyle": "playful bold flat cartoon object with thick dark ink outline on warm cream backdrop, coral and mint accents, no text, no logos"
+}

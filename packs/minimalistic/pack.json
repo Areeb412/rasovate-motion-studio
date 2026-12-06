@@ -1,0 +1,97 @@
+{
+  "id": "minimalistic",
+  "version": "1.0.0",
+  "name": "Minimalistic",
+  "family": "editorial",
+  "suits": "Founder memos, SaaS product explainers, clean B2B insights, and ReelFactory Minimalistic / Apple One-Take looks.",
+  "tokens": {
+    "colors": {
+      "bg": "#FAFAFA",
+      "bg2": "#F2F2F5",
+      "ink": "#141418",
+      "muted": "#5E616E",
+      "accent": "#2563EB",
+      "accent2": "#1E40AF",
+      "surface": "#FFFFFF",
+      "soft": "#E8EEFC",
+      "soft2": "#DBEAFE",
+      "accentText": "#1D4ED8"
+    },
+    "fonts": {
+      "display": "Inter",
+      "body": "Inter",
+      "emphasis": "Instrument Serif",
+      "mono": "JetBrains Mono"
+    },
+    "type": {
+      "headline": 82,
+      "headlineHook": 104,
+      "label": 38,
+      "minText": 32,
+      "weight": 700,
+      "letterSpacing": -2,
+      "uppercase": false
+    },
+    "radius": 16,
+    "shadow": "0 6px 18px rgba(20,20,24,0.06)",
+    "stroke": 1,
+    "emphasis": {
+      "italic": true,
+      "useEmphasisFont": true,
+      "underline": false
+    },
+    "texture": "none",
+    "decor": false
+  },
+  "motion": {
+    "entry": "rise",
+    "spring": {
+      "damping": 22,
+      "stiffness": 120,
+      "mass": 0.9
+    },
+    "transitions": [
+      "cut",
+      "slide-up"
+    ],
+    "transitionFrames": 8,
+    "cameraPush": 0.015,
+    "stagger": 5,
+    "bounceMoments": 0
+  },
+  "never": {
+    "crossfade": true,
+    "particles": true,
+    "cameraShake": true,
+    "lensFlare": true,
+    "glowGridFloor": true,
+    "textInCorners": true,
+    "neon": true,
+    "extra": [
+      "Never add decorative clutter, thick comic borders, or loud gradients."
+    ]
+  },
+  "layouts": [
+    "hook-center",
+    "hero-top",
+    "list-top"
+  ],
+  "parts": [
+    "isotype-grid",
+    "compare-split",
+    "metric-grid",
+    "browser",
+    "stat",
+    "steps",
+    "checklist",
+    "bar-chart",
+    "timeline",
+    "notification",
+    "icon-cards",
+    "flow",
+    "phone",
+    "hero-image",
+    "media"
+  ],
+  "imageStyle": "minimal studio object on pure alabaster background, crisp soft daylight shadow, cobalt blue accent, no text, no logos"
+}

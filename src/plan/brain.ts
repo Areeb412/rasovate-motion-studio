@@ -52,13 +52,41 @@ export function saveRule(root: string, clientId: string, rule: StyleRule, source
   return saved;
 }
 
-/** Apply brand kit + rules to a pack for one job (never touches the pack on disk). */
+const hexLum = (hex: string): number => {
+  const m = hex.match(/^#([0-9a-f]{6})$/i);
+  if (!m) return 0.5;
+  const [r, g, b] = [0, 2, 4].map((i) => {
+    const s = parseInt(m[1].slice(i, i + 2), 16) / 255;
+    return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+const hexContrast = (a: string, b: string): number => {
+  const [l1, l2] = [hexLum(a), hexLum(b)].sort((x, y) => y - x);
+  return (l1 + 0.05) / (l2 + 0.05);
+};
+
+/** Apply brand kit + rules to a pack for one job (never touches the pack on disk). Preserves pack light/dark polarity and WCAG contrast. */
 export function applyBrain(pack: Pack, job: Job, rules: SavedRule[]): { pack: Pack; tone: string | null; prefer: string[] } {
   const p = structuredClone(pack);
   const bk = job.brand_kit;
-  if (bk.accent_color_hex) p.tokens.colors.accent = bk.accent_color_hex;
-  if (bk.background_color_hex) p.tokens.colors.bg = bk.background_color_hex;
-  if (bk.text_color_hex) p.tokens.colors.ink = bk.text_color_hex;
+  const packDark = hexLum(p.tokens.colors.bg) < 0.2;
+  if (bk.background_color_hex && (hexLum(bk.background_color_hex) < 0.2) === packDark) {
+    p.tokens.colors.bg = bk.background_color_hex;
+  }
+  if (
+    bk.text_color_hex &&
+    hexContrast(bk.text_color_hex, p.tokens.colors.bg) >= 4.5 &&
+    hexContrast(bk.text_color_hex, p.tokens.colors.surface) >= 4.5
+  ) {
+    p.tokens.colors.ink = bk.text_color_hex;
+  }
+  if (bk.accent_color_hex && hexContrast(bk.accent_color_hex, p.tokens.colors.bg) >= 3.0) {
+    p.tokens.colors.accent = bk.accent_color_hex;
+    if (hexContrast(bk.accent_color_hex, p.tokens.colors.bg) >= 4.5 && hexContrast(bk.accent_color_hex, p.tokens.colors.surface) >= 4.5) {
+      p.tokens.colors.accentText = bk.accent_color_hex;
+    }
+  }
   if (bk.primary_font) p.tokens.fonts.display = bk.primary_font;
   if (bk.secondary_font) p.tokens.fonts.emphasis = bk.secondary_font;
   let tone: string | null = null;

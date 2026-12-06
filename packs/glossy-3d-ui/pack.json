@@ -1,0 +1,99 @@
+{
+  "id": "glossy-3d-ui",
+  "version": "1.0.0",
+  "name": "Glossy 3D UI",
+  "family": "3d",
+  "suits": "SaaS product launches, creator app promos, high-polish UI demos, and Ripping promo class / Frosted Glass UI / #15 Glass Icons looks.",
+  "tokens": {
+    "colors": {
+      "bg": "#0B101B",
+      "bg2": "#121A2C",
+      "ink": "#F5F8FF",
+      "muted": "#98A6C2",
+      "accent": "#28E082",
+      "accent2": "#5CA4FF",
+      "surface": "#172238",
+      "soft": "#1D3559",
+      "soft2": "#143832",
+      "accentText": "#3CF295"
+    },
+    "fonts": {
+      "display": "Inter",
+      "body": "Inter",
+      "emphasis": "Instrument Serif",
+      "mono": "JetBrains Mono"
+    },
+    "type": {
+      "headline": 86,
+      "headlineHook": 110,
+      "label": 38,
+      "minText": 32,
+      "weight": 800,
+      "letterSpacing": -2,
+      "uppercase": false
+    },
+    "radius": 32,
+    "shadow": "0 22px 44px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.22)",
+    "stroke": 1,
+    "emphasis": {
+      "italic": true,
+      "useEmphasisFont": true,
+      "underline": false
+    },
+    "texture": "none",
+    "decor": true
+  },
+  "motion": {
+    "entry": "rise",
+    "spring": {
+      "damping": 16,
+      "stiffness": 170,
+      "mass": 0.72
+    },
+    "transitions": [
+      "wipe-up",
+      "slide-up",
+      "zoom-in",
+      "cut"
+    ],
+    "transitionFrames": 7,
+    "cameraPush": 0.04,
+    "stagger": 4,
+    "bounceMoments": 1
+  },
+  "never": {
+    "crossfade": true,
+    "particles": true,
+    "cameraShake": true,
+    "lensFlare": true,
+    "glowGridFloor": true,
+    "textInCorners": true,
+    "neon": true,
+    "extra": [
+      "Never use flat unshaded boxes or rough hand-drawn lines; keep specular polish and clean studio depth."
+    ]
+  },
+  "layouts": [
+    "hook-center",
+    "hero-top",
+    "list-top"
+  ],
+  "parts": [
+    "metric-grid",
+    "compare-split",
+    "browser",
+    "notification",
+    "phone",
+    "stat",
+    "steps",
+    "checklist",
+    "bar-chart",
+    "node-graph",
+    "timeline",
+    "icon-cards",
+    "flow",
+    "hero-image",
+    "media"
+  ],
+  "imageStyle": "glossy 3D beveled ceramic and frosted glass UI icon floating in soft studio lighting on dark slate background, emerald green highlight, no text, no logos"
+}

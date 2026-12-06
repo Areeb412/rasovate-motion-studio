@@ -1,0 +1,98 @@
+{
+  "id": "neon-node-graph",
+  "version": "1.0.0",
+  "name": "Neon Node-Graph",
+  "family": "glow",
+  "suits": "AI agents, multi-step automation workflows, Hinglish/Hindi & English tech explainers (Ref Reel 3 \"6 AI agents\" class).",
+  "tokens": {
+    "colors": {
+      "bg": "#060813",
+      "bg2": "#0C1024",
+      "ink": "#F4F7FF",
+      "muted": "#9BA8CC",
+      "accent": "#00E5FF",
+      "accent2": "#A855F7",
+      "surface": "#111732",
+      "soft": "#102A44",
+      "soft2": "#24164A",
+      "accentText": "#4CEEFF"
+    },
+    "fonts": {
+      "display": "Space Grotesk",
+      "body": "Inter",
+      "emphasis": "Space Grotesk",
+      "mono": "JetBrains Mono"
+    },
+    "type": {
+      "headline": 84,
+      "headlineHook": 106,
+      "label": 38,
+      "minText": 32,
+      "weight": 700,
+      "letterSpacing": -1,
+      "uppercase": false
+    },
+    "radius": 22,
+    "shadow": "0 16px 36px rgba(0,229,255,0.18)",
+    "stroke": 1,
+    "emphasis": {
+      "italic": false,
+      "useEmphasisFont": false,
+      "underline": true
+    },
+    "texture": "dots",
+    "decor": true
+  },
+  "motion": {
+    "entry": "rise",
+    "spring": {
+      "damping": 15,
+      "stiffness": 185,
+      "mass": 0.68
+    },
+    "transitions": [
+      "zoom-in",
+      "wipe-up",
+      "cut"
+    ],
+    "transitionFrames": 6,
+    "cameraPush": 0.045,
+    "stagger": 3,
+    "bounceMoments": 1
+  },
+  "never": {
+    "crossfade": true,
+    "particles": true,
+    "cameraShake": true,
+    "lensFlare": true,
+    "glowGridFloor": true,
+    "textInCorners": true,
+    "neon": false,
+    "extra": [
+      "Never let connectors cross over readable headline text; keep hub and satellite nodes balanced inside safe zones."
+    ]
+  },
+  "layouts": [
+    "hook-center",
+    "hero-top",
+    "list-top"
+  ],
+  "parts": [
+    "node-graph",
+    "flow",
+    "terminal",
+    "metric-grid",
+    "stat",
+    "steps",
+    "checklist",
+    "bar-chart",
+    "timeline",
+    "browser",
+    "notification",
+    "badge-stamp",
+    "icon-cards",
+    "hero-image",
+    "media"
+  ],
+  "imageStyle": "sleek dark glowing AI agent node icon with luminous cyan and electric purple edges on deep midnight background, no text, no logos"
+}

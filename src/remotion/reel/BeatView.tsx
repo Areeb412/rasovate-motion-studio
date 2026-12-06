@@ -27,19 +27,137 @@ const transitionStyle = (kind: string, p: number): React.CSSProperties => {
   }
 };
 
-const textureStyle = (kind: Pack["tokens"]["texture"]): React.CSSProperties | null => {
+const textureStyle = (kind: Pack["tokens"]["texture"], family: Pack["family"]): React.CSSProperties | null => {
   switch (kind) {
     case "grid":
-      return { backgroundImage: "linear-gradient(rgba(128,128,128,0.09) 1px, transparent 1px), linear-gradient(90deg, rgba(128,128,128,0.09) 1px, transparent 1px)", backgroundSize: "48px 48px" };
+      return family === "blueprint"
+        ? {
+            backgroundImage:
+              "linear-gradient(rgba(216,232,255,0.20) 2px, transparent 2px), linear-gradient(90deg, rgba(216,232,255,0.20) 2px, transparent 2px), linear-gradient(rgba(216,232,255,0.09) 1px, transparent 1px), linear-gradient(90deg, rgba(216,232,255,0.09) 1px, transparent 1px)",
+            backgroundSize: "180px 180px, 180px 180px, 36px 36px, 36px 36px",
+          }
+        : {
+            backgroundImage: "linear-gradient(rgba(128,128,128,0.11) 1px, transparent 1px), linear-gradient(90deg, rgba(128,128,128,0.11) 1px, transparent 1px)",
+            backgroundSize: "48px 48px",
+          };
     case "dots":
-      return { backgroundImage: "radial-gradient(rgba(128,128,128,0.16) 1.5px, transparent 1.5px)", backgroundSize: "28px 28px" };
+      return { backgroundImage: "radial-gradient(rgba(128,128,128,0.20) 1.5px, transparent 1.5px)", backgroundSize: "28px 28px" };
     case "paper":
-      return { backgroundImage: "repeating-linear-gradient(0deg, rgba(0,0,0,0.018) 0 2px, transparent 2px 6px), repeating-linear-gradient(90deg, rgba(0,0,0,0.012) 0 1px, transparent 1px 5px)" };
+      return { backgroundImage: "repeating-linear-gradient(0deg, rgba(0,0,0,0.022) 0 2px, transparent 2px 6px), repeating-linear-gradient(90deg, rgba(0,0,0,0.015) 0 1px, transparent 1px 5px)" };
     case "grain":
-      return { backgroundImage: "radial-gradient(rgba(0,0,0,0.05) 1px, transparent 0), radial-gradient(rgba(255,255,255,0.05) 1px, transparent 0)", backgroundSize: "14px 14px", backgroundPosition: "0 0, 7px 7px" };
+      return { backgroundImage: "radial-gradient(rgba(128,128,128,0.09) 1px, transparent 0), radial-gradient(rgba(255,255,255,0.05) 1px, transparent 0)", backgroundSize: "14px 14px", backgroundPosition: "0 0, 7px 7px" };
     default:
       return null;
   }
+};
+
+/** Family-native background chrome: static or transform-only layers so 2-core CPU render stays fast. */
+const FamilyBackdrop: React.FC<{ pack: Pack; area: Box; visualBox: Box; headlineBox: Box; drift: number; accentOverride?: string }> = ({ pack, area, visualBox, drift, accentOverride }) => {
+  const t = pack.tokens;
+  const dividerY = visualBox.y - 18;
+  if (pack.family === "blueprint") {
+    return (
+      <svg width="100%" height="100%" style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
+        <line x1={area.x} y1={dividerY} x2={area.x + area.w} y2={dividerY} stroke={t.colors.accent} strokeWidth={3} strokeDasharray="16 12" />
+        <path d={`M ${area.x - 16} ${area.y} L ${area.x - 16} ${area.y - 16} L ${area.x} ${area.y - 16}`} fill="none" stroke={t.colors.ink} strokeOpacity={0.5} strokeWidth={2.5} />
+        <path d={`M ${area.x + area.w} ${area.y - 16} L ${area.x + area.w + 16} ${area.y - 16} L ${area.x + area.w + 16} ${area.y}`} fill="none" stroke={t.colors.ink} strokeOpacity={0.5} strokeWidth={2.5} />
+      </svg>
+    );
+  }
+  if (pack.family === "glow") {
+    if (pack.id === "neon-glow") {
+      // Distinct synthwave horizon orb glow (magenta + warm amber + cyan) — clearly separate from neon-node-graph
+      return (
+        <AbsoluteFill
+          style={{
+            pointerEvents: "none",
+            background: `radial-gradient(circle at 50% 42%, rgba(255,79,216,0.28) 0%, rgba(255,140,66,0.12) 26%, transparent 56%), radial-gradient(circle at 80% 78%, rgba(41,227,255,0.22) 0%, transparent 45%)`,
+          }}
+        />
+      );
+    }
+    return (
+      <AbsoluteFill
+        style={{
+          pointerEvents: "none",
+          background: `radial-gradient(circle at 50% 56%, ${t.colors.soft} 0%, transparent 56%), radial-gradient(circle at 22% 24%, ${t.colors.soft2} 0%, transparent 44%)`,
+        }}
+      />
+    );
+  }
+  if (pack.family === "3d") {
+    const floorGlow = accentOverride === "warn" ? "rgba(255,122,89,0.14)" : "rgba(40,224,130,0.14)";
+    return (
+      <AbsoluteFill
+        style={{
+          pointerEvents: "none",
+          background: `radial-gradient(ellipse 85% 42% at 50% 16%, ${t.colors.soft} 0%, transparent 64%), radial-gradient(ellipse 60% 18% at 50% 76%, ${floorGlow} 0%, transparent 70%), linear-gradient(180deg, ${t.colors.bg} 0%, ${t.colors.bg2 ?? t.colors.bg} 100%)`,
+        }}
+      />
+    );
+  }
+  if (pack.family === "paper") {
+    // Keep collage paper scraps strictly inside visual area below the headline so they never collide with text
+    return (
+      <div style={{ position: "absolute", inset: 0, pointerEvents: "none", overflow: "hidden" }}>
+        <div style={{ position: "absolute", left: area.x - 20, top: visualBox.y + 36, width: area.w * 0.42, height: 190, background: t.colors.soft, transform: `rotate(-3deg) translateX(${drift * 0.35}px)`, boxShadow: "4px 6px 0 rgba(23,22,27,0.18)" }} />
+        <div style={{ position: "absolute", left: area.x + area.w * 0.56, top: visualBox.y + visualBox.h - 210, width: area.w * 0.38, height: 170, background: t.colors.soft2, transform: `rotate(2.5deg) translateX(${-drift * 0.35}px)`, boxShadow: "4px 6px 0 rgba(23,22,27,0.18)" }} />
+      </div>
+    );
+  }
+  if (pack.family === "editorial") {
+    return (
+      <div style={{ position: "absolute", inset: 0, pointerEvents: "none", overflow: "hidden" }}>
+        {t.decor !== false ? (
+          <>
+            <div style={{ position: "absolute", left: 0, top: 0, width: "100%", height: 148, background: t.colors.accent }} />
+            {/* Swiss cobalt disc placed cleanly in the red header right edge — zero collision with visual cards */}
+            <div style={{ position: "absolute", right: 72, top: 34, width: 80, height: 80, borderRadius: 999, background: t.colors.accent2 }} />
+          </>
+        ) : null}
+        <div style={{ position: "absolute", left: area.x, top: dividerY, width: area.w, height: t.decor !== false ? 4 : 2, background: t.colors.ink, opacity: t.decor !== false ? 0.85 : 0.16 }} />
+      </div>
+    );
+  }
+  if (pack.family === "kinetic") {
+    if (pack.id === "bouncy") {
+      // Clean hand-drawn marker accent bar above headline, tinted semantically to match the beat's focal tone
+      const barCol = accentOverride && accentOverride !== "warn" ? accentOverride : t.colors.accent;
+      const bouncyDivY = visualBox.y - 6;
+      return (
+        <svg width="100%" height="100%" style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
+          <path d={`M ${area.x} ${area.y - 16} Q ${area.x + 120} ${area.y - 26} ${area.x + 240} ${area.y - 14}`} stroke={barCol} strokeWidth={8} strokeLinecap="round" fill="none" />
+          <path d={`M ${area.x} ${bouncyDivY} Q ${area.x + area.w * 0.5} ${bouncyDivY - 8} ${area.x + area.w} ${bouncyDivY + 4}`} stroke={t.colors.ink} strokeOpacity={0.22} strokeWidth={4} strokeLinecap="round" strokeDasharray="14 10" fill="none" />
+        </svg>
+      );
+    }
+    // Bold kinetic: crisp angled high-contrast accent bar + halftone corner dot pattern, zero muddy squares
+    return t.decor !== false ? (
+      <div style={{ position: "absolute", inset: 0, pointerEvents: "none", overflow: "hidden" }}>
+        <div style={{ position: "absolute", left: 0, top: 0, width: "100%", height: 18, background: t.colors.accent }} />
+        <div style={{ position: "absolute", left: area.x, top: area.y - 20, width: 160, height: 12, background: t.colors.accent2 }} />
+        <div style={{ position: "absolute", left: area.x, top: dividerY, width: area.w, height: 4, background: t.colors.accent, opacity: 0.35 }} />
+      </div>
+    ) : null;
+  }
+  if (pack.family === "tech") {
+    return (
+      <div style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
+        <div style={{ position: "absolute", left: area.x, top: dividerY, width: area.w, height: 2, background: t.colors.accent, opacity: 0.5 }} />
+      </div>
+    );
+  }
+  if (t.decor === false) return null;
+  return (
+    <>
+      <div style={{ position: "absolute", left: area.x - 120, top: visualBox.y - 40, transform: `translateX(${drift}px)`, willChange: "transform" }}>
+        <Circle radius={Math.min(260, area.w * 0.3)} fill={t.colors.soft} />
+      </div>
+      <div style={{ position: "absolute", left: area.x + area.w - 160, top: visualBox.y + visualBox.h * 0.55, transform: `translateX(${-drift}px)`, willChange: "transform" }}>
+        <Circle radius={Math.min(130, area.w * 0.15)} fill={t.colors.soft2} />
+      </div>
+    </>
+  );
 };
 
 export const BeatView: React.FC<{ beat: Beat; words: WordTime[]; pack: Pack; area: Box; qa?: boolean }> = ({ beat, words, pack, area, qa = false }) => {
@@ -54,25 +172,34 @@ export const BeatView: React.FC<{ beat: Beat; words: WordTime[]; pack: Pack; are
   const scale = beat.style?.headlineScale ?? 1;
   const headlineSize = scale === 1 ? R.headlineSize : Math.max(t.type.minText, Math.min(Math.round(R.headlineSize * scale), Math.floor(R.headline.h / 1.12)));
   const visualBox = beat.style?.offsetY ? { ...R.visual, y: R.visual.y + beat.style.offsetY } : R.visual;
-  const tex = textureStyle(t.texture);
+  const tex = textureStyle(t.texture, pack.family);
   const tf = Math.max(1, pack.motion.transitionFrames);
   const tp = beat.transition_in === "cut" ? 1 : interpolate(frame, [0, tf], [0, 1], { extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) });
   const push = beat.camera?.move === "push-in" ? interpolate(frame, [0, durationInFrames], [1, 1 + pack.motion.cameraPush]) : 1;
   const drift = interpolate(frame, [0, durationInFrames], [0, 24]);
+  const isPainHighlight = /\b(stuck|problem|fail|slow|lost|error|zero|broken)\b/i.test(beat.headline?.highlight ?? "");
+  const isPositiveContrast = beat.parts.some((p) => p.part === "compare-split");
+  const emColor =
+    isPainHighlight && pack.family === "blueprint"
+      ? "#FFB8B8"
+      : isPainHighlight && pack.family === "3d"
+      ? "#FF7A59"
+      : isPositiveContrast && pack.id === "bouncy"
+      ? "#0B7A5E"
+      : t.colors.accentText ?? t.colors.accent;
+  const emUnderline =
+    pack.family === "blueprint"
+      ? undefined
+      : t.emphasis.underline
+      ? isPositiveContrast && pack.id === "bouncy"
+        ? t.colors.accent2
+        : t.colors.accent
+      : undefined;
+  const backdropAccent = isPositiveContrast && pack.id === "bouncy" ? t.colors.accent2 : isPainHighlight && pack.family === "3d" ? "warn" : undefined;
   return (
     <AbsoluteFill data-beat-root style={{ background: t.colors.bg }}>
       {tex ? <AbsoluteFill style={{ ...tex, pointerEvents: "none" }} /> : null}
-      {/* decorative background shapes: static raster, moved by transform only */}
-      {t.decor !== false ? (
-        <>
-          <div style={{ position: "absolute", left: area.x - 120, top: visualBox.y - 40, transform: `translateX(${drift}px)`, willChange: "transform" }}>
-            <Circle radius={Math.min(260, area.w * 0.3)} fill={t.colors.soft} />
-          </div>
-          <div style={{ position: "absolute", left: area.x + area.w - 160, top: visualBox.y + visualBox.h * 0.55, transform: `translateX(${-drift}px)`, willChange: "transform" }}>
-            <Circle radius={Math.min(130, area.w * 0.15)} fill={t.colors.soft2} />
-          </div>
-        </>
-      ) : null}
+      <FamilyBackdrop pack={pack} area={area} visualBox={visualBox} headlineBox={R.headline} drift={drift} accentOverride={backdropAccent} />
       <AbsoluteFill style={transitionStyle(beat.transition_in, tp)}>
         <div style={{ position: "absolute", left: R.headline.x, top: R.headline.y, width: R.headline.w }}>
           <KineticHeadline
@@ -92,8 +219,8 @@ export const BeatView: React.FC<{ beat: Beat; words: WordTime[]; pack: Pack; are
                 font: t.emphasis.useEmphasisFont ? t.fonts.emphasis : undefined,
                 italic: t.emphasis.italic,
                 weight: t.emphasis.useEmphasisFont ? 400 : undefined,
-                color: t.colors.accentText ?? t.colors.accent,
-                underline: t.emphasis.underline ? t.colors.accent : undefined,
+                color: emColor,
+                underline: emUnderline,
               },
             }}
           />
