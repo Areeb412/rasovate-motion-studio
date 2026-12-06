@@ -1,0 +1,12 @@
+{
+  "crossfade": true,
+  "particles": true,
+  "cameraShake": true,
+  "lensFlare": true,
+  "glowGridFloor": true,
+  "textInCorners": true,
+  "neon": true,
+  "extra": [
+    "Never copy classic cartoon IP; draw original monochrome pie-cut-eye characters only."
+  ]
+}

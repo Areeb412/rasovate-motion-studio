@@ -1,0 +1,16 @@
+{
+  "entry": "rise",
+  "spring": {
+    "damping": 18,
+    "stiffness": 160,
+    "mass": 0.9
+  },
+  "transitions": [
+    "cut",
+    "wipe-up"
+  ],
+  "transitionFrames": 7,
+  "cameraPush": 0,
+  "stagger": 4,
+  "bounceMoments": 1
+}

@@ -7,7 +7,9 @@ import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
-import { Job } from "../contracts/engine_v1/schema";
+import { Job, SafeZones, type BeatPlan } from "../contracts/engine_v1/schema";
+import safeZonesFixture from "../contracts/engine_v1/fixtures/safe_zones_1080x1920.json";
+import { loadPack } from "../src/packs/load";
 import { runJob } from "../src/jobs/runner";
 import { writeJson } from "../src/jobs/util";
 import { compileShortsJob, type ShortsFormat } from "../src/formats/shorts";
@@ -20,8 +22,29 @@ const arg = (k: string, d: string) => {
 const ENGINE = process.env.MS_ENGINE_DIR ?? path.join(os.homedir(), "projects/rasovate-video-engine");
 const voiceId = arg("voice", "rasovate_host_v1");
 const shortsFmt = arg("shorts", "") as ShortsFormat | "";
+const b5Mode = process.argv.includes("--b5");
+const b5Script = "What is inside a phone? 5 layers: Glass, Display, Circuit Board, Battery, and Frame. Meet your brand mascot Raso Bot Mascot: consistent character identity across every scene.";
 const base = shortsFmt
   ? compileShortsJob((shortsFixtures as Record<string, unknown>)[shortsFmt]).job
+  : b5Mode
+  ? Job.parse({
+      contract: "engine_v1",
+      job_id: "b5_e2e_base",
+      client_id: "e2e_b5",
+      canvas: { w: 1080, h: 1920, fps: 30 },
+      duration_s: 10,
+      style_pack: "studio-3d",
+      brand_kit: { brand_name: "Rasovate", primary_font: "Space Grotesk", secondary_font: "Inter", accent_color_hex: "#38BDF8", background_color_hex: "#090E1C", text_color_hex: "#F8FAFC", glossary: [] },
+      script: b5Script,
+      word_times: [{ w: "What", s: 0, e: 0.3 }],
+      language: "en",
+      mode: "full",
+      platforms: ["instagram"],
+      safe_zones: SafeZones.parse(safeZonesFixture),
+      profile: "final",
+      image_gen: false,
+      script_approved: true,
+    })
   : Job.parse(JSON.parse(fs.readFileSync(arg("job", "contracts/engine_v1/fixtures/job_30s.json"), "utf8")));
 const out = path.resolve("out/e2e");
 fs.mkdirSync(out, { recursive: true });
@@ -77,14 +100,54 @@ async function main() {
   const compiledShorts = shortsFmt
     ? compileShortsJob((shortsFixtures as Record<string, unknown>)[shortsFmt], { jobId: tag, clientId: base.client_id, durationSec: duration })
     : null;
+  let customPlan: BeatPlan | undefined = compiledShorts?.plan;
+  if (b5Mode) {
+    const pack3d = loadPack("studio-3d");
+    const splitAt = +(duration * 0.52).toFixed(2);
+    customPlan = {
+      contract: "engine_v1",
+      job_id: tag,
+      style_pack: pack3d.id,
+      pack_version: pack3d.version,
+      canvas: { w: 1080, h: 1920, fps: 30 },
+      beats: [
+        {
+          id: 1,
+          from: 0,
+          to: splitAt,
+          words: "What is inside a phone? 5 layers: Glass, Display, Circuit Board, Battery, and Frame.",
+          layout: "shorts-top",
+          headline: { text: "WHAT IS INSIDE A PHONE" },
+          parts: [{ part: "scene-3d", props: { preset: "exploded-view", metric: "5 LAYERS", labels: ["Glass", "Display", "Circuit Board", "Battery", "Frame"], at: 0.1 } }],
+          transition_in: "cut",
+          sfx: [],
+          images: [],
+          notes: [],
+        },
+        {
+          id: 2,
+          from: splitAt,
+          to: duration,
+          words: "Meet your brand mascot Raso Bot Mascot: consistent character identity across every scene.",
+          layout: "shorts-top",
+          headline: { text: "MEET YOUR BRAND MASCOT" },
+          parts: [{ part: "presenter-stage", props: { presenterId: "mascot-bot", label: "RASO BOT · MASCOT", line: "Consistent character identity across every scene.", at: 0.1 } }],
+          transition_in: "cut",
+          sfx: [],
+          images: [],
+          notes: ["last-beat"],
+        },
+      ],
+    };
+  }
   const job = compiledShorts
     ? compiledShorts.job
-    : { ...base, job_id: tag, word_times: words, script: words.map((w) => w.w).join(" "), duration_s: duration, script_approved: true };
+    : { ...base, job_id: tag, word_times: words, script: b5Mode ? `${b5Script} ${words.map((w) => w.w).join(" ")}` : words.map((w) => w.w).join(" "), duration_s: duration, script_approved: true };
   writeJson(path.join(out, "job.json"), job);
 
   // 3. Motion Studio
   const t0 = Date.now();
-  const res = await runJob(job, { plan: compiledShorts?.plan, onProgress: (m) => console.error(m) });
+  const res = await runJob(job, { plan: customPlan, onProgress: (m) => console.error(m) });
   steps.push({ step: "motion_studio.runJob", ok: res.status === "done", detail: { status: res.status, frames: res.frames, wall_s: (Date.now() - t0) / 1000 } });
   const msDir = path.resolve("jobs", job.client_id, job.job_id);
 

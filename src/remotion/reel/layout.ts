@@ -4,20 +4,24 @@ import type { Tokens } from "../../packs/types";
 
 export type Regions = { headline: Box; visual: Box; headlineSize: number; align: "left" | "center" };
 
+function countLines(text: string, width: number, size: number, perEm: number): number {
+  const words = text.split(/\s+/).filter(Boolean);
+  let lines = 1;
+  let line = 0;
+  for (const w of words) {
+    const wlen = (w.length + 1) * perEm * size;
+    if (line + wlen > width && line > 0) {
+      lines++;
+      line = wlen;
+    } else line += wlen;
+  }
+  return lines;
+}
+
 /** Deterministic font-size fit: shrink until the text fits in `maxLines` at ~0.56 em average glyph width. */
 export function fitSize(text: string, width: number, start: number, min: number, maxLines: number, perEm = 0.56): number {
-  const words = text.split(/\s+/);
   for (let size = start; size >= min; size -= 2) {
-    let lines = 1;
-    let line = 0;
-    for (const w of words) {
-      const wlen = (w.length + 1) * perEm * size;
-      if (line + wlen > width && line > 0) {
-        lines++;
-        line = wlen;
-      } else line += wlen;
-    }
-    if (lines <= maxLines) return size;
+    if (countLines(text, width, size, perEm) <= maxLines) return size;
   }
   return min;
 }
@@ -62,7 +66,8 @@ export function regions(layout: string, area: Box, text: string, t: Tokens): Reg
     const maxLines = 2;
     const start = Math.min(t.type.headlineHook, 78);
     const size = fitSize(text, area.w, start, min, maxLines, perEm);
-    const hh = Math.ceil(size * 1.15 * maxLines);
+    const lines = Math.max(maxLines, countLines(text, area.w, size, perEm));
+    const hh = Math.ceil(size * 1.18 * lines);
     const top = area.y + 8;
     const vy = top + hh + 24;
     return { headline: { x: area.x, y: top, w: area.w, h: hh }, visual: { x: area.x, y: vy, w: area.w, h: Math.max(0, area.y + area.h - vy) }, headlineSize: size, align: "center" };

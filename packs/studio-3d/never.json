@@ -1,0 +1,12 @@
+{
+  "crossfade": true,
+  "particles": true,
+  "cameraShake": true,
+  "lensFlare": true,
+  "glowGridFloor": true,
+  "textInCorners": true,
+  "neon": true,
+  "extra": [
+    "Never exceed 2 real 3D beats per reel on KVM 2; keep WebGL plate at 0.6x with live HTML text on top."
+  ]
+}

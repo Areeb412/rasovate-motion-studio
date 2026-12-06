@@ -11,6 +11,9 @@ import type { Box } from "../../plan/zones";
 import { MediaPart } from "./media";
 import { EXTRA_PARTS } from "./extra";
 import { SHORTS_PARTS } from "./shorts";
+import { THREE_D_PART_MAP } from "./three3d";
+import { CHARACTER_PARTS } from "./characters";
+import { PRESENTER_PARTS } from "./presenter";
 
 export type PartProps<P = Record<string, unknown>> = { props: P; tokens: Tokens; motion: Motion; box: Box };
 
@@ -245,4 +248,7 @@ export const CORE_PARTS: Record<string, React.FC<PartProps<never>>> = {
   media: MediaPart as React.FC<PartProps<never>>,
   ...EXTRA_PARTS,
   ...SHORTS_PARTS,
+  ...THREE_D_PART_MAP,
+  ...CHARACTER_PARTS,
+  ...PRESENTER_PARTS,
 };

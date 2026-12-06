@@ -5,7 +5,7 @@ import type { Pack } from "../packs/types";
 import { lintPlanNever } from "../packs/never_lint";
 import { makeGrounding, textSlots } from "./grounding";
 
-export const THREE_D_PARTS = new Set(["glossy-3d", "globe-arcs", "exploded-view", "data-city", "size-lineup", "iso-cutaway", "turntable", "clay-diorama", "low-poly", "toybox"]);
+export const THREE_D_PARTS = new Set(["scene-3d", "glossy-3d", "globe-arcs", "exploded-view", "data-city", "size-lineup", "iso-cutaway", "turntable", "clay-diorama", "low-poly", "toybox"]);
 export const MAX_3D_BEATS = 2;
 
 export type Critique = { ok: boolean; errors: string[]; warnings: string[] };

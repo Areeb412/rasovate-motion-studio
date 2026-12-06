@@ -1,0 +1,89 @@
+{
+  "id": "visual-novel",
+  "version": "1.0.0",
+  "name": "Visual Novel",
+  "family": "character",
+  "suits": "Character-led dialogue explainers and narrative skits (#59 Visual Novel) with original illustrated hosts and lip-sync.",
+  "tokens": {
+    "colors": {
+      "bg": "#1E1B4B",
+      "bg2": "#312E81",
+      "ink": "#F8FAFC",
+      "muted": "#C4B5FD",
+      "accent": "#EC4899",
+      "accent2": "#38BDF8",
+      "surface": "#2E1065",
+      "soft": "#4C1D95",
+      "soft2": "#1E3A8A",
+      "accentText": "#F9A8D4"
+    },
+    "fonts": {
+      "display": "Space Grotesk",
+      "body": "Inter",
+      "emphasis": "Space Grotesk",
+      "mono": "JetBrains Mono"
+    },
+    "type": {
+      "headline": 64,
+      "headlineHook": 80,
+      "label": 36,
+      "minText": 32,
+      "weight": 800,
+      "letterSpacing": -1,
+      "uppercase": false
+    },
+    "radius": 24,
+    "shadow": "0 16px 36px rgba(15,23,42,0.42)",
+    "stroke": 2,
+    "emphasis": {
+      "italic": false,
+      "useEmphasisFont": false,
+      "underline": false
+    },
+    "texture": "none",
+    "decor": false
+  },
+  "motion": {
+    "entry": "rise",
+    "spring": {
+      "damping": 16,
+      "stiffness": 190,
+      "mass": 0.8
+    },
+    "transitions": [
+      "cut",
+      "slide-up"
+    ],
+    "transitionFrames": 6,
+    "cameraPush": 0,
+    "stagger": 3,
+    "bounceMoments": 1
+  },
+  "never": {
+    "crossfade": true,
+    "particles": true,
+    "cameraShake": true,
+    "lensFlare": true,
+    "glowGridFloor": true,
+    "textInCorners": true,
+    "neon": true,
+    "extra": [
+      "Never use copyrighted anime IP; use original code-drawn characters and lip-sync visemes."
+    ]
+  },
+  "layouts": [
+    "shorts-top",
+    "hook-center",
+    "hero-top"
+  ],
+  "parts": [
+    "visual-novel",
+    "presenter-stage",
+    "chat-story",
+    "steps",
+    "icon-cards",
+    "hero-image",
+    "media"
+  ],
+  "imageStyle": "soft painted sunlit anime studio interior background in pastel sky and lavender, clean flat shading, no text"
+}

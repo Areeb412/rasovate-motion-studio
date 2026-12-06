@@ -204,14 +204,31 @@ const FamilyBackdrop: React.FC<{ pack: Pack; area: Box; visualBox: Box; headline
   );
 };
 
+const SCENE_3D_STAGE: Record<string, { bg: string; gradient: string; ink: string }> = {
+  "globe-arcs": { bg: "#060D1E", gradient: "radial-gradient(circle at 50% 56%, #0D2247 0%, #060D1E 74%)", ink: "#F8FAFC" },
+  "exploded-view": { bg: "#EFF4FA", gradient: "linear-gradient(180deg, #F8FAFC 0%, #E2E8F0 100%)", ink: "#0F172A" },
+  "data-city": { bg: "#070C1B", gradient: "radial-gradient(circle at 50% 62%, #131F42 0%, #070C1B 74%)", ink: "#F8FAFC" },
+  "size-lineup": { bg: "#F4F7FB", gradient: "linear-gradient(180deg, #F8FAFC 0%, #E2E8F0 100%)", ink: "#0F172A" },
+  "iso-cutaway": { bg: "#F7EFE0", gradient: "linear-gradient(180deg, #FDF8EE 0%, #EFE1C6 100%)", ink: "#1C1917" },
+  "product-turntable": { bg: "#0A0E17", gradient: "radial-gradient(circle at 50% 54%, #262018 0%, #0A0E17 72%)", ink: "#F8FAFC" },
+  "clay-diorama": { bg: "#FEF0D8", gradient: "linear-gradient(180deg, #FFF6E6 0%, #FDE2B8 100%)", ink: "#1C1917" },
+  "low-poly-atlas": { bg: "#E5F2F8", gradient: "linear-gradient(180deg, #F0F9FF 0%, #CFE6F3 100%)", ink: "#0F172A" },
+  "physics-toybox": { bg: "#FEF4A8", gradient: "linear-gradient(180deg, #FEF9C3 0%, #FDE047 100%)", ink: "#0F172A" },
+  "veos-diorama": { bg: "#080E1C", gradient: "radial-gradient(circle at 50% 58%, #162547 0%, #080E1C 74%)", ink: "#F8FAFC" },
+  "glass-icons": { bg: "#EEF2FF", gradient: "linear-gradient(160deg, #E0F2FE 0%, #F3E8FF 55%, #FFE4E6 100%)", ink: "#0F172A" },
+};
+
 export const BeatView: React.FC<{ beat: Beat; words: WordTime[]; pack: Pack; area: Box; qa?: boolean }> = ({ beat, words, pack, area, qa = false }) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   const t = pack.tokens;
+  const scene3dPart = beat.parts.find((p) => p.part === "scene-3d");
+  const scene3dPreset = typeof scene3dPart?.props?.preset === "string" ? scene3dPart.props.preset : undefined;
+  const stage3d = scene3dPreset ? SCENE_3D_STAGE[scene3dPreset] : undefined;
   const rel = words
     .filter((w) => w.s >= beat.from - 1e-6 && w.s < beat.to - 1e-6)
     .map((w) => ({ w: w.w, s: +(w.s - beat.from).toFixed(3), e: +(w.e - beat.from).toFixed(3) }));
-  const text = beat.headline?.text ?? rel.map((w) => w.w).join(" ");
+  const text = rel.length ? rel.map((w) => w.w).join(" ") : (beat.headline?.text ?? "");
   const R = regions(beat.layout, area, text, t);
   const scale = beat.style?.headlineScale ?? 1;
   const headlineSize = scale === 1 ? R.headlineSize : Math.max(t.type.minText, Math.min(Math.round(R.headlineSize * scale), Math.floor(R.headline.h / 1.12)));
@@ -241,9 +258,9 @@ export const BeatView: React.FC<{ beat: Beat; words: WordTime[]; pack: Pack; are
       : undefined;
   const backdropAccent = isPositiveContrast && pack.id === "bouncy" ? t.colors.accent2 : isPainHighlight && pack.family === "3d" ? "warn" : undefined;
   return (
-    <AbsoluteFill data-beat-root style={{ background: t.colors.bg }}>
-      {tex ? <AbsoluteFill style={{ ...tex, pointerEvents: "none" }} /> : null}
-      <FamilyBackdrop pack={pack} area={area} visualBox={visualBox} headlineBox={R.headline} drift={drift} accentOverride={backdropAccent} />
+    <AbsoluteFill data-beat-root style={{ backgroundColor: stage3d ? stage3d.bg : t.colors.bg, backgroundImage: stage3d?.gradient }}>
+      {tex && !stage3d ? <AbsoluteFill style={{ ...tex, pointerEvents: "none" }} /> : null}
+      {!stage3d ? <FamilyBackdrop pack={pack} area={area} visualBox={visualBox} headlineBox={R.headline} drift={drift} accentOverride={backdropAccent} /> : null}
       <AbsoluteFill style={transitionStyle(beat.transition_in, tp)}>
         <div style={{ position: "absolute", left: R.headline.x, top: R.headline.y, width: R.headline.w }}>
           <KineticHeadline
@@ -255,7 +272,7 @@ export const BeatView: React.FC<{ beat: Beat; words: WordTime[]; pack: Pack; are
               font: t.fonts.display,
               size: headlineSize,
               weight: t.type.weight,
-              color: t.colors.ink,
+              color: stage3d ? stage3d.ink : t.colors.ink,
               letterSpacing: t.type.letterSpacing,
               uppercase: t.type.uppercase,
               entry: pack.motion.entry,

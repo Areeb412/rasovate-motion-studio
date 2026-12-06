@@ -1,0 +1,89 @@
+{
+  "id": "rubber-hose",
+  "version": "1.0.0",
+  "name": "Rubber Hose Reel",
+  "family": "character",
+  "suits": "Retro 1930s cartoon storytelling and punchy hook reels (#60 Rubber Hose Reel) with original bouncy noodle-limb mascots.",
+  "tokens": {
+    "colors": {
+      "bg": "#1C1917",
+      "bg2": "#292524",
+      "ink": "#F5F5F0",
+      "muted": "#D6D3D1",
+      "accent": "#E7E5E4",
+      "accent2": "#A8A29E",
+      "surface": "#292524",
+      "soft": "#44403C",
+      "soft2": "#57534E",
+      "accentText": "#FAFAF9"
+    },
+    "fonts": {
+      "display": "Anton",
+      "body": "Inter",
+      "emphasis": "Anton",
+      "mono": "JetBrains Mono"
+    },
+    "type": {
+      "headline": 68,
+      "headlineHook": 84,
+      "label": 36,
+      "minText": 32,
+      "weight": 800,
+      "letterSpacing": 1,
+      "uppercase": true
+    },
+    "radius": 18,
+    "shadow": "0 16px 32px rgba(0,0,0,0.42)",
+    "stroke": 4,
+    "emphasis": {
+      "italic": false,
+      "useEmphasisFont": false,
+      "underline": false
+    },
+    "texture": "grain",
+    "decor": false
+  },
+  "motion": {
+    "entry": "pop",
+    "spring": {
+      "damping": 12,
+      "stiffness": 220,
+      "mass": 0.75
+    },
+    "transitions": [
+      "cut",
+      "slide-up"
+    ],
+    "transitionFrames": 6,
+    "cameraPush": 0,
+    "stagger": 3,
+    "bounceMoments": 1
+  },
+  "never": {
+    "crossfade": true,
+    "particles": true,
+    "cameraShake": true,
+    "lensFlare": true,
+    "glowGridFloor": true,
+    "textInCorners": true,
+    "neon": true,
+    "extra": [
+      "Never copy classic cartoon IP; draw original monochrome pie-cut-eye characters only."
+    ]
+  },
+  "layouts": [
+    "shorts-top",
+    "hook-center",
+    "hero-top"
+  ],
+  "parts": [
+    "rubber-hose",
+    "presenter-stage",
+    "badge-stamp",
+    "steps",
+    "icon-cards",
+    "hero-image",
+    "media"
+  ],
+  "imageStyle": "1930s monochrome sepia-grey ink animation room with bold black outlines and subtle vintage grain, no text"
+}

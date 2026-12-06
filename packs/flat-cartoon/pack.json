@@ -1,0 +1,90 @@
+{
+  "id": "flat-cartoon",
+  "version": "1.0.0",
+  "name": "Flat Cartoon",
+  "family": "character",
+  "suits": "Friendly educational explainers, mascot hosts, and animated layered presenters (Notion Part 5 Flat Cartoon + Presenters).",
+  "tokens": {
+    "colors": {
+      "bg": "#FFFBEB",
+      "bg2": "#FEF3C7",
+      "ink": "#0F172A",
+      "muted": "#475569",
+      "accent": "#2563EB",
+      "accent2": "#D97706",
+      "surface": "#FFFFFF",
+      "soft": "#DBEAFE",
+      "soft2": "#FEF3C7",
+      "accentText": "#1D4ED8"
+    },
+    "fonts": {
+      "display": "Fredoka",
+      "body": "Inter",
+      "emphasis": "Fredoka",
+      "mono": "JetBrains Mono"
+    },
+    "type": {
+      "headline": 66,
+      "headlineHook": 82,
+      "label": 36,
+      "minText": 32,
+      "weight": 700,
+      "letterSpacing": 0,
+      "uppercase": false
+    },
+    "radius": 26,
+    "shadow": "6px 6px 0 #1E293B",
+    "stroke": 4,
+    "emphasis": {
+      "italic": false,
+      "useEmphasisFont": false,
+      "underline": true
+    },
+    "texture": "none",
+    "decor": false
+  },
+  "motion": {
+    "entry": "pop",
+    "spring": {
+      "damping": 14,
+      "stiffness": 210,
+      "mass": 0.75
+    },
+    "transitions": [
+      "cut",
+      "slide-up"
+    ],
+    "transitionFrames": 6,
+    "cameraPush": 0,
+    "stagger": 3,
+    "bounceMoments": 1
+  },
+  "never": {
+    "crossfade": true,
+    "particles": true,
+    "cameraShake": true,
+    "lensFlare": true,
+    "glowGridFloor": true,
+    "textInCorners": true,
+    "neon": true,
+    "extra": [
+      "Never use copyrighted cartoon characters; keep thick clean outlines and lip-synced presenter mouths."
+    ]
+  },
+  "layouts": [
+    "shorts-top",
+    "hook-center",
+    "hero-top"
+  ],
+  "parts": [
+    "flat-cartoon",
+    "presenter-stage",
+    "flat-scene",
+    "compare-split",
+    "steps",
+    "icon-cards",
+    "hero-image",
+    "media"
+  ],
+  "imageStyle": "bold bright flat-vector explainer character on sunny yellow studio backdrop with thick ink outlines, no text"
+}

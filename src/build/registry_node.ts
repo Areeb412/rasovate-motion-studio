@@ -34,6 +34,12 @@ export const CORE_PART_NAMES = [
   "timeline-rail",
   "isotype-stat",
   "live-leaderboard",
+  "scene-3d",
+  "shadow-puppets",
+  "visual-novel",
+  "rubber-hose",
+  "flat-cartoon",
+  "presenter-stage",
 ] as const;
 
 export type LibraryEntry = { name: string; client_id: string; file: string; approved: string; source: "builder-pool"; prompt_hash: string; props_schema?: Record<string, unknown>; tags?: string[] };
